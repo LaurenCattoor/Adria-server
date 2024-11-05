@@ -1,13 +1,15 @@
 openapi: 3.0.1
 info:
-  title: Nice title about your server API goes here.
-  description: Nice description about your server API goes here.
+  title: Binbots API
+  description: This is the API from Binbots.
   version: 1.0.0
   x-authors:
-    - Student 1
-    - Student 2
-    - Student 3
-    - etc
+    - Cattoor Lauren
+    - Cottyn Jurre
+    - Dudek Szymon
+    - Fedorov Rostyslav
+    - Van den Buys  Egon
+    - Vankeirsbulck Niels
 
 servers:
   - url: http://localhost:8080/
