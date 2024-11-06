@@ -11,11 +11,16 @@ public class Pickup {
     private PickupStatus pickupStatus;
     private final TrashType trashType;
 
-    public Pickup(UUID droneId, Date pickupTime, Location pickupLocation, PickupStatus pickupStatus, TrashType trashType){
-        this(UUID.randomUUID(), droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+    public static Pickup create(UUID droneId, Date pickupTime, Location pickupLocation, PickupStatus pickupStatus, TrashType trashType){
+        return create(UUID.randomUUID(), droneId, pickupTime, pickupLocation, pickupStatus, trashType);
     }
 
-    public Pickup(UUID pickupId, UUID droneId, Date pickupTime, Location pickupLocation, PickupStatus pickupStatus, TrashType trashType){
+    public static Pickup create(UUID pickupId, UUID droneId, Date pickupTime, Location pickupLocation, PickupStatus pickupStatus, TrashType trashType){
+        // Validation...
+        return new Pickup(pickupId, droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+    }
+
+    private Pickup(UUID pickupId, UUID droneId, Date pickupTime, Location pickupLocation, PickupStatus pickupStatus, TrashType trashType){
         this.pickupId = pickupId;
         this.droneId = droneId;
         this.pickupTime = pickupTime;

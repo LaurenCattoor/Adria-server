@@ -9,15 +9,20 @@ public class Subscription {
     private final float price;
     private Date endDate;
 
-    public Subscription(UUID subscriptionId, Date startDate, float price, Date endDate) {
+    public static Subscription create(Date startDate, float price, Date endDate) {
+        return create(UUID.randomUUID(), startDate, price, endDate);
+    }
+
+    public static Subscription create(UUID subscriptionId, Date startDate, float price, Date endDate) {
+        // Validation...
+        return new Subscription(subscriptionId, startDate, price, endDate);
+    }
+
+    private Subscription(UUID subscriptionId, Date startDate, float price, Date endDate) {
         this.subscriptionId = subscriptionId;
         this.startDate = startDate;
         this.price = price;
         this.endDate = endDate;
-    }
-
-    public Subscription(Date startDate, float price, Date endDate) {
-        this(UUID.randomUUID(), startDate, price, endDate);
     }
 
     public boolean isActive(){

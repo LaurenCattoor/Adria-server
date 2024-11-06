@@ -4,16 +4,21 @@ import java.util.UUID;
 
 public class Drone {
     private final UUID droneId;
-    private int amountOfFlights = 0;
+    private int amountOfFlights;
     private final float maxCapacity;
     private Location currentLocation;
     private DroneStatus status;
 
-    public Drone(float maxCapacity, Location currentLocation, DroneStatus status) {
-        this(UUID.randomUUID(), 0, maxCapacity, currentLocation, status);
+    public static Drone create(float maxCapacity, Location currentLocation, DroneStatus status){
+        return create(UUID.randomUUID(), 0, maxCapacity,currentLocation,status);
     }
 
-    public Drone (UUID droneId, int amountOfFlights, float maxCapacity, Location currentLocation, DroneStatus status) {
+    public static Drone create(UUID droneId, int amountOfFlights, float maxCapacity, Location currentLocation, DroneStatus status){
+        // Validation...
+        return new Drone(droneId, amountOfFlights, maxCapacity, currentLocation, status);
+    }
+
+    private Drone(UUID droneId, int amountOfFlights, float maxCapacity, Location currentLocation, DroneStatus status) {
         this.droneId = droneId;
         this.maxCapacity = maxCapacity;
         this.amountOfFlights = amountOfFlights;

@@ -11,11 +11,16 @@ public class ScheduleItem {
     private final ScheduleDate scheduleDate;
     private Date lastScheduleDate;
 
-    public ScheduleItem(TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate){
-        this(UUID.randomUUID(), UUID.randomUUID(), trashType, frequency, scheduleDate);
+    public static ScheduleItem create(TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate){
+        return create(UUID.randomUUID(), UUID.randomUUID(), trashType, frequency, scheduleDate);
     }
 
-    public ScheduleItem(UUID scheduleId, UUID userId, TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate){
+    public static ScheduleItem create(UUID scheduleId, UUID userId, TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate) {
+        // Validation...
+        return new ScheduleItem(scheduleId, userId, trashType, frequency, scheduleDate);
+    }
+
+    private ScheduleItem(UUID scheduleId, UUID userId, TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate){
         this.scheduleId = scheduleId;
         this.userId = userId;
         this.frequency = frequency;
