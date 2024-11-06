@@ -1,4 +1,4 @@
 package be.howest.adria.domain;
 
-public class Location {
+public record Location(double latitude, double longitude, double height) {
 }
