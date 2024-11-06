@@ -9,15 +9,16 @@ public class Drone {
     private Location currentLocation;
     private DroneStatus status;
 
-
-    public Drone(float capacity, Location currentLocation, DroneStatus status) {
-        this(UUID.randomUUID(), 0, capacity, currentLocation, status);
+    public Drone(float maxCapacity, Location currentLocation, DroneStatus status) {
+        this(UUID.randomUUID(), 0, maxCapacity, currentLocation, status);
     }
 
-    public Drone (UUID droneId, int amountOfFlights, float capacity, Location currentLocation, DroneStatus status) {
+    public Drone (UUID droneId, int amountOfFlights, float maxCapacity, Location currentLocation, DroneStatus status) {
         this.droneId = droneId;
-        this.maxCapacity = capacity;
+        this.maxCapacity = maxCapacity;
         this.amountOfFlights = amountOfFlights;
+        this.currentLocation = currentLocation;
+        this.status = status;
     }
 
     public UUID getDroneId(){
@@ -47,7 +48,6 @@ public class Drone {
     public void setDroneStatus(DroneStatus status){
         this.status = status;
     }
-
 
     public void incrementFlights(){
         amountOfFlights++;
