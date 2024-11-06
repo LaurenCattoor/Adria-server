@@ -9,14 +9,15 @@ public class Subscription {
     private final float price;
     private Date endDate;
 
-    public Subscription(UUID subscriptionId, Date startDate, float price) {
+    public Subscription(UUID subscriptionId, Date startDate, float price, Date endDate) {
         this.subscriptionId = subscriptionId;
         this.startDate = startDate;
         this.price = price;
+        this.endDate = endDate;
     }
 
-    public Subscription(Date startDate, float price) {
-        this(UUID.randomUUID(), startDate, price);
+    public Subscription(Date startDate, float price, Date endDate) {
+        this(UUID.randomUUID(), startDate, price, endDate);
     }
 
     public boolean isActive(){
@@ -38,5 +39,9 @@ public class Subscription {
 
     public Date getEndDate() {
         return endDate;
+    }
+
+    public void setEndDate(Date endDate) {
+        this.endDate = endDate;
     }
 }
