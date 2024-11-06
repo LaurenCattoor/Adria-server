@@ -19,7 +19,8 @@ public class Drone {
         this.maxCapacity = capacity;
         this.amountOfFlights = amountOfFlights;
     }
-    public UUID getDroneID(){
+
+    public UUID getDroneId(){
         return droneId;
     }
 
