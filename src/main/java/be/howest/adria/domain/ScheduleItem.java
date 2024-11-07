@@ -5,7 +5,7 @@ import java.util.UUID;
 
 public class ScheduleItem {
     private final UUID scheduleId;
-    private final UUID userId;
+    private final UUID accountId;
     private final TrashType trashType;
     private final ScheduleFrequency frequency;
     private final ScheduleDate scheduleDate;
@@ -15,14 +15,14 @@ public class ScheduleItem {
         return create(UUID.randomUUID(), UUID.randomUUID(), trashType, frequency, scheduleDate);
     }
 
-    public static ScheduleItem create(UUID scheduleId, UUID userId, TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate) {
+    public static ScheduleItem create(UUID scheduleId, UUID accountId, TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate) {
         // Validation...
-        return new ScheduleItem(scheduleId, userId, trashType, frequency, scheduleDate);
+        return new ScheduleItem(scheduleId, accountId, trashType, frequency, scheduleDate);
     }
 
-    private ScheduleItem(UUID scheduleId, UUID userId, TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate){
+    private ScheduleItem(UUID scheduleId, UUID accountId, TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate){
         this.scheduleId = scheduleId;
-        this.userId = userId;
+        this.accountId = accountId;
         this.frequency = frequency;
         this.scheduleDate = scheduleDate;
         this.trashType = trashType;
@@ -32,8 +32,8 @@ public class ScheduleItem {
         return scheduleId;
     }
 
-    public UUID getUserId() {
-        return userId;
+    public UUID getAccountId() {
+        return accountId;
     }
 
     public TrashType getTrashType() {
