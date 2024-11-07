@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Date;
 import java.util.UUID;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class AccountTests {
@@ -33,4 +34,13 @@ class AccountTests {
         assertNotNull(account.getAccountId());
     }
 
+    @Test
+    void testGetName(){
+        UUID accountId = UUID.randomUUID();
+        Subscription subscription = Subscription.create(UUID.randomUUID(), new Date(), 6, new Date());
+
+        Account account = Account.create(accountId, "Adria", subscription);
+
+        assertEquals("Adria", account.getName());
+    }
 }
