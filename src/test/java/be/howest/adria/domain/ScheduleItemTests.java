@@ -6,8 +6,24 @@ import java.util.Date;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class ScheduleItemTests {
+
+    @Test
+    void testCreateScheduleItem(){
+        UUID scheduleId = UUID.randomUUID();
+        UUID accountID = UUID.randomUUID();
+        TrashType trashType = TrashType.HOUSEHOLD;
+        ScheduleFrequency frequency = ScheduleFrequency.WEEKLY;
+        DayOfTheWeek dayOfTheWeek = DayOfTheWeek.MONDAY;
+        ScheduleDate scheduleDate = new ScheduleDate(dayOfTheWeek, 10247);
+
+        ScheduleItem scheduleItem = ScheduleItem.create(scheduleId, accountID, trashType, frequency, scheduleDate);
+
+        assertNotNull(scheduleItem);
+    }
+
     @Test
     void testGetScheduleItemId() {
         UUID scheduleId = UUID.randomUUID();
