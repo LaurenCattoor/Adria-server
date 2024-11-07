@@ -96,10 +96,14 @@ paths:
                   properties:
                     latitude:
                       type: number
-                      format: float
+                      format: double
+                      example: "52.6963"
                     longitude:
                       type: number
-                      format: float
+                      format: double
+                    height:
+                      type: number
+                      format: double
                 status:
                   type: string
                   description: Current status of the drone (arrived, busy, ...)
@@ -134,13 +138,20 @@ paths:
                   description: Coordinates of the pickup location
                   properties:
                     latitude:
-                      type: string
+                      type: number
+                      format: double
                       description: Latitude coordinate
-                      example: "79.1960"
+                      example: 79.1960
                     longitude:
-                      type: string
+                      type: number
+                      format: double
                       description: Longitude coordinate
-                      example: "32.1537"
+                      example: 32.1537
+                    height:
+                      type: number
+                      format: double
+                      description: Height of the pickup location
+                      example: 15.7
                 weight:
                   type: string
                   description: Weight of the collected trash
@@ -191,7 +202,8 @@ paths:
                       description: Day of the week for the schedule (e.g., MONDAY, TUESDAY, etc.)
                       example: "MONDAY"
                     scheduleTime:
-                      type: string
+                      type: number
+                      format: int
                       description: Time when drone should pick up the trash in specific format (seconds since midnight)
                       example: "16555"
       responses:
@@ -259,7 +271,7 @@ paths:
                     scheduleTime:
                       type: string
                       description: Time when drone should pick up the trash in specific format (seconds since midnight)
-                      example: "16555"
+                      example: 16555
       responses:
         "204":
           description: Schedule updated successfully
@@ -399,14 +411,21 @@ paths:
                       type: object
                       description: Current GPS location of the drone
                       properties:
-                        longitude:
-                          type: string
-                          description: Longitude coordinate of the drone's location
-                          example: "40.7128"
                         latitude:
-                          type: string
+                          type: number
+                          format: double
                           description: Latitude coordinate of the drone's location
-                          example: "74.0060"
+                          example: 74.0060
+                        longitude:
+                          type: number
+                          format: double
+                          description: Longitude coordinate of the drone's location
+                          example: 40.7128
+                        height:
+                          type: number
+                          format: double
+                          description: Height of the drone's location
+                          example: 40.7128
 
   /api/users/{adria_id}/pickup/disable:
     post:
@@ -472,14 +491,22 @@ paths:
                   type: object
                   description: Coordinates of the pickup location
                   properties:
-                    longitude:
-                      type: string
-                      description: Longitude coordinate
-                      example: "32.1537"
                     latitude:
-                      type: string
-                      description: Latitude coordinate
-                      example: "79.1960"
+                      type: number
+                      format: double
+                      description: Latitude coordinate of pickup location
+                      example: 74.0060
+                    longitude:
+                      type: number
+                      format: double
+                      description: Longitude coordinate of pickup location
+                      example: 40.7128
+                    height:
+                      type: number
+                      format: double
+                      description: Height of pickup location
+                      example: 40.7128
+
                 trashType:
                     type: string
                     description: The type of the trash
@@ -555,14 +582,21 @@ paths:
                       type: object
                       description: GPS location of the pickup point
                       properties:
-                        longitude:
-                          type: string
-                          description: Longitude coordinate of the pickup location
-                          example: "40.7128"
                         latitude:
-                          type: string
-                          description: Latitude coordinate of the pickup location
-                          example: "74.0060"
+                          type: number
+                          format: double
+                          description: Latitude coordinate of pickup location
+                          example: 74.0060
+                        longitude:
+                          type: number
+                          format: double
+                          description: Longitude coordinate of pickup location
+                          example: 40.7128
+                        height:
+                          type: number
+                          format: double
+                          description: Height of pickup location
+                          example: 40.7128
                     status:
                       type: string
                       description: Status of the pickup (e.g., SCHEDULED, COMPLETED, BUSY)
@@ -605,18 +639,21 @@ paths:
                   type: object
                   description: Coordinates of the pickup location
                   properties:
-                    longitude:
-                      type: string
-                      description: Longitude coordinate
-                      example: "32.1537"
                     latitude:
-                      type: string
-                      description: Latitude coordinate
-                      example: "79.1960"
+                      type: number
+                      format: double
+                      description: Latitude coordinate of pickup location
+                      example: 74.0060
+                    longitude:
+                      type: number
+                      format: double
+                      description: Longitude coordinate of pickup location
+                      example: 40.7128
                     height:
-                      type: string
-                      description: Height of the pickup point
-                      example: "7"
+                      type: number
+                      format: double
+                      description: Height of pickup location
+                      example: 40.7128
 
       responses:
         "201":
@@ -671,17 +708,20 @@ paths:
                     type: object
                     properties:
                       latitude:
-                        type: string
+                        type: number
                         format: double
-                        example: "45.2368"
+                        description: Latitude coordinate of pickup location
+                        example: 74.0060
                       longitude:
-                        type: string
+                        type: number
                         format: double
-                        example: "42.3298"
+                        description: Longitude coordinate of pickup location
+                        example: 40.7128
                       height:
-                        type: string
+                        type: number
                         format: double
-                        example: "15.2"
+                        description: Longitude coordinate of pickup location
+                        example: 40.7128
 
         "400":
           description: Invalid input or missing required fields
