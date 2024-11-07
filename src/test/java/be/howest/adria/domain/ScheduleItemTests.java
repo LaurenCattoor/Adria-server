@@ -2,6 +2,7 @@ package be.howest.adria.domain;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.Date;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -76,6 +77,22 @@ class ScheduleItemTests {
         ScheduleItem scheduleItem = ScheduleItem.create(scheduleId, accountId, trashType, frequency, scheduleDate);
 
         assertEquals(scheduleDate, scheduleItem.getScheduleDate());
+    }
+
+    @Test
+    void testSetScheduleDate() {
+        UUID scheduleId = UUID.randomUUID();
+        UUID accountId = UUID.randomUUID();
+        TrashType trashType = TrashType.HOUSEHOLD;
+        ScheduleFrequency frequency = ScheduleFrequency.WEEKLY;
+        DayOfTheWeek dayOfTheWeek = DayOfTheWeek.MONDAY;
+        ScheduleDate scheduleDate = new ScheduleDate(dayOfTheWeek, 10247);
+
+        ScheduleItem scheduleItem = ScheduleItem.create(scheduleId, accountId, trashType, frequency, scheduleDate);
+        Date lateScheduleDate = new Date();
+        scheduleItem.setLastScheduleDate(lateScheduleDate);
+
+        assertEquals(lateScheduleDate, scheduleItem.getLastScheduleDate());
     }
 
 }
