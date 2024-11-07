@@ -154,3 +154,63 @@ paths:
           description: Pickup status updated successfully
 
 
+
+  /api/users/{adria_id}/schedules:
+    post:
+      summary: Create a new schedule
+      description: Creates a new schedule for the specified user
+      operationId: createSchedule
+      tags:
+        - Create Schedule
+      requestBody:
+        description: Data required to create a schedule
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                adriaId:
+                  type: string
+                  description: Unique identifier for the user
+                  example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
+                trashType:
+                  type: string
+                  description: Type of trash to be collected (e.g., RECYCLABLE, HAZARDOUS, etc.)
+                  example: "HAZARDOUS"
+                frequency:
+                  type: string
+                  description: Frequency of the pickup (e.g., DAILY, WEEKLY, BI_WEEKLY)
+                  example: "WEEKLY"
+                scheduleDate:
+                  type: object
+                  description: Date and time details of the schedule
+                  properties:
+                    scheduleDay:
+                      type: string
+                      description: Day of the week for the schedule (e.g., MONDAY, TUESDAY, etc.)
+                      example: "MONDAY"
+                    scheduleTime:
+                      type: string
+                      description: Time when drone should pick up the trash in specific format (seconds since midnight)
+                      example: "16555"
+      responses:
+        "201":
+          description: Schedule created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Your schedule was created successfully!"
+        "400":
+          description: Invalid input or missing required fields
+        "500":
+          description: Internal server error
+
+
+
+
+
