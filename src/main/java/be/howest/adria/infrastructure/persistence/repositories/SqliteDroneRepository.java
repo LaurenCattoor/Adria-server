@@ -3,7 +3,6 @@ package be.howest.adria.infrastructure.persistence.repositories;
 import be.howest.adria.application.contracts.repositories.DroneRepository;
 import be.howest.adria.domain.Drone;
 import be.howest.adria.domain.DroneStatus;
-import be.howest.adria.domain.Location;
 import be.howest.adria.infrastructure.persistence.repositories.mappers.DroneMapper;
 import be.howest.adria.infrastructure.persistence.repositories.mappers.ResultSetMapper;
 import be.howest.adria.infrastructure.persistence.shared.utils.JdbcConnection;
@@ -24,13 +23,13 @@ public class SqliteDroneRepository implements DroneRepository {
     private static SqliteDroneRepository instance;
     private final ResultSetMapper<Drone> droneMapper;
     private static final String QRY_BY_ID = """
-            SELECT `drone_id`, `amount_of_flights`, `max_capacity`, `current_location`, `status`
+            SELECT `drone_id`, `amount_of_flights`, `max_capacity`, `status`
             FROM `drones`
             WHERE `drone_id` = ?;
             """;
 
     private static final String QRY_BY_STATUS = """
-            SELECT `drone_id`, `amount_of_flights`, `max_capacity`, `current_location`, `status`
+            SELECT `drone_id`, `amount_of_flights`, `max_capacity`, `status`
             FROM `drones`
             WHERE `status` = ?;
             """;
@@ -41,8 +40,8 @@ public class SqliteDroneRepository implements DroneRepository {
             """;
 
     private static final String QRY_INSERT_DRONE = """
-            INSERT INTO `drones` (`drone_id`, `amount_of_flights`, `max_capacity`, `current_location`, `status`)
-            VALUES (?, ?, ?, ?, ?);
+            INSERT INTO `drones` (`drone_id`, `amount_of_flights`, `max_capacity`, `status`)
+            VALUES (?, ?, ?, ?);
             """;
 
     private final JdbcConnection jdbcConnection;
@@ -122,8 +121,7 @@ public class SqliteDroneRepository implements DroneRepository {
                 statement.setString(1, drone.getDroneId().toString());
                 statement.setInt(2, drone.getAmountOfFlights());
                 statement.setFloat(3, drone.getMaxCapacity());
-                statement.setString(4, Location.toJson(drone.getCurrentLocation()));
-                statement.setString(5, drone.getDroneStatus().toString());
+                statement.setString(4, drone.getDroneStatus().toString());
                 statement.executeUpdate();
             }
 
