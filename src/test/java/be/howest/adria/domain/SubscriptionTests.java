@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Date;
 import java.util.UUID;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class SubscriptionTests {
@@ -31,5 +32,17 @@ class SubscriptionTests {
         Subscription subscription = Subscription.create(subscriptionId, startDate, price, endDate);
 
         assertNotNull(subscription.getSubscriptionId());
+    }
+
+    @Test
+    void testGetStartDate(){
+        UUID subscriptionId = UUID.randomUUID();
+        Date startDate = new Date();
+        float price = 0;
+        Date endDate = new Date();
+
+        Subscription subscription = Subscription.create(subscriptionId, startDate, price, endDate);
+
+        assertEquals(startDate, subscription.getStartDate());
     }
 }
