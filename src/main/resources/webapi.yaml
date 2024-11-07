@@ -67,5 +67,39 @@ paths:
           description: Invalid input or missing required fields
         "500":
           description: Internal server error
-        
+
 # Make sure to create schema components for the response and request body
+
+
+  /api/drones/{drone_id}/state:
+    post:
+      summary: Drone sends its current state
+      description: Every couple of seconds (predefined), a drone sends its state to the server, where it is updated.
+      operationId: sendState
+      tags:
+        - Drone state
+      parameters:
+        - name: drone_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: Current drone state
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                location:
+                  type: object
+                  properties:
+                    latitude:
+                      type: number
+                      format: float
+                    longitude:
+                      type: number
+                      format: float
+                status:
+                  type: string
+                  description: Current status of the drone (arrived, busy, ...)
