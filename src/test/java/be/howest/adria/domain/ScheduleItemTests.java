@@ -22,7 +22,7 @@ class ScheduleItemTests {
     }
 
     @Test
-    void testGetUserId() {
+    void testGetAccountId() {
         UUID scheduleId = UUID.randomUUID();
         UUID userId = UUID.randomUUID();
         TrashType trashType = TrashType.HOUSEHOLD;
@@ -32,7 +32,7 @@ class ScheduleItemTests {
 
         ScheduleItem scheduleItem = ScheduleItem.create(scheduleId, userId, trashType, frequency, scheduleDate);
 
-        assertEquals(userId, scheduleItem.getUserId());
+        assertEquals(userId, scheduleItem.getAccountId());
     }
 
     @Test
