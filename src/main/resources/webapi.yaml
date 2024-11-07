@@ -633,3 +633,57 @@ paths:
           description: Invalid input or missing required fields
         "500":
           description: Internal server error
+
+  /api/drones/{drone_id}/location:
+    get:
+      summary: Request the location of a drone
+      description: Returns a object representing the current location of the drone.
+      operationId: getDroneLocation
+      tags:
+        - Get Drone Location
+      parameters:
+        - name: drone_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: Data required to request the drone location
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                adriaId:
+                  type: string
+                  description: Unique identifier for the user
+                  example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
+      responses:
+        "200":
+          description: Current location of the drone, according to the current data in the database.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  location:
+                    type: object
+                    properties:
+                      latitude:
+                        type: string
+                        format: double
+                        example: "45.2368"
+                      longitude:
+                        type: string
+                        format: double
+                        example: "42.3298"
+                      height:
+                        type: string
+                        format: double
+                        example: "15.2"
+
+        "400":
+          description: Invalid input or missing required fields
+        "500":
+          description: Internal server error
