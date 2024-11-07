@@ -448,3 +448,126 @@ paths:
           description: Invalid input or missing required fields
         "500":
           description: Internal server error
+
+  /api/request-pickup:
+    post:
+      summary: Request an immediate pickup
+      description: Requests an immediate pickup
+      operationId: requestPickup
+      tags:
+        - Request Pickup
+      requestBody:
+        description: Data required to request a pickup
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                adriaId:
+                  type: string
+                  description: Unique identifier for the user
+                  example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
+                location:
+                  type: object
+                  description: Coordinates of the pickup location
+                  properties:
+                    longitude:
+                      type: string
+                      description: Longitude coordinate
+                      example: "32.1537"
+                    latitude:
+                      type: string
+                      description: Latitude coordinate
+                      example: "79.1960"
+                trashType:
+                    type: string
+                    description: The type of the trash
+                    example: "HAZARDOUS"
+      responses:
+        "201":
+          description: Pickup requested successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Your pickup was requested successfully!"
+        "400":
+          description: Invalid input or missing required fields
+        "500":
+          description: Internal server error
+
+  /api/users/{adria_id}/pickups:
+    get:
+      summary: Request a list of all pickups for a specified user
+      description: Returns an array of objects representing pickups.
+      operationId: getPickups
+      tags:
+        - Get all pickups
+      parameters:
+        - name: adria_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: Data required to update the schedule
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                adriaId:
+                  type: string
+                  description: Unique identifier for the user
+                  example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
+      responses:
+        "200":
+          description: Successful response containing the list of pickups
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    pickupId:
+                      type: string
+                      description: Unique identifier for the pickup
+                      example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
+                    pickupTime:
+                      type: object
+                      description: Date of the pickup
+                      properties:
+                        day:
+                          type: string
+                          description: Day of the pickup
+                          example: "21"
+                        month:
+                          type: string
+                          description: Month of the pickup
+                          example: "april"
+                    pickupLocation:
+                      type: object
+                      description: GPS location of the pickup point
+                      properties:
+                        longitude:
+                          type: string
+                          description: Longitude coordinate of the pickup location
+                          example: "40.7128"
+                        latitude:
+                          type: string
+                          description: Latitude coordinate of the pickup location
+                          example: "74.0060"
+                    status:
+                      type: string
+                      description: Status of the pickup (e.g., SCHEDULED, COMPLETED, BUSY)
+                      example: "SCHEDULED"
+                    trashType:
+                      type: string
+                      description: Type of trash collected at the pickup point
+                      example: "HAZARDOUS"
