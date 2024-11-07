@@ -155,7 +155,7 @@ paths:
 
 
 
-  /api/users/{adria_id}/schedules:
+  /api/users/{adria_id}/schedules/create:
     post:
       summary: Create a new schedule
       description: Creates a new schedule for the specified user
@@ -275,4 +275,79 @@ paths:
           description: Invalid input or missing required fields
         "500":
           description: Internal server error
+
+  /api/users/{adria_id}/schedules:
+    get:
+      summary: Request a list of all schedules for a specified user
+      description: Returns an array of objects representing a schedule.
+      operationId: getSchedules
+      tags:
+        - Get all schedules
+      parameters:
+        - name: adria_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: Data required to update the schedule
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                adriaId:
+                  type: string
+                  description: Unique identifier for the user
+                  example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
+
+      responses:
+        "200":
+          description: Successful response containing the list of schedules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    scheduleId:
+                      type: string
+                      description: Unique identifier for the schedule
+                      example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
+                    trashType:
+                      type: string
+                      description: Type of trash for the schedule (e.g., RECYCLABLE, HAZARDOUS, BULK)
+                      example: "HAZARDOUS"
+                    frequency:
+                      type: string
+                      description: Frequency of the pickup (e.g., WEEKLY, BI_WEEKLY, TRI_WEEKLY)
+                      example: "WEEKLY"
+                    scheduleDate:
+                      type: object
+                      description: Details of the scheduled day and time
+                      properties:
+                        scheduleDay:
+                          type: string
+                          description: Day of the week for the schedule
+                          example: "MONDAY"
+                        scheduleTime:
+                          type: string
+                          description: Time of the pickup, represented in a specific format
+                          example: "16651"
+                    lastScheduledDate:
+                      type: object
+                      description: The last date on which the schedule was executed
+                      properties:
+                        day:
+                          type: string
+                          description: Day of the month
+                          example: "21"
+                        month:
+                          type: string
+                          description: Month name
+                          example: "april"
+
+
 
