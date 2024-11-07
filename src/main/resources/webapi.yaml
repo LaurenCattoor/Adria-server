@@ -107,3 +107,50 @@ paths:
       responses:
         "204":
           description: Status updated successfully
+
+  /api/drones/{drone_id}/pickup/completed:
+    post:
+      summary: Drone sends the data of the collected pickup
+      description: When a drone completes a pickup, it sends all necessary data about it to the server.
+      operationId: sendPickupData
+      tags:
+        - Pickup Data
+      parameters:
+        - name: drone_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: Drone sends this data when it has completed a pickup.
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                location:
+                  type: object
+                  description: Coordinates of the pickup location
+                  properties:
+                    latitude:
+                      type: string
+                      description: Latitude coordinate
+                      example: "79.1960"
+                    longitude:
+                      type: string
+                      description: Longitude coordinate
+                      example: "32.1537"
+                weight:
+                  type: string
+                  description: Weight of the collected trash
+                  example: "7"
+                status:
+                  type: string
+                  description: Status of the drone after it has completed a pickup
+                  example: "available"
+      responses:
+        "204":
+          description: Pickup status updated successfully
+
+
