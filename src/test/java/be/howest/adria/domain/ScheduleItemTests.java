@@ -64,5 +64,18 @@ class ScheduleItemTests {
         assertEquals(frequency, scheduleItem.getFrequency());
     }
 
+    @Test
+    void testGetScheduleDate() {
+        UUID scheduleId = UUID.randomUUID();
+        UUID userId = UUID.randomUUID();
+        TrashType trashType = TrashType.HOUSEHOLD;
+        ScheduleFrequency frequency = ScheduleFrequency.WEEKLY;
+        DayOfTheWeek dayOfTheWeek = DayOfTheWeek.MONDAY;
+        ScheduleDate scheduleDate = new ScheduleDate(dayOfTheWeek, 10247);
+
+        ScheduleItem scheduleItem = ScheduleItem.create(scheduleId, userId, trashType, frequency, scheduleDate);
+
+        assertEquals(scheduleDate, scheduleItem.getScheduleDate());
+    }
 
 }
