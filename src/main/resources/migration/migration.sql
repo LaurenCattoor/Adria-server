@@ -4,57 +4,79 @@
 ----------------------------------
 */
 
-DROP TABLE IF EXISTS `users`;
-DROP TABLE IF EXISTS `subscriptions`;
-DROP TABLE IF EXISTS `drones`;
-DROP TABLE IF EXISTS `pickups`;
-DROP TABLE IF EXISTS `schedule_items`;
+DROP TABLE IF EXISTS accounts;
+DROP TABLE IF EXISTS profiles;
+DROP TABLE IF EXISTS profile_scheduleItems;
+DROP TABLE IF EXISTS scheduled_items;
+DROP TABLE IF EXISTS pickup_points;
+DROP TABLE IF EXISTS pickups;
+DROP TABLE IF EXISTS drones;
 
-CREATE TABLE `users`
+
+-- here goes all of the registered accounts;
+CREATE TABLE accounts
 (
-    user_id         TINYTEXT PRIMARY KEY,
-    name            VARCHAR NOT NULL,
-    subscription_id VARCHAR,
-    FOREIGN KEY (subscription_id) REFERENCES subscriptions (subscription_id)
+    adria_id     TINYTEXT PRIMARY KEY,
+    account_name VARCHAR(100)
 );
 
-CREATE TABLE `subscriptions`
+-- here goes all of the profiles accordingly to their accounts;
+CREATE TABLE profiles
 (
-    subscription_id TINYTEXT PRIMARY KEY,
-    start_date      DATE NOT NULL,
-    end_date        DATE NOT NULL,
-    price           REAL NOT NULL
+    adria_id     TINYTEXT,
+    profile_name VARCHAR(100),
+    PRIMARY KEY (adria_id, profile_name),
+    FOREIGN KEY (adria_id) REFERENCES accounts (adria_id)
 );
 
-CREATE TABLE `drones`
+CREATE TABLE profile_scheduleItems
 (
-    drone_id            TINYTEXT PRIMARY KEY,
-    amount_of_flights   INTEGER DEFAULT 0,
-    max_capacity        REAL    NOT NULL,
-    current_location_id VARCHAR,
-    status              VARCHAR NOT NULL
+    adria_id         TINYTEXT,
+    profile_name     VARCHAR(100),
+    schedule_item_id TINYTEXT,
+    PRIMARY KEY (adria_id, profile_name, schedule_item_id),
+    FOREIGN KEY (adria_id, profile_name) REFERENCES Profile (adria_id, profile_name),
+    FOREIGN KEY (schedule_item_id) REFERENCES scheduled_items (schedule_item_id)
 );
 
-CREATE TABLE `pickups`
+CREATE TABLE scheduled_items
 (
-    pickup_id          TINYTEXT PRIMARY KEY,
-    drone_id           TINYTEXT NOT NULL,
-    pickup_time        DATETIME NOT NULL,
-    pickup_location_id VARCHAR  NOT NULL,
-    user_id            VARCHAR  NOT NULL,
-    trash_type         VARCHAR  NOT NULL,
-    status             VARCHAR  NOT NULL,
-    FOREIGN KEY (drone_id) REFERENCES drones (drone_id),
-    FOREIGN KEY (user_id) REFERENCES users (user_id)
-);
-
-CREATE TABLE `schedule_items`
-(
-    schedule_id         TINYTEXT PRIMARY KEY,
-    user_id             VARCHAR NOT NULL,
-    trash_type          VARCHAR NOT NULL,
-    frequency           VARCHAR NOT NULL,
-    schedule_date_id    VARCHAR NOT NULL,
+    schedule_item_id    TINYTEXT PRIMARY KEY,
+    trash_type          VARCHAR(50),
+    frequency           VARCHAR(50),
+    day                 VARCHAR(50),
+    time                TIME,
     last_scheduled_date DATE,
-    FOREIGN KEY (user_id) REFERENCES users (user_id)
+    disabled            BOOLEAN
+);
+
+CREATE TABLE pickup_points
+(
+    adria_id         TINYTEXT,
+    profile_name     VARCHAR(100),
+    pickup_point_name VARCHAR(100),
+    PRIMARY KEY (adria_id, profile_name, pickup_point_name),
+    FOREIGN KEY (adria_id, profile_name) REFERENCES Profile (adria_id, profile_name)
+);
+
+CREATE TABLE pickups
+(
+    pickupId    TINYTEXT PRIMARY KEY,
+    adria_id     TINYTEXT,
+    profile_name VARCHAR(100),
+    drone_id    TINYTEXT,
+    location    VARCHAR(255),
+    date_time    DATETIME,
+    trash_type   VARCHAR(50),
+    status      VARCHAR(50),
+    FOREIGN KEY (adria_id, profile_name) REFERENCES Profile (adria_id, profile_name),
+    FOREIGN KEY (drone_id) REFERENCES Drone (drone_id)
+);
+
+CREATE TABLE drones
+(
+    drone_id        TINYTEXT PRIMARY KEY,
+    amount_of_flights INT,
+    max_capacity     DECIMAL(10, 2),
+    condition       VARCHAR(50)
 );
