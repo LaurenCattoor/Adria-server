@@ -20,7 +20,7 @@ public class ScheduleItemsByUserId implements UseCase<ScheduleItemsByUserIdInput
 
     @Override
     public void execute(ScheduleItemsByUserIdInput input) {
-        List<ScheduleItem> scheduleItems = scheduleItemRepository.byUserId(input.userId());
+        List<ScheduleItem> scheduleItems = scheduleItemRepository.byUserId(input.userId);
         outputPort.present(new ScheduleItemsByUserIdOutput(scheduleItems));
     }
 }
