@@ -20,8 +20,10 @@ class PickupTests {
         TrashType trashType = TrashType.HOUSEHOLD;
 
         Pickup pickup = Pickup.create(pickupId, droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+        Pickup pickup1 = Pickup.create(droneId, pickupTime, pickupLocation, pickupStatus, trashType);
 
         assertNotNull(pickup);
+        assertNotNull(pickup1);
     }
 
     @Test
