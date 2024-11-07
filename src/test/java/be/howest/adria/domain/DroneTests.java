@@ -28,4 +28,13 @@ public class DroneTests {
         assertEquals(0, drone.getAmountOfFlights());
     }
 
+    @Test
+    public void testGetMaxCapacity() {
+        UUID droneId = UUID.randomUUID();
+        Location currentLocation = new Location(24.9,9.2, 0.5);
+        DroneStatus status = DroneStatus.AVAILABLE;
+        Drone drone = Drone.create(droneId, 0, 100, currentLocation, status);
+
+        assertEquals(100, drone.getMaxCapacity());
+    }
 }
