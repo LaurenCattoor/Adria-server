@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class DroneTests {
 
@@ -95,5 +96,15 @@ public class DroneTests {
         drone.incrementFlights();
 
         assertEquals(2, drone.getAmountOfFlights());
+    }
+
+    @Test
+    public void testIsAvailable() {
+        UUID droneId = UUID.randomUUID();
+        Location currentLocation = new Location(24.9,9.2, 0.5);
+        DroneStatus status = DroneStatus.AVAILABLE;
+        Drone drone = Drone.create(droneId, 0, 100, currentLocation, status);
+
+        assertTrue(drone.isAvailable());
     }
 }
