@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class DroneTests {
 
     @Test
-    public void testGetDroneId() {
+    void testGetDroneId() {
         UUID droneId = UUID.randomUUID();
         Location currentLocation = new Location(24.9,9.2, 0.5);
         DroneStatus status = DroneStatus.AVAILABLE;
@@ -20,7 +20,7 @@ public class DroneTests {
     }
 
     @Test
-    public void testGetAmountOfFlights() {
+    void testGetAmountOfFlights() {
         UUID droneId = UUID.randomUUID();
         Location currentLocation = new Location(24.9,9.2, 0.5);
         DroneStatus status = DroneStatus.AVAILABLE;
@@ -30,7 +30,7 @@ public class DroneTests {
     }
 
     @Test
-    public void testGetMaxCapacity() {
+    void testGetMaxCapacity() {
         UUID droneId = UUID.randomUUID();
         Location currentLocation = new Location(24.9,9.2, 0.5);
         DroneStatus status = DroneStatus.AVAILABLE;
@@ -40,7 +40,7 @@ public class DroneTests {
     }
 
     @Test
-    public void testGetCurrentLocation() {
+    void testGetCurrentLocation() {
         UUID droneId = UUID.randomUUID();
         Location currentLocation = new Location(24.9,9.2, 0.5);
         DroneStatus status = DroneStatus.AVAILABLE;
@@ -50,7 +50,7 @@ public class DroneTests {
     }
 
     @Test
-    public void testGetDroneStatus() {
+    void testGetDroneStatus() {
         UUID droneId = UUID.randomUUID();
         Location currentLocation = new Location(24.9,9.2, 0.5);
         DroneStatus status = DroneStatus.AVAILABLE;
@@ -60,7 +60,7 @@ public class DroneTests {
     }
 
     @Test
-    public void testSetCurrentLocation() {
+    void testSetCurrentLocation() {
         UUID droneId = UUID.randomUUID();
         Location currentLocation = new Location(24.9,9.2, 0.5);
         DroneStatus status = DroneStatus.AVAILABLE;
@@ -73,7 +73,7 @@ public class DroneTests {
     }
 
     @Test
-    public void testSetDroneStatus() {
+    void testSetDroneStatus() {
         UUID droneId = UUID.randomUUID();
         Location currentLocation = new Location(24.9,9.2, 0.5);
         DroneStatus status = DroneStatus.AVAILABLE;
@@ -86,7 +86,7 @@ public class DroneTests {
     }
 
     @Test
-    public void testIncrementFlights() {
+    void testIncrementFlights() {
         UUID droneId = UUID.randomUUID();
         Location currentLocation = new Location(24.9,9.2, 0.5);
         DroneStatus status = DroneStatus.AVAILABLE;
@@ -99,7 +99,7 @@ public class DroneTests {
     }
 
     @Test
-    public void testIsAvailable() {
+    void testIsAvailable() {
         UUID droneId = UUID.randomUUID();
         Location currentLocation = new Location(24.9,9.2, 0.5);
         DroneStatus status = DroneStatus.AVAILABLE;

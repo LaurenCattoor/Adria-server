@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class PickupTests {
 
     @Test
-    public void testGetPickupId() {
+    void testGetPickupId() {
         UUID pickupId = UUID.randomUUID();
         UUID droneId = UUID.randomUUID();
         Date pickupTime = new Date();
@@ -25,7 +25,7 @@ public class PickupTests {
     }
 
     @Test
-    public void testGetDroneId() {
+    void testGetDroneId() {
         UUID pickupId = UUID.randomUUID();
         UUID droneId = UUID.randomUUID();
         Date pickupTime = new Date();
@@ -39,7 +39,7 @@ public class PickupTests {
     }
 
     @Test
-    public void testGetPickupTime() {
+    void testGetPickupTime() {
         UUID pickupId = UUID.randomUUID();
         UUID droneId = UUID.randomUUID();
         Date pickupTime = new Date();
@@ -53,7 +53,7 @@ public class PickupTests {
     }
 
     @Test
-    public void testGetPickupLocation() {
+    void testGetPickupLocation() {
         UUID pickupId = UUID.randomUUID();
         UUID droneId = UUID.randomUUID();
         Date pickupTime = new Date();
@@ -67,7 +67,7 @@ public class PickupTests {
     }
 
     @Test
-    public void testGetStatus() {
+    void testGetStatus() {
         UUID pickupId = UUID.randomUUID();
         UUID droneId = UUID.randomUUID();
         Date pickupTime = new Date();
@@ -81,7 +81,7 @@ public class PickupTests {
     }
 
     @Test
-    public void testGetTrashType() {
+    void testGetTrashType() {
         UUID pickupId = UUID.randomUUID();
         UUID droneId = UUID.randomUUID();
         Date pickupTime = new Date();
@@ -95,7 +95,7 @@ public class PickupTests {
     }
 
     @Test
-    public void testSetPickupStatus() {
+    void testSetPickupStatus() {
         UUID pickupId = UUID.randomUUID();
         UUID droneId = UUID.randomUUID();
         Date pickupTime = new Date();
@@ -110,7 +110,7 @@ public class PickupTests {
     }
 
     @Test
-    public void testSetPickupLocation() {
+    void testSetPickupLocation() {
         UUID pickupId = UUID.randomUUID();
         UUID droneId = UUID.randomUUID();
         Date pickupTime = new Date();
@@ -126,7 +126,7 @@ public class PickupTests {
     }
 
     @Test
-    public void testSetPickupTime() {
+    void testSetPickupTime() {
         UUID pickupId = UUID.randomUUID();
         UUID droneId = UUID.randomUUID();
         Date pickupTime = new Date();
