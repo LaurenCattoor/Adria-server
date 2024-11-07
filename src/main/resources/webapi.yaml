@@ -349,5 +349,61 @@ paths:
                           description: Month name
                           example: "april"
 
+  /api/drones:
+    get:
+      summary: Request a list of all drones
+      description: Returns an array of objects representing all drones.
+      operationId: getDrones
+      tags:
+        - Get all drones
+      requestBody:
+        description: Data required to request the data for all drones.
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                adriaId:
+                  type: string
+                  description: Unique identifier for the user
+                  example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
 
-
+      responses:
+        "200":
+          description: Successful response containing the list of drones
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    droneId:
+                      type: string
+                      description: Unique identifier for the drone
+                      example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
+                    maxCapacity:
+                      type: string
+                      description: Maximum weight capacity of the drone
+                      example: "150"
+                    amountOfFlights:
+                      type: string
+                      description: Number of flights the drone has completed that day
+                      example: "7"
+                    status:
+                      type: string
+                      description: Current status of the drone (e.g., AVAILABLE, BUSY, FAILURE)
+                      example: "BUSY"
+                    currentLocation:
+                      type: object
+                      description: Current GPS location of the drone
+                      properties:
+                        longitude:
+                          type: string
+                          description: Longitude coordinate of the drone's location
+                          example: "40.7128"
+                        latitude:
+                          type: string
+                          description: Latitude coordinate of the drone's location
+                          example: "74.0060"
