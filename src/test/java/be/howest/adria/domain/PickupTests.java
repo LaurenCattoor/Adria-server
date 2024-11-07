@@ -108,4 +108,20 @@ public class PickupTests {
 
         assertEquals(PickupStatus.COMPLETED, pickup.getStatus());
     }
+
+    @Test
+    public void testSetPickupLocation() {
+        UUID pickupId = UUID.randomUUID();
+        UUID droneId = UUID.randomUUID();
+        Date pickupTime = new Date();
+        Location pickupLocation = new Location(24.9, 9.2, 0.5);
+        PickupStatus pickupStatus = PickupStatus.SCHEDULED;
+        TrashType trashType = TrashType.HOUSEHOLD;
+
+        Pickup pickup = Pickup.create(pickupId, droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+        Location newLocation = new Location(26, 9.2, 0.5);
+        pickup.setPickupLocation(newLocation);
+
+        assertEquals(newLocation, pickup.getPickupLocation());
+    }
 }
