@@ -43,4 +43,14 @@ class AccountTests {
 
         assertEquals("Adria", account.getName());
     }
+
+    @Test
+    void testGetSubscription(){
+        UUID accountId = UUID.randomUUID();
+        Subscription subscription = Subscription.create(UUID.randomUUID(), new Date(), 6, new Date());
+
+        Account account = Account.create(accountId, "Adria", subscription);
+
+        assertEquals(subscription, account.getSubscription());
+    }
 }
