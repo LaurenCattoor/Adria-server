@@ -7,10 +7,10 @@ import io.vertx.ext.web.RoutingContext;
 
 import java.util.List;
 
-public class ScheduleItemsByUserIdResponseHandler implements ResponseHandler<List<ScheduleItem>> {
+public class ScheduleItemsByAccountIdResponseHandler implements ResponseHandler<List<ScheduleItem>> {
     private final RoutingContext ctx;
 
-    public ScheduleItemsByUserIdResponseHandler(RoutingContext ctx) {
+    public ScheduleItemsByAccountIdResponseHandler(RoutingContext ctx) {
         this.ctx = ctx;
     }
 

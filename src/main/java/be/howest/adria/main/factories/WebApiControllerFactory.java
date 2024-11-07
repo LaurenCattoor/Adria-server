@@ -1,12 +1,12 @@
 package be.howest.adria.main.factories;
 
 import be.howest.adria.application.contracts.repositories.ScheduleItemRepository;
-import be.howest.adria.application.pickupdrones.ScheduleItemsByUserId;
+import be.howest.adria.application.pickupdrones.ScheduleItemsByAccountId;
 import be.howest.adria.infrastructure.persistence.repositories.SqliteScheduleItemRepository;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
-import be.howest.adria.infrastructure.webapi.controllers.ScheduleItemsByUserIdController;
-import be.howest.adria.infrastructure.webapi.presenters.ScheduleItemsByUserIdPresenter;
-import be.howest.adria.infrastructure.webapi.responsehandlers.ScheduleItemsByUserIdResponseHandler;
+import be.howest.adria.infrastructure.webapi.controllers.ScheduleItemsByAccountIdController;
+import be.howest.adria.infrastructure.webapi.presenters.ScheduleItemsByAccountIdPresenter;
+import be.howest.adria.infrastructure.webapi.responsehandlers.ScheduleItemsByAccountIdResponseHandler;
 import be.howest.adria.infrastructure.webapi.shared.Request;
 import io.vertx.ext.web.RoutingContext;
 
@@ -32,10 +32,10 @@ public class WebApiControllerFactory {
     }
 
     private Controller<Request> createScheduleItemsByUserIdController(RoutingContext ctx) {
-        ScheduleItemsByUserIdResponseHandler responseHandler = new ScheduleItemsByUserIdResponseHandler(ctx);
-        ScheduleItemsByUserIdPresenter outPort = new ScheduleItemsByUserIdPresenter(responseHandler);
-        ScheduleItemsByUserId useCase = new ScheduleItemsByUserId(scheduleItemRepository, outPort);
+        ScheduleItemsByAccountIdResponseHandler responseHandler = new ScheduleItemsByAccountIdResponseHandler(ctx);
+        ScheduleItemsByAccountIdPresenter outPort = new ScheduleItemsByAccountIdPresenter(responseHandler);
+        ScheduleItemsByAccountId useCase = new ScheduleItemsByAccountId(scheduleItemRepository, outPort);
 
-        return new ScheduleItemsByUserIdController(useCase);
+        return new ScheduleItemsByAccountIdController(useCase);
     }
 }

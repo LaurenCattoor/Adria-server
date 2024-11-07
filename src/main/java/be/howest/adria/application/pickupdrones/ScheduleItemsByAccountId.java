@@ -7,20 +7,20 @@ import be.howest.adria.domain.ScheduleItem;
 
 import java.util.List;
 
-public class ScheduleItemsByUserId implements UseCase<ScheduleItemsByUserIdInput> {
-    private final OutputPort<ScheduleItemsByUserIdOutput> outputPort;
+public class ScheduleItemsByAccountId implements UseCase<ScheduleItemsByAccountIdInput> {
+    private final OutputPort<ScheduleItemsByAccountIdOutput> outputPort;
     private final ScheduleItemRepository scheduleItemRepository;
 
-    public ScheduleItemsByUserId(
+    public ScheduleItemsByAccountId(
             ScheduleItemRepository scheduleItemRepository,
-            OutputPort<ScheduleItemsByUserIdOutput> outputPort) {
+            OutputPort<ScheduleItemsByAccountIdOutput> outputPort) {
         this.outputPort = outputPort;
         this.scheduleItemRepository = scheduleItemRepository;
     }
 
     @Override
-    public void execute(ScheduleItemsByUserIdInput input) {
-        List<ScheduleItem> scheduleItems = scheduleItemRepository.byUserId(input.userId);
-        outputPort.present(new ScheduleItemsByUserIdOutput(scheduleItems));
+    public void execute(ScheduleItemsByAccountIdInput input) {
+        List<ScheduleItem> scheduleItems = scheduleItemRepository.byAccountId(input.accountId);
+        outputPort.present(new ScheduleItemsByAccountIdOutput(scheduleItems));
     }
 }
