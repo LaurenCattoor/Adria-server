@@ -103,3 +103,7 @@ paths:
                 status:
                   type: string
                   description: Current status of the drone (arrived, busy, ...)
+
+      responses:
+        "204":
+          description: Status updated successfully
