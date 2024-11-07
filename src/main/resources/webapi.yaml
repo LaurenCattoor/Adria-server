@@ -210,7 +210,69 @@ paths:
         "500":
           description: Internal server error
 
-
-
-
+  /api/users/{adria_id}/schedules/{schedule_id}/update:
+    post:
+      summary: Update an existing schedule
+      description: Updates an existing schedule for the specified user
+      operationId: updateSchedule
+      tags:
+        - Update Schedule
+      parameters:
+        - name: adria_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: schedule_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: Data required to update the schedule
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                adriaId:
+                  type: string
+                  description: Unique identifier for the user
+                  example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
+                trashType:
+                  type: string
+                  description: Type of trash to be collected (e.g., RECYCLABLE, HAZARDOUS, etc.)
+                  example: "HAZARDOUS"
+                frequency:
+                  type: string
+                  description: Frequency of the pickup (e.g., DAILY, WEEKLY, BI_WEEKLY)
+                  example: "WEEKLY"
+                scheduleDate:
+                  type: object
+                  description: Date and time details of the schedule
+                  properties:
+                    scheduleDay:
+                      type: string
+                      description: Day of the week for the schedule (e.g., MONDAY, TUESDAY, etc.)
+                      example: "MONDAY"
+                    scheduleTime:
+                      type: string
+                      description: Time when drone should pick up the trash in specific format (seconds since midnight)
+                      example: "16555"
+      responses:
+        "204":
+          description: Schedule updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Your schedule was updated successfully!"
+        "400":
+          description: Invalid input or missing required fields
+        "500":
+          description: Internal server error
 
