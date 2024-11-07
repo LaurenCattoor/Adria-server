@@ -4,57 +4,57 @@
 ----------------------------------
 */
 
-DROP TABLE IF EXISTS `Users`;
-DROP TABLE IF EXISTS `Subscriptions`;
-DROP TABLE IF EXISTS `Drones`;
-DROP TABLE IF EXISTS `Pickups`;
-DROP TABLE IF EXISTS `ScheduleItems`;
+DROP TABLE IF EXISTS `users`;
+DROP TABLE IF EXISTS `subscriptions`;
+DROP TABLE IF EXISTS `drones`;
+DROP TABLE IF EXISTS `pickups`;
+DROP TABLE IF EXISTS `schedule_items`;
 
-CREATE TABLE `Users`
+CREATE TABLE `users`
 (
-    userId         TINYTEXT PRIMARY KEY,
-    name           VARCHAR NOT NULL,
-    subscriptionId VARCHAR,
-    FOREIGN KEY (subscriptionId) REFERENCES Subscriptions (subscriptionId)
+    user_id         TINYTEXT PRIMARY KEY,
+    name            VARCHAR NOT NULL,
+    subscription_id VARCHAR,
+    FOREIGN KEY (subscription_id) REFERENCES subscriptions (subscription_id)
 );
 
-CREATE TABLE `Subscriptions`
+CREATE TABLE `subscriptions`
 (
-    subscriptionId TINYTEXT PRIMARY KEY,
-    startDate      DATE NOT NULL,
-    endDate        DATE NOT NULL,
+    subscription_id TINYTEXT PRIMARY KEY,
+    start_date      DATE NOT NULL,
+    end_date        DATE NOT NULL,
     price           REAL NOT NULL
 );
 
-CREATE TABLE `Drones`
+CREATE TABLE `drones`
 (
-    droneId           TINYTEXT PRIMARY KEY,
-    amountOfFlights   INTEGER DEFAULT 0,
-    maxCapacity       REAL    NOT NULL,
-    currentLocationId VARCHAR,
-    status            VARCHAR NOT NULL
+    drone_id            TINYTEXT PRIMARY KEY,
+    amount_of_flights   INTEGER DEFAULT 0,
+    max_capacity        REAL    NOT NULL,
+    current_location_id VARCHAR,
+    status              VARCHAR NOT NULL
 );
 
-CREATE TABLE `Pickups`
+CREATE TABLE `pickups`
 (
-    pickupId         TINYTEXT PRIMARY KEY,
-    droneId          TINYTEXT  NOT NULL,
-    pickupTime       DATETIME NOT NULL,
-    pickupLocationId VARCHAR  NOT NULL,
-    userId           VARCHAR  NOT NULL,
-    trashType        VARCHAR  NOT NULL,
-    status           VARCHAR  NOT NULL,
-    FOREIGN KEY (droneId) REFERENCES Drones (droneId),
-    FOREIGN KEY (userId) REFERENCES `Users` (userId)
+    pickup_id          TINYTEXT PRIMARY KEY,
+    drone_id           TINYTEXT NOT NULL,
+    pickup_time        DATETIME NOT NULL,
+    pickup_location_id VARCHAR  NOT NULL,
+    user_id            VARCHAR  NOT NULL,
+    trash_type         VARCHAR  NOT NULL,
+    status             VARCHAR  NOT NULL,
+    FOREIGN KEY (drone_id) REFERENCES drones (drone_id),
+    FOREIGN KEY (user_id) REFERENCES users (user_id)
 );
 
-CREATE TABLE `ScheduleItems`
+CREATE TABLE `schedule_items`
 (
-    scheduleId        TINYTEXT PRIMARY KEY,
-    userId            VARCHAR NOT NULL,
-    trashType         VARCHAR NOT NULL,
-    frequency         VARCHAR NOT NULL,
-    scheduleDateId    VARCHAR NOT NULL,
-    lastScheduledDate DATE,
-    FOREIGN KEY (userId) REFERENCES `Users` (userId)
+    schedule_id         TINYTEXT PRIMARY KEY,
+    user_id             VARCHAR NOT NULL,
+    trash_type          VARCHAR NOT NULL,
+    frequency           VARCHAR NOT NULL,
+    schedule_date_id    VARCHAR NOT NULL,
+    last_scheduled_date DATE,
+    FOREIGN KEY (user_id) REFERENCES users (user_id)
 );
