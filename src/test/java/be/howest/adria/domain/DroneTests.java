@@ -83,4 +83,17 @@ public class DroneTests {
 
         assertEquals(newStatus, drone.getDroneStatus());
     }
+
+    @Test
+    public void testIncrementFlights() {
+        UUID droneId = UUID.randomUUID();
+        Location currentLocation = new Location(24.9,9.2, 0.5);
+        DroneStatus status = DroneStatus.AVAILABLE;
+        Drone drone = Drone.create(droneId, 0, 100, currentLocation, status);
+
+        drone.incrementFlights();
+        drone.incrementFlights();
+
+        assertEquals(2, drone.getAmountOfFlights());
+    }
 }
