@@ -571,3 +571,65 @@ paths:
                       type: string
                       description: Type of trash collected at the pickup point
                       example: "HAZARDOUS"
+
+  /api/users/{adia_id}/pickup/locations:
+    post:
+      summary: Create a new pickup point
+      description: Creates a new pickup point for the specified user
+      operationId: createPickupPoint
+      tags:
+        - Create Pickup Point
+      parameters:
+        - name: adria_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: Data required to create a pickup point
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                adriaId:
+                  type: string
+                  description: Unique identifier for the user
+                  example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
+                locationName:
+                  type: string
+                  description: The custom name for the location
+                  example: "Example Location"
+                location:
+                  type: object
+                  description: Coordinates of the pickup location
+                  properties:
+                    longitude:
+                      type: string
+                      description: Longitude coordinate
+                      example: "32.1537"
+                    latitude:
+                      type: string
+                      description: Latitude coordinate
+                      example: "79.1960"
+                    height:
+                      type: string
+                      description: Height of the pickup point
+                      example: "7"
+
+      responses:
+        "201":
+          description: Pickup point created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Your pickup point was created successfully!"
+        "400":
+          description: Invalid input or missing required fields
+        "500":
+          description: Internal server error
