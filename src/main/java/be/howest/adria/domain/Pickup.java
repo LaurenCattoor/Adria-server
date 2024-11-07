@@ -5,28 +5,34 @@ import java.util.UUID;
 
 public class Pickup {
     private final UUID pickupId;
+    private final UUID accountId;
     private final UUID droneId;
     private Date pickupTime;
     private Location pickupLocation;
     private PickupStatus pickupStatus;
     private final TrashType trashType;
 
-    public static Pickup create(UUID droneId, Date pickupTime, Location pickupLocation, PickupStatus pickupStatus, TrashType trashType){
-        return create(UUID.randomUUID(), droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+    public static Pickup create(UUID droneId, UUID accountId, Date pickupTime, Location pickupLocation, PickupStatus pickupStatus, TrashType trashType){
+        return create(UUID.randomUUID(), accountId, droneId, pickupTime, pickupLocation, pickupStatus, trashType);
     }
 
-    public static Pickup create(UUID pickupId, UUID droneId, Date pickupTime, Location pickupLocation, PickupStatus pickupStatus, TrashType trashType){
+    public static Pickup create(UUID pickupId, UUID accountId, UUID droneId, Date pickupTime, Location pickupLocation, PickupStatus pickupStatus, TrashType trashType){
         // Validation...
-        return new Pickup(pickupId, droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+        return new Pickup(pickupId, accountId, droneId, pickupTime, pickupLocation, pickupStatus, trashType);
     }
 
-    private Pickup(UUID pickupId, UUID droneId, Date pickupTime, Location pickupLocation, PickupStatus pickupStatus, TrashType trashType){
+    private Pickup(UUID pickupId, UUID accountId, UUID droneId, Date pickupTime, Location pickupLocation, PickupStatus pickupStatus, TrashType trashType){
         this.pickupId = pickupId;
         this.droneId = droneId;
+        this.accountId = accountId;
         this.pickupTime = pickupTime;
         this.pickupLocation = pickupLocation;
         this.pickupStatus = pickupStatus;
         this.trashType = trashType;
+    }
+
+    public UUID getAccountId() {
+        return accountId;
     }
 
     public UUID getPickupId(){
