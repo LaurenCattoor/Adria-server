@@ -1,0 +1,27 @@
+package be.howest.adria.domain;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.Date;
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+class AccountTests {
+
+    @Test
+    void testCreateAccount() {
+        UUID accountId = UUID.randomUUID();
+        Subscription subscription = Subscription.create(UUID.randomUUID(), new Date(), 6, new Date());
+
+        Account account = Account.create(accountId, "Adria", subscription);
+        Account account1 = Account.create("Adria");
+        Account account2 = Account.create("Adria", subscription);
+
+        assertNotNull(account);
+        assertNotNull(account1);
+        assertNotNull(account2);
+    }
+
+
+}
