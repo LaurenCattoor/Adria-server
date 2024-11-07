@@ -1,33 +1,60 @@
 /*
 ----------------------------------
-- Create your migration scripts here
+-       Migration scripts        -
 ----------------------------------
 */
 
-DROP TABLE IF EXISTS todo_items;
-DROP TABLE IF EXISTS todo_lists;
-DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS `Users`;
+DROP TABLE IF EXISTS `Subscriptions`;
+DROP TABLE IF EXISTS `Drones`;
+DROP TABLE IF EXISTS `Pickups`;
+DROP TABLE IF EXISTS `ScheduleItems`;
 
-CREATE TABLE users
+CREATE TABLE `Users`
 (
-  id       VARCHAR PRIMARY KEY,
-  username VARCHAR NOT NULL
+    userId         TINYTEXT PRIMARY KEY,
+    name           VARCHAR NOT NULL,
+    subscriptionId VARCHAR,
+    FOREIGN KEY (subscriptionId) REFERENCES Subscriptions (subscriptionId)
 );
 
-CREATE TABLE todo_lists
+CREATE TABLE `Subscriptions`
 (
-  id          VARCHAR PRIMARY KEY,
-  title       VARCHAR,
-  user_id     VARCHAR NOT NULL,
-  is_in_trash BOOLEAN NOT NULL
+    subscriptionId TINYTEXT PRIMARY KEY,
+    startDate      DATE NOT NULL,
+    endDate        DATE NOT NULL,
+    price           REAL NOT NULL
 );
 
-CREATE TABLE todo_items
+CREATE TABLE `Drones`
 (
-  id            VARCHAR PRIMARY KEY,
-  description   VARCHAR,
-  deadline_date  DATE,
-  status        VARCHAR,
-  is_done       BOOLEAN NOT NULL,
-  todo_list_id  VARCHAR NOT NULL
+    droneId           TINYTEXT PRIMARY KEY,
+    amountOfFlights   INTEGER DEFAULT 0,
+    maxCapacity       REAL    NOT NULL,
+    currentLocationId VARCHAR,
+    status            VARCHAR NOT NULL
+);
+
+CREATE TABLE `Pickups`
+(
+    pickupId         TINYTEXT PRIMARY KEY,
+    droneId          TINYTEXT  NOT NULL,
+    pickupTime       DATETIME NOT NULL,
+    pickupLocationId VARCHAR  NOT NULL,
+    userId           VARCHAR  NOT NULL,
+    trashType        VARCHAR  NOT NULL,
+    status           VARCHAR  NOT NULL,
+    FOREIGN KEY (droneId) REFERENCES Drones (droneId),
+    FOREIGN KEY (userId) REFERENCES `Users` (userId)
+);
+
+CREATE TABLE `ScheduleItems`
+(
+    scheduleId        TINYTEXT PRIMARY KEY,
+    userId            VARCHAR NOT NULL,
+    trashType         VARCHAR NOT NULL,
+    frequency         VARCHAR NOT NULL,
+    scheduleDateId    VARCHAR NOT NULL,
+    lastScheduledDate DATE,
+    FOREIGN KEY (userId) REFERENCES `Users` (userId)
 );
