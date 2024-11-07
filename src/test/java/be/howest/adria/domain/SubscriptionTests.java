@@ -20,4 +20,16 @@ class SubscriptionTests {
         assertNotNull(subscription);
 
     }
+
+    @Test
+    void testGetSubscriptionId(){
+        UUID subscriptionId = UUID.randomUUID();
+        Date startDate = new Date();
+        float price = 0;
+        Date endDate = new Date();
+
+        Subscription subscription = Subscription.create(subscriptionId, startDate, price, endDate);
+
+        assertNotNull(subscription.getSubscriptionId());
+    }
 }
