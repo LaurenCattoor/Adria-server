@@ -23,5 +23,14 @@ class AccountTests {
         assertNotNull(account2);
     }
 
+    @Test
+    void testGetAccountId(){
+        UUID accountId = UUID.randomUUID();
+        Subscription subscription = Subscription.create(UUID.randomUUID(), new Date(), 6, new Date());
+
+        Account account = Account.create(accountId, "Adria", subscription);
+
+        assertNotNull(account.getAccountId());
+    }
 
 }
