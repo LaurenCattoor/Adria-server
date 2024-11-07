@@ -407,3 +407,44 @@ paths:
                           type: string
                           description: Latitude coordinate of the drone's location
                           example: "74.0060"
+
+  /api/users/{adria_id}/pickup/disable:
+    post:
+      summary: Disable next pickup
+      description: Disables the next pickup.
+      operationId: disablePickup
+      tags:
+        - Disable pickup
+      parameters:
+        - name: adria_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: Data required to create a schedule
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                adriaId:
+                  type: string
+                  description: Unique identifier for the user
+                  example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
+      responses:
+        "204":
+          description: Pickup disabled successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Your pickup was disabled successfully!"
+        "400":
+          description: Invalid input or missing required fields
+        "500":
+          description: Internal server error
