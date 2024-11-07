@@ -2,32 +2,32 @@ package be.howest.adria.domain;
 
 import java.util.UUID;
 
-public class User {
-    private final UUID userId;
+public class Account {
+    private final UUID accountId;
     private final String name;
     private Subscription subscription;
 
-    public static User create(String name){
+    public static Account create(String name){
         return create(name, null);
     }
 
-    public static User create(String name, Subscription subscription){
+    public static Account create(String name, Subscription subscription){
         return create(UUID.randomUUID(), name, subscription);
     }
 
-    public static User create(UUID userId, String name, Subscription subscription) {
+    public static Account create(UUID accountId, String name, Subscription subscription) {
         // Validation...
-        return new User(userId, name, subscription);
+        return new Account(accountId, name, subscription);
     }
 
-    private User(UUID userId, String name, Subscription subscription) {
+    private Account(UUID accountId, String name, Subscription subscription) {
         this.name = name;
-        this.userId = userId;
+        this.accountId = accountId;
         this.subscription = subscription;
     }
 
-    public UUID getUserId(){
-        return userId;
+    public UUID getAccountId(){
+        return accountId;
     }
 
     public String getName(){

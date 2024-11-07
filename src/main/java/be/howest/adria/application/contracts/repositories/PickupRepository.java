@@ -9,7 +9,7 @@ import java.util.UUID;
 public interface PickupRepository {
     List<Pickup> findAll();
 
-    List<Pickup> byUserId(UUID userId);
+    List<Pickup> byAccountId(UUID accountId);
 
     Optional<Pickup> byId(UUID id);
 

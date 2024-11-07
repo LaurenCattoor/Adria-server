@@ -9,7 +9,7 @@ import java.util.UUID;
 public interface ScheduleItemRepository {
     Optional<ScheduleItem> byId(UUID id);
 
-    List<ScheduleItem> byUserId(UUID userId);
+    List<ScheduleItem> byAccountId(UUID accountId);
 
     void save(ScheduleItem scheduleItem);
 
