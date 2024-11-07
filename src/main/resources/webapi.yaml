@@ -153,9 +153,10 @@ paths:
                       description: Height of the pickup location
                       example: 15.7
                 weight:
-                  type: string
+                  type: number
+                  format: float
                   description: Weight of the collected trash
-                  example: "7"
+                  example: 7.15
                 status:
                   type: string
                   description: Status of the drone after it has completed a pickup
@@ -269,7 +270,7 @@ paths:
                       description: Day of the week for the schedule (e.g., MONDAY, TUESDAY, etc.)
                       example: "MONDAY"
                     scheduleTime:
-                      type: string
+                      type: number
                       description: Time when drone should pick up the trash in specific format (seconds since midnight)
                       example: 16555
       responses:
