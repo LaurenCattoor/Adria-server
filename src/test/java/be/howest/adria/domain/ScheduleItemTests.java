@@ -10,13 +10,13 @@ class ScheduleItemTests {
     @Test
     void testGetScheduleItemId() {
         UUID scheduleId = UUID.randomUUID();
-        UUID userId = UUID.randomUUID();
+        UUID accountID = UUID.randomUUID();
         TrashType trashType = TrashType.HOUSEHOLD;
         ScheduleFrequency frequency = ScheduleFrequency.WEEKLY;
         DayOfTheWeek dayOfTheWeek = DayOfTheWeek.MONDAY;
         ScheduleDate scheduleDate = new ScheduleDate(dayOfTheWeek, 10247);
 
-        ScheduleItem scheduleItem = ScheduleItem.create(scheduleId, userId, trashType, frequency, scheduleDate);
+        ScheduleItem scheduleItem = ScheduleItem.create(scheduleId, accountID, trashType, frequency, scheduleDate);
 
         assertEquals(scheduleId, scheduleItem.getScheduleId());
     }
@@ -24,27 +24,27 @@ class ScheduleItemTests {
     @Test
     void testGetAccountId() {
         UUID scheduleId = UUID.randomUUID();
-        UUID userId = UUID.randomUUID();
+        UUID accountId = UUID.randomUUID();
         TrashType trashType = TrashType.HOUSEHOLD;
         ScheduleFrequency frequency = ScheduleFrequency.WEEKLY;
         DayOfTheWeek dayOfTheWeek = DayOfTheWeek.MONDAY;
         ScheduleDate scheduleDate = new ScheduleDate(dayOfTheWeek, 10247);
 
-        ScheduleItem scheduleItem = ScheduleItem.create(scheduleId, userId, trashType, frequency, scheduleDate);
+        ScheduleItem scheduleItem = ScheduleItem.create(scheduleId, accountId, trashType, frequency, scheduleDate);
 
-        assertEquals(userId, scheduleItem.getAccountId());
+        assertEquals(accountId, scheduleItem.getAccountId());
     }
 
     @Test
     void testGetTrashType() {
         UUID scheduleId = UUID.randomUUID();
-        UUID userId = UUID.randomUUID();
+        UUID accountId = UUID.randomUUID();
         TrashType trashType = TrashType.HOUSEHOLD;
         ScheduleFrequency frequency = ScheduleFrequency.WEEKLY;
         DayOfTheWeek dayOfTheWeek = DayOfTheWeek.MONDAY;
         ScheduleDate scheduleDate = new ScheduleDate(dayOfTheWeek, 10247);
 
-        ScheduleItem scheduleItem = ScheduleItem.create(scheduleId, userId, trashType, frequency, scheduleDate);
+        ScheduleItem scheduleItem = ScheduleItem.create(scheduleId, accountId, trashType, frequency, scheduleDate);
 
         assertEquals(trashType, scheduleItem.getTrashType());
     }
@@ -53,13 +53,13 @@ class ScheduleItemTests {
     @Test
     void testGetFrequency() {
         UUID scheduleId = UUID.randomUUID();
-        UUID userId = UUID.randomUUID();
+        UUID accountId = UUID.randomUUID();
         TrashType trashType = TrashType.HOUSEHOLD;
         ScheduleFrequency frequency = ScheduleFrequency.WEEKLY;
         DayOfTheWeek dayOfTheWeek = DayOfTheWeek.MONDAY;
         ScheduleDate scheduleDate = new ScheduleDate(dayOfTheWeek, 10247);
 
-        ScheduleItem scheduleItem = ScheduleItem.create(scheduleId, userId, trashType, frequency, scheduleDate);
+        ScheduleItem scheduleItem = ScheduleItem.create(scheduleId, accountId, trashType, frequency, scheduleDate);
 
         assertEquals(frequency, scheduleItem.getFrequency());
     }
@@ -67,13 +67,13 @@ class ScheduleItemTests {
     @Test
     void testGetScheduleDate() {
         UUID scheduleId = UUID.randomUUID();
-        UUID userId = UUID.randomUUID();
+        UUID accountId = UUID.randomUUID();
         TrashType trashType = TrashType.HOUSEHOLD;
         ScheduleFrequency frequency = ScheduleFrequency.WEEKLY;
         DayOfTheWeek dayOfTheWeek = DayOfTheWeek.MONDAY;
         ScheduleDate scheduleDate = new ScheduleDate(dayOfTheWeek, 10247);
 
-        ScheduleItem scheduleItem = ScheduleItem.create(scheduleId, userId, trashType, frequency, scheduleDate);
+        ScheduleItem scheduleItem = ScheduleItem.create(scheduleId, accountId, trashType, frequency, scheduleDate);
 
         assertEquals(scheduleDate, scheduleItem.getScheduleDate());
     }
