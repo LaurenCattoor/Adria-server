@@ -45,4 +45,16 @@ class SubscriptionTests {
 
         assertEquals(startDate, subscription.getStartDate());
     }
+
+    @Test
+    void testGetPrice(){
+        UUID subscriptionId = UUID.randomUUID();
+        Date startDate = new Date();
+        float price = 0;
+        Date endDate = new Date();
+
+        Subscription subscription = Subscription.create(subscriptionId, startDate, price, endDate);
+
+        assertEquals(price, subscription.getPrice());
+    }
 }
