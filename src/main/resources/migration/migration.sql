@@ -55,6 +55,7 @@ CREATE TABLE pickup_points
     adria_id         TINYTEXT,
     profile_name     VARCHAR(100),
     pickup_point_name VARCHAR(100),
+    location    VARCHAR(255),
     PRIMARY KEY (adria_id, profile_name, pickup_point_name),
     FOREIGN KEY (adria_id, profile_name) REFERENCES Profile (adria_id, profile_name)
 );
