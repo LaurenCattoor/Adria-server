@@ -25,6 +25,18 @@ class SubscriptionTests {
     }
 
     @Test
+    void testIsActive(){
+        UUID subscriptionId = UUID.randomUUID();
+        Date startDate = new Date();
+        float price = 0;
+        Date endDate = new Date();
+
+        Subscription subscription = Subscription.create(subscriptionId, startDate, price, endDate);
+
+        assertFalse(subscription.isActive());
+    }
+
+    @Test
     void testGetSubscriptionId(){
         UUID subscriptionId = UUID.randomUUID();
         Date startDate = new Date();
