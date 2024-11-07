@@ -20,8 +20,10 @@ class ScheduleItemTests {
         ScheduleDate scheduleDate = new ScheduleDate(dayOfTheWeek, 10247);
 
         ScheduleItem scheduleItem = ScheduleItem.create(scheduleId, accountID, trashType, frequency, scheduleDate);
+        ScheduleItem scheduleItem2 = ScheduleItem.create(trashType, frequency, scheduleDate);
 
         assertNotNull(scheduleItem);
+        assertNotNull(scheduleItem2);
     }
 
     @Test
