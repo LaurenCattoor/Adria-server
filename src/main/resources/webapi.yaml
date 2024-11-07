@@ -68,7 +68,7 @@ paths:
         "500":
           description: Internal server error
 
-# Make sure to create schema components for the response and request body
+  # Make sure to create schema components for the response and request body
 
 
   /api/drones/{drone_id}/state:
@@ -174,6 +174,12 @@ paths:
       operationId: createSchedule
       tags:
         - Create Schedule
+      parameters:
+        - name: adria_id
+          in: path
+          required: true
+          schema:
+            type: string
       requestBody:
         description: Data required to create a schedule
         required: true
@@ -302,19 +308,6 @@ paths:
           required: true
           schema:
             type: string
-      requestBody:
-        description: Data required to update the schedule
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                adriaId:
-                  type: string
-                  description: Unique identifier for the user
-                  example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
-
       responses:
         "200":
           description: Successful response containing the list of schedules
@@ -362,26 +355,20 @@ paths:
                           description: Month name
                           example: "april"
 
-  /api/drones:
+  /api/{adria_id}/drones:
     get:
       summary: Request a list of all drones
       description: Returns an array of objects representing all drones.
       operationId: getDrones
       tags:
         - Get all drones
-      requestBody:
-        description: Data required to request the data for all drones.
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                adriaId:
-                  type: string
-                  description: Unique identifier for the user
-                  example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
-
+      parameters:
+        - name: adria_id
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
       responses:
         "200":
           description: Successful response containing the list of drones
@@ -509,9 +496,9 @@ paths:
                       example: 40.7128
 
                 trashType:
-                    type: string
-                    description: The type of the trash
-                    example: "HAZARDOUS"
+                  type: string
+                  description: The type of the trash
+                  example: "HAZARDOUS"
       responses:
         "201":
           description: Pickup requested successfully
@@ -607,7 +594,7 @@ paths:
                       description: Type of trash collected at the pickup point
                       example: "HAZARDOUS"
 
-  /api/users/{adia_id}/pickup/locations:
+  /api/users/{adria_id}/pickup/locations:
     post:
       summary: Create a new pickup point
       description: Creates a new pickup point for the specified user
@@ -672,7 +659,7 @@ paths:
         "500":
           description: Internal server error
 
-  /api/drones/{drone_id}/location:
+  /api/drones/{drone_id}/location/{adria_id}:
     get:
       summary: Request the location of a drone
       description: Returns a object representing the current location of the drone.
@@ -685,18 +672,12 @@ paths:
           required: true
           schema:
             type: string
-      requestBody:
-        description: Data required to request the drone location
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                adriaId:
-                  type: string
-                  description: Unique identifier for the user
-                  example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
+        - name: adria_id
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
       responses:
         "200":
           description: Current location of the drone, according to the current data in the database.
