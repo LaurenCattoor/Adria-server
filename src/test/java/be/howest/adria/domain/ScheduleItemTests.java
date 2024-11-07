@@ -35,5 +35,4 @@ class ScheduleItemTests {
         assertEquals(userId, scheduleItem.getUserId());
     }
 
-    
 }
