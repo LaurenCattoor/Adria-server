@@ -259,26 +259,10 @@ paths:
                   type: string
                   description: Unique identifier for the user
                   example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
-                trashType:
-                  type: string
-                  description: Type of trash to be collected (e.g., RECYCLABLE, HAZARDOUS, etc.)
-                  example: "HAZARDOUS"
-                frequency:
-                  type: string
-                  description: Frequency of the pickup (e.g., DAILY, WEEKLY, BI_WEEKLY)
-                  example: "WEEKLY"
-                scheduleDate:
-                  type: object
-                  description: Date and time details of the schedule
-                  properties:
-                    scheduleDay:
-                      type: string
-                      description: Day of the week for the schedule (e.g., MONDAY, TUESDAY, etc.)
-                      example: "MONDAY"
-                    scheduleTime:
-                      type: number
-                      description: Time when drone should pick up the trash in specific format (seconds since midnight)
-                      example: 16555
+                disabled:
+                  type: boolean
+                  description: Disabled (e.g., true, false)
+                  example: true
       responses:
         "204":
           description: Schedule updated successfully
@@ -299,7 +283,7 @@ paths:
     get:
       summary: Request a list of all schedules for a specified user
       description: Returns an array of objects representing a schedule.
-      operationId: getSchedules
+      operationId: scheduleItemsByUserId
       tags:
         - Get all schedules
       parameters:
