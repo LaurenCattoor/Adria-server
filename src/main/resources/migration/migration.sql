@@ -13,14 +13,12 @@ DROP TABLE IF EXISTS pickups;
 DROP TABLE IF EXISTS drones;
 
 
--- here goes all of the registered accounts;
 CREATE TABLE accounts
 (
     adria_id     TINYTEXT PRIMARY KEY,
     account_name VARCHAR(100)
 );
 
--- here goes all of the profiles accordingly to their accounts;
 CREATE TABLE profiles
 (
     adria_id     TINYTEXT,
@@ -69,7 +67,7 @@ CREATE TABLE pickups
     date_time    DATETIME,
     trash_type   VARCHAR(50),
     `status`     VARCHAR(50),
-    FOREIGN KEY (adria_id, profile_name) REFERENCES profiles (adria_id, profile_name),
+    FOREIGN KEY (adria_id) REFERENCES profiles (adria_id),
     FOREIGN KEY (drone_id) REFERENCES drones (drone_id)
 );
 
