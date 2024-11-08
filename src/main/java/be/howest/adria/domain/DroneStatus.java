@@ -4,5 +4,5 @@ public enum DroneStatus {
     AVAILABLE,
     DISABLED,
     MAINTENANCE,
-    BUSY;
+    BUSY
 }
