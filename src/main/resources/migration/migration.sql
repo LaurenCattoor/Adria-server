@@ -7,7 +7,7 @@
 DROP TABLE IF EXISTS accounts;
 DROP TABLE IF EXISTS profiles;
 DROP TABLE IF EXISTS profile_schedule_items;
-DROP TABLE IF EXISTS scheduled_items;
+DROP TABLE IF EXISTS schedule_items;
 DROP TABLE IF EXISTS pickup_points;
 DROP TABLE IF EXISTS pickups;
 DROP TABLE IF EXISTS drones;
@@ -36,10 +36,10 @@ CREATE TABLE profile_schedule_items
     schedule_item_id TINYTEXT,
     PRIMARY KEY (adria_id, profile_name, schedule_item_id),
     FOREIGN KEY (adria_id, profile_name) REFERENCES profiles (adria_id, profile_name),
-    FOREIGN KEY (schedule_item_id) REFERENCES scheduled_items (schedule_item_id)
+    FOREIGN KEY (schedule_item_id) REFERENCES schedule_items (schedule_item_id)
 );
 
-CREATE TABLE scheduled_items
+CREATE TABLE schedule_items
 (
     schedule_item_id    TINYTEXT PRIMARY KEY,
     trash_type          VARCHAR(50),
@@ -64,7 +64,6 @@ CREATE TABLE pickups
 (
     pickup_id    TINYTEXT PRIMARY KEY,
     adria_id     TINYTEXT,
-    profile_name VARCHAR(100),
     drone_id     TINYTEXT,
     `location`   VARCHAR(255),
     date_time    DATETIME,

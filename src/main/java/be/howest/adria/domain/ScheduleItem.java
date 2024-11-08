@@ -10,26 +10,39 @@ public class ScheduleItem {
     private final ScheduleFrequency frequency;
     private final ScheduleDate scheduleDate;
     private Date lastScheduleDate;
+    private boolean disabled;
 
-    public static ScheduleItem create(TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate){
-        return create(UUID.randomUUID(), UUID.randomUUID(), trashType, frequency, scheduleDate);
+    public static ScheduleItem create(
+            TrashType trashType,
+            ScheduleFrequency frequency,
+            ScheduleDate scheduleDate,
+            Date lastScheduleDate,
+            boolean disabled
+    ) {
+        return create(UUID.randomUUID(), UUID.randomUUID(), trashType, frequency, scheduleDate, lastScheduleDate, disabled);
     }
 
-    public static ScheduleItem create(UUID accountId, TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate){
-        return create(UUID.randomUUID(), accountId, trashType, frequency, scheduleDate);
-    }
-
-    public static ScheduleItem create(UUID scheduleId, UUID accountId, TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate) {
+    public static ScheduleItem create(
+            UUID scheduleId,
+            UUID accountId,
+            TrashType trashType,
+            ScheduleFrequency frequency,
+            ScheduleDate scheduleDate,
+            Date lastScheduleDate,
+            boolean disabled
+    ) {
         // Validation...
-        return new ScheduleItem(scheduleId, accountId, trashType, frequency, scheduleDate);
+        return new ScheduleItem(scheduleId, accountId, trashType, frequency, scheduleDate, lastScheduleDate, disabled);
     }
 
-    private ScheduleItem(UUID scheduleId, UUID accountId, TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate){
+    private ScheduleItem(UUID scheduleId, UUID accountId, TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate, Date lastScheduleDate, boolean disabled) {
         this.scheduleId = scheduleId;
         this.accountId = accountId;
         this.frequency = frequency;
         this.scheduleDate = scheduleDate;
         this.trashType = trashType;
+        this.lastScheduleDate = lastScheduleDate;
+        this.disabled = disabled;
     }
 
     public UUID getScheduleId() {
@@ -58,5 +71,9 @@ public class ScheduleItem {
 
     public void setLastScheduleDate(Date lastScheduleDate) {
         this.lastScheduleDate = lastScheduleDate;
+    }
+
+    public boolean isDisabled() {
+        return disabled;
     }
 }
