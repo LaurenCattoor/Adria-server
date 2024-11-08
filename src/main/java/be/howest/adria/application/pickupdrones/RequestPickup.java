@@ -20,15 +20,8 @@ public class RequestPickup implements UseCase<RequestPickupInput> {
         this.outputPort = outputPort;
     }
 
-    @Override
-    public void execute(RequestPickupInput input) {
-        Optional<Drone> availableDrone = droneRepository.findAvailableDrone();
-        if (availableDrone.isEmpty()) {
-            throw new IllegalStateException("No available drones for pickup.");
-        }
-        Drone drone = availableDrone.get();
-
-
+    @Override public void execute(RequestPickupInput input) {
+        // Step 1: Create a new Pickup instance
         Pickup newPickup = Pickup.create(
                 UUID.randomUUID(),
                 input.getAccountId(),
@@ -37,20 +30,11 @@ public class RequestPickup implements UseCase<RequestPickupInput> {
                 PickupStatus.BUSY,
                 input.getTrashType()
         );
-
-        drone.setDroneStatus(DroneStatus.BUSY);
-
-        // Save the updated drone and the new pickup
-        droneRepository.save(drone);
+        // Step 2: Save the new pickup
         pickupRepository.save(newPickup);
-
-        int estimatedArrivalTime = 60 + (int) (Math.random() * 121);
-
-        // Prepare the output
-        RequestPickupOutput output = new RequestPickupOutput(newPickup, drone, estimatedArrivalTime);
-
-        // Pass the output to the OutputPort
-        outputPort.present(output);
-    }
+        // Step 3: Prepare the output
+        RequestPickupOutput output = new RequestPickupOutput(newPickup, null,0);
+        // Step 4: Pass the output to the OutputPort
+        outputPort.present(output); }
 }
 
