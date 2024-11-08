@@ -16,7 +16,7 @@ public class CreateScheduleItem implements UseCase<CreateScheduleItemInput> {
     @Override
     public void execute(CreateScheduleItemInput input) {
 
-        ScheduleItem scheduleItem = ScheduleItem.create(input.adriaId, input.trashType, input.frequency, input.scheduleDate);
+        ScheduleItem scheduleItem = ScheduleItem.create(input.scheduleId, input.adriaId, input.trashType, input.frequency, input.scheduleDate, input.lastScheduleDate, input.disabled);
         scheduleItemRepository.save(scheduleItem);
     }
 

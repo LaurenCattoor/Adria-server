@@ -2,6 +2,7 @@ package be.howest.adria.main.factories;
 
 import be.howest.adria.application.contracts.repositories.ScheduleItemRepository;
 import be.howest.adria.application.pickupdrones.CreateScheduleItem;
+import be.howest.adria.infrastructure.persistence.repositories.SqliteScheduleItemRepository;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.controllers.CreateScheduleItemController;
 import be.howest.adria.infrastructure.webapi.shared.Request;
