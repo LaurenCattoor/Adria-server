@@ -528,18 +528,6 @@ paths:
           required: true
           schema:
             type: string
-      requestBody:
-        description: Data required to update the schedule
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                adriaId:
-                  type: string
-                  description: Unique identifier for the user
-                  example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
       responses:
         "200":
           description: Successful response containing the list of pickups

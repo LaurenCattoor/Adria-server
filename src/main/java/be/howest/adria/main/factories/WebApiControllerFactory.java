@@ -3,10 +3,12 @@ package be.howest.adria.main.factories;
 import be.howest.adria.application.contracts.repositories.ScheduleItemRepository;
 import be.howest.adria.application.pickupdrones.CreateScheduleItem;
 import be.howest.adria.application.pickupdrones.ScheduleItemsByAccountId;
+import be.howest.adria.application.pickupdrones.UpdateScheduleItemById;
 import be.howest.adria.infrastructure.persistence.repositories.SqliteScheduleItemRepository;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.controllers.CreateScheduleItemController;
 import be.howest.adria.infrastructure.webapi.controllers.ScheduleItemsByAccountIdController;
+import be.howest.adria.infrastructure.webapi.controllers.UpdateScheduleItemByIdController;
 import be.howest.adria.infrastructure.webapi.presenters.ScheduleItemsByAccountIdPresenter;
 import be.howest.adria.infrastructure.webapi.responsehandlers.ScheduleItemsByAccountIdResponseHandler;
 import be.howest.adria.infrastructure.webapi.shared.Request;
@@ -31,6 +33,8 @@ public class WebApiControllerFactory {
                 return createScheduleItemsByUserIdController(ctx);
             case "createSchedule":
                 return createCreateScheduleItemController();
+            case "updateSchedule":
+                return createUpdateScheduleItemByIdInputController();
             default:
                 throw new IllegalArgumentException("Unknown operationId: " + operationId);
         }
@@ -47,5 +51,10 @@ public class WebApiControllerFactory {
     private Controller<Request> createCreateScheduleItemController() {
         CreateScheduleItem useCase = new CreateScheduleItem(scheduleItemRepository);
         return new CreateScheduleItemController(useCase);
+    }
+
+    private Controller<Request> createUpdateScheduleItemByIdInputController() {
+        UpdateScheduleItemById useCase = new UpdateScheduleItemById(scheduleItemRepository);
+        return new UpdateScheduleItemByIdController(useCase);
     }
 }
