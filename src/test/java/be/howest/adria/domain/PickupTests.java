@@ -14,13 +14,14 @@ class PickupTests {
     void testCreatePickup() {
         UUID pickupId = UUID.randomUUID();
         UUID droneId = UUID.randomUUID();
+        UUID accountId = UUID.randomUUID();
         Date pickupTime = new Date();
         Location pickupLocation = new Location(24.9,9.2, 0.5);
         PickupStatus pickupStatus = PickupStatus.SCHEDULED;
         TrashType trashType = TrashType.HOUSEHOLD;
 
         Pickup pickup = Pickup.create(pickupId, droneId, pickupTime, pickupLocation, pickupStatus, trashType);
-        Pickup pickup1 = Pickup.create(droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+        Pickup pickup1 = Pickup.create(pickupId, accountId, droneId, pickupTime, pickupLocation, pickupStatus, trashType);
 
         assertNotNull(pickup);
         assertNotNull(pickup1);
@@ -30,27 +31,44 @@ class PickupTests {
     void testGetPickupId() {
         UUID pickupId = UUID.randomUUID();
         UUID droneId = UUID.randomUUID();
+        UUID accountId = UUID.randomUUID();
         Date pickupTime = new Date();
         Location pickupLocation = new Location(24.9,9.2, 0.5);
         PickupStatus pickupStatus = PickupStatus.SCHEDULED;
         TrashType trashType = TrashType.HOUSEHOLD;
 
 
-        Pickup pickup = Pickup.create(pickupId, droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+        Pickup pickup = Pickup.create(pickupId, accountId, droneId, pickupTime, pickupLocation, pickupStatus,trashType);
 
         assertEquals(pickupId, pickup.getPickupId());
+    }
+
+    @Test
+    void testGetAccountId() {
+        UUID pickupId = UUID.randomUUID();
+        UUID droneId = UUID.randomUUID();
+        UUID accountId = UUID.randomUUID();
+        Date pickupTime = new Date();
+        Location pickupLocation = new Location(24.9,9.2, 0.5);
+        PickupStatus pickupStatus = PickupStatus.SCHEDULED;
+        TrashType trashType = TrashType.HOUSEHOLD;
+
+        Pickup pickup = Pickup.create(pickupId, accountId, droneId, pickupTime, pickupLocation, pickupStatus,trashType);
+
+        assertEquals(accountId, pickup.getAccountId());
     }
 
     @Test
     void testGetDroneId() {
         UUID pickupId = UUID.randomUUID();
         UUID droneId = UUID.randomUUID();
+        UUID accountId = UUID.randomUUID();
         Date pickupTime = new Date();
         Location pickupLocation = new Location(24.9, 9.2, 0.5);
         PickupStatus pickupStatus = PickupStatus.SCHEDULED;
         TrashType trashType = TrashType.HOUSEHOLD;
 
-        Pickup pickup = Pickup.create(pickupId, droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+        Pickup pickup = Pickup.create(pickupId, accountId, droneId, pickupTime, pickupLocation, pickupStatus,trashType);
 
         assertEquals(droneId, pickup.getDroneId());
     }

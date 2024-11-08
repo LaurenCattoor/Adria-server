@@ -11,11 +11,10 @@ class DroneTests {
     @Test
     void testCreateDrone() {
         UUID droneId = UUID.randomUUID();
-        Location currentLocation = new Location(24.9,9.2, 0.5);
         DroneStatus status = DroneStatus.AVAILABLE;
 
-        Drone drone = Drone.create(droneId, 0, 100, currentLocation, status);
-        Drone drone2 = Drone.create(100,currentLocation, status);
+        Drone drone = Drone.create(droneId, 0, 100, status);
+        Drone drone2 = Drone.create(100, status);
 
         assertNotNull(drone);
         assertNotNull(drone2);
@@ -24,9 +23,8 @@ class DroneTests {
     @Test
     void testGetDroneId() {
         UUID droneId = UUID.randomUUID();
-        Location currentLocation = new Location(24.9,9.2, 0.5);
         DroneStatus status = DroneStatus.AVAILABLE;
-        Drone drone = Drone.create(droneId, 0, 100, currentLocation, status);
+        Drone drone = Drone.create(droneId, 0, 100, status);
 
         assertEquals(droneId, drone.getDroneId());
     }
@@ -34,9 +32,8 @@ class DroneTests {
     @Test
     void testGetAmountOfFlights() {
         UUID droneId = UUID.randomUUID();
-        Location currentLocation = new Location(24.9,9.2, 0.5);
         DroneStatus status = DroneStatus.AVAILABLE;
-        Drone drone = Drone.create(droneId, 0, 100, currentLocation, status);
+        Drone drone = Drone.create(droneId, 0, 100, status);
 
         assertEquals(0, drone.getAmountOfFlights());
     }
@@ -44,9 +41,9 @@ class DroneTests {
     @Test
     void testGetMaxCapacity() {
         UUID droneId = UUID.randomUUID();
-        Location currentLocation = new Location(24.9,9.2, 0.5);
+
         DroneStatus status = DroneStatus.AVAILABLE;
-        Drone drone = Drone.create(droneId, 0, 100, currentLocation, status);
+        Drone drone = Drone.create(droneId, 0, 100, status);
 
         assertEquals(100, drone.getMaxCapacity());
     }
@@ -56,7 +53,8 @@ class DroneTests {
         UUID droneId = UUID.randomUUID();
         Location currentLocation = new Location(24.9,9.2, 0.5);
         DroneStatus status = DroneStatus.AVAILABLE;
-        Drone drone = Drone.create(droneId, 0, 100, currentLocation, status);
+        Drone drone = Drone.create(droneId, 0, 100, status);
+        drone.setCurrentLocation(currentLocation);
 
         assertEquals(currentLocation, drone.getCurrentLocation());
     }
@@ -64,9 +62,9 @@ class DroneTests {
     @Test
     void testGetDroneStatus() {
         UUID droneId = UUID.randomUUID();
-        Location currentLocation = new Location(24.9,9.2, 0.5);
+
         DroneStatus status = DroneStatus.AVAILABLE;
-        Drone drone = Drone.create(droneId, 0, 100, currentLocation, status);
+        Drone drone = Drone.create(droneId, 0, 100, status);
 
         assertEquals(status, drone.getDroneStatus());
     }
@@ -74,9 +72,8 @@ class DroneTests {
     @Test
     void testSetCurrentLocation() {
         UUID droneId = UUID.randomUUID();
-        Location currentLocation = new Location(24.9,9.2, 0.5);
         DroneStatus status = DroneStatus.AVAILABLE;
-        Drone drone = Drone.create(droneId, 0, 100, currentLocation, status);
+        Drone drone = Drone.create(droneId, 0, 100, status);
 
         Location newLocation = new Location(25,9.2, 0.5);
         drone.setCurrentLocation(newLocation);
@@ -87,9 +84,8 @@ class DroneTests {
     @Test
     void testSetDroneStatus() {
         UUID droneId = UUID.randomUUID();
-        Location currentLocation = new Location(24.9,9.2, 0.5);
         DroneStatus status = DroneStatus.AVAILABLE;
-        Drone drone = Drone.create(droneId, 0, 100, currentLocation, status);
+        Drone drone = Drone.create(droneId, 0, 100, status);
 
         DroneStatus newStatus = DroneStatus.MAINTENANCE;
         drone.setDroneStatus(newStatus);
@@ -100,9 +96,8 @@ class DroneTests {
     @Test
     void testIncrementFlights() {
         UUID droneId = UUID.randomUUID();
-        Location currentLocation = new Location(24.9,9.2, 0.5);
         DroneStatus status = DroneStatus.AVAILABLE;
-        Drone drone = Drone.create(droneId, 0, 100, currentLocation, status);
+        Drone drone = Drone.create(droneId, 0, 100, status);
 
         drone.incrementFlights();
         drone.incrementFlights();
@@ -113,9 +108,8 @@ class DroneTests {
     @Test
     void testIsAvailable() {
         UUID droneId = UUID.randomUUID();
-        Location currentLocation = new Location(24.9,9.2, 0.5);
         DroneStatus status = DroneStatus.AVAILABLE;
-        Drone drone = Drone.create(droneId, 0, 100, currentLocation, status);
+        Drone drone = Drone.create(droneId, 0, 100, status);
 
         assertTrue(drone.isAvailable());
     }
