@@ -1,6 +1,7 @@
 package be.howest.adria.main.factories;
 
 import be.howest.adria.application.contracts.repositories.DroneRepository;
+import be.howest.adria.application.contracts.repositories.DroneRepository;
 import be.howest.adria.application.contracts.repositories.PickupRepository;
 import be.howest.adria.application.contracts.repositories.ScheduleItemRepository;
 import be.howest.adria.application.pickupdrones.CreateScheduleItem;
@@ -8,12 +9,15 @@ import be.howest.adria.application.pickupdrones.RequestPickup;
 import be.howest.adria.application.pickupdrones.ScheduleItemsByAccountId;
 import be.howest.adria.infrastructure.persistence.repositories.SqliteDroneRepository;
 import be.howest.adria.infrastructure.persistence.repositories.SqlitePickupRepository;
+import be.howest.adria.application.pickupdrones.UpdateDroneLocation;
+import be.howest.adria.infrastructure.persistence.repositories.SqliteDroneRepository;
 import be.howest.adria.infrastructure.persistence.repositories.SqliteScheduleItemRepository;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.controllers.CreateScheduleItemController;
 import be.howest.adria.infrastructure.webapi.controllers.RequestPickupController;
 import be.howest.adria.infrastructure.webapi.controllers.ScheduleItemsByAccountIdController;
 import be.howest.adria.infrastructure.webapi.presenters.RequestPickupPresenter;
+import be.howest.adria.infrastructure.webapi.controllers.UpdateDroneLocationController;
 import be.howest.adria.infrastructure.webapi.presenters.ScheduleItemsByAccountIdPresenter;
 import be.howest.adria.infrastructure.webapi.responsehandlers.RequestPickupResponseHandler;
 import be.howest.adria.infrastructure.webapi.responsehandlers.ScheduleItemsByAccountIdResponseHandler;
@@ -43,12 +47,19 @@ public class WebApiControllerFactory {
                 return createCreateScheduleItemController();
             case "requestPickup":
                 return createRequestPickupController(ctx);
+            case "sendState":
+                return createUpdateDroneLocationController();
             default:
                 throw new IllegalArgumentException("Unknown operationId: " + operationId);
         }
     }
 
-    private Controller<Request> createScheduleItemsByUserIdController(RoutingContext ctx) {
+    private UpdateDroneLocationController createUpdateDroneLocationController() {
+        UpdateDroneLocation useCase = new UpdateDroneLocation(droneRepository);
+        return new UpdateDroneLocationController(useCase);
+    }
+
+    private ScheduleItemsByAccountIdController createScheduleItemsByUserIdController(RoutingContext ctx) {
         ScheduleItemsByAccountIdResponseHandler responseHandler = new ScheduleItemsByAccountIdResponseHandler(ctx);
         ScheduleItemsByAccountIdPresenter outPort = new ScheduleItemsByAccountIdPresenter(responseHandler);
         ScheduleItemsByAccountId useCase = new ScheduleItemsByAccountId(scheduleItemRepository, outPort);
@@ -56,7 +67,7 @@ public class WebApiControllerFactory {
         return new ScheduleItemsByAccountIdController(useCase);
     }
 
-    private Controller<Request> createCreateScheduleItemController() {
+    private CreateScheduleItemController createCreateScheduleItemController() {
         CreateScheduleItem useCase = new CreateScheduleItem(scheduleItemRepository);
         return new CreateScheduleItemController(useCase);
     }
