@@ -9,16 +9,12 @@ import java.util.UUID;
 public class UpdateScheduleItemByIdInput {
     public final UUID adriaId;
     public final UUID scheduleId;
-    public final TrashType trashType;
-    public final ScheduleFrequency frequency;
-    public final ScheduleDate scheduleDate;
+    public final boolean disabled;
 
 
-    public UpdateScheduleItemByIdInput(UUID adriaId, UUID scheduleId, TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate) {
+    public UpdateScheduleItemByIdInput(UUID adriaId, UUID scheduleId, boolean disabled) {
         this.adriaId = adriaId;
         this.scheduleId = scheduleId;
-        this.trashType = trashType;
-        this.frequency = frequency;
-        this.scheduleDate = scheduleDate;
+        this.disabled = disabled;
     }
 }

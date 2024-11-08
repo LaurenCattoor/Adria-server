@@ -17,10 +17,9 @@ public class UpdateScheduleItemById implements UseCase<UpdateScheduleItemByIdInp
     public void execute(UpdateScheduleItemByIdInput input) {
         ScheduleItem scheduleItem = scheduleItemRepository.byId(input.scheduleId)
                 .orElseThrow(() -> new NoSuchElementException("ScheduleItem not found"));
-
-        if(!scheduleItem.getAccountId().equals(input.scheduleId)) throw new IllegalArgumentException("Schedule id mismatch");
-        ScheduleItem newScheduleItem = ScheduleItem.create(input.scheduleId, input.adriaId, input.trashType, input.frequency, input.scheduleDate, scheduleItem.getLastScheduleDate(), scheduleItem.isDisabled());
-        scheduleItemRepository.save(newScheduleItem);
+        if(!scheduleItem.getAccountId().equals(input.adriaId)) throw new IllegalArgumentException("Schedule id mismatch");
+        scheduleItem.setDisabled(input.disabled);
+        scheduleItemRepository.save(scheduleItem);
 
 
     }

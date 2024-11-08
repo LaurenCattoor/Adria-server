@@ -27,11 +27,7 @@ public class UpdateScheduleItemByIdController implements Controller<Request> {
     private UpdateScheduleItemByIdInput convertToUseCaseInput(Request request) {
         UUID adriaId = UUID.fromString(request.pathParam("adria_id"));
         UUID scheduleId = UUID.fromString(request.pathParam("schedule_id"));
-        ScheduleFrequency frequency = ScheduleFrequency.valueOf(request.body().getString("frequency"));
-        TrashType trashType = TrashType.valueOf(request.body().getString("trashType"));
-        DayOfTheWeek scheduleDay = DayOfTheWeek.valueOf(request.body().getJsonObject("scheduleDate").getString("scheduleDay"));
-        long scheduleTime = request.body().getJsonObject("scheduleDate").getLong("scheduleTime");
-        ScheduleDate scheduleDate = new ScheduleDate(scheduleDay, scheduleTime);
-        return new UpdateScheduleItemByIdInput(adriaId, scheduleId, trashType, frequency, scheduleDate);
+        Boolean disabled = request.body().getBoolean("disabled");
+        return new UpdateScheduleItemByIdInput(adriaId, scheduleId, disabled);
     }
 }
