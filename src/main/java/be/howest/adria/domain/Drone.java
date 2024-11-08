@@ -9,20 +9,19 @@ public class Drone {
     private Location currentLocation;
     private DroneStatus status;
 
-    public static Drone create(float maxCapacity, Location currentLocation, DroneStatus status){
-        return create(UUID.randomUUID(), 0, maxCapacity,currentLocation,status);
+    public static Drone create(float maxCapacity, DroneStatus status){
+        return create(UUID.randomUUID(), 0, maxCapacity, status);
     }
 
-    public static Drone create(UUID droneId, int amountOfFlights, float maxCapacity, Location currentLocation, DroneStatus status){
+    public static Drone create(UUID droneId, int amountOfFlights, float maxCapacity, DroneStatus status){
         // Validation...
-        return new Drone(droneId, amountOfFlights, maxCapacity, currentLocation, status);
+        return new Drone(droneId, amountOfFlights, maxCapacity, status);
     }
 
-    private Drone(UUID droneId, int amountOfFlights, float maxCapacity, Location currentLocation, DroneStatus status) {
+    private Drone(UUID droneId, int amountOfFlights, float maxCapacity, DroneStatus status) {
         this.droneId = droneId;
         this.maxCapacity = maxCapacity;
         this.amountOfFlights = amountOfFlights;
-        this.currentLocation = currentLocation;
         this.status = status;
     }
 

@@ -5,25 +5,19 @@ import java.util.UUID;
 public class Account {
     private final UUID accountId;
     private final String name;
-    private Subscription subscription;
 
     public static Account create(String name){
-        return create(name, null);
+        return create(UUID.randomUUID(), name);
     }
 
-    public static Account create(String name, Subscription subscription){
-        return create(UUID.randomUUID(), name, subscription);
-    }
-
-    public static Account create(UUID accountId, String name, Subscription subscription) {
+    public static Account create(UUID accountId, String name) {
         // Validation...
-        return new Account(accountId, name, subscription);
+        return new Account(accountId, name);
     }
 
-    private Account(UUID accountId, String name, Subscription subscription) {
+    private Account(UUID accountId, String name) {
         this.name = name;
         this.accountId = accountId;
-        this.subscription = subscription;
     }
 
     public UUID getAccountId(){
@@ -32,14 +26,6 @@ public class Account {
 
     public String getName(){
         return name;
-    }
-
-    public Subscription getSubscription(){
-        return subscription;
-    }
-
-    public void setSubscription(Subscription s){
-        this.subscription = s;
     }
 
 }
