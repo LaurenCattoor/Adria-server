@@ -6,6 +6,7 @@ import be.howest.adria.application.contracts.repositories.ScheduleItemRepository
 import be.howest.adria.application.pickupdrones.CreateScheduleItem;
 import be.howest.adria.application.pickupdrones.GetAllAssignedToPickUpDrones;
 import be.howest.adria.application.pickupdrones.ScheduleItemsByAccountId;
+import be.howest.adria.application.pickupdrones.UpdateDroneLocation;
 import be.howest.adria.infrastructure.persistence.repositories.SqliteDroneRepository;
 import be.howest.adria.infrastructure.persistence.repositories.SqlitePickupRepository;
 import be.howest.adria.infrastructure.persistence.repositories.SqliteScheduleItemRepository;
@@ -13,6 +14,7 @@ import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.controllers.CreateScheduleItemController;
 import be.howest.adria.infrastructure.webapi.controllers.GetAllAssignedToPickUpDronesController;
 import be.howest.adria.infrastructure.webapi.controllers.ScheduleItemsByAccountIdController;
+import be.howest.adria.infrastructure.webapi.controllers.UpdateDroneLocationController;
 import be.howest.adria.infrastructure.webapi.presenters.GetAllAssignedToPickUpDronesPresenter;
 import be.howest.adria.infrastructure.webapi.presenters.ScheduleItemsByAccountIdPresenter;
 import be.howest.adria.infrastructure.webapi.responsehandlers.GetAllAssignedToPickUpDronesResponseHandler;
@@ -23,8 +25,8 @@ import io.vertx.ext.web.RoutingContext;
 public class WebApiControllerFactory {
     private static final WebApiControllerFactory instance = new WebApiControllerFactory();
     private final ScheduleItemRepository scheduleItemRepository = SqliteScheduleItemRepository.instance();
-    private final PickupRepository pickupRepository = SqlitePickupRepository.instance();
     private final DroneRepository droneRepository = SqliteDroneRepository.instance();
+    private final PickupRepository pickupRepository = SqlitePickupRepository.instance();
 
     public static WebApiControllerFactory instance() {
         return instance;
@@ -41,6 +43,8 @@ public class WebApiControllerFactory {
                 return createScheduleItemsByUserIdController(ctx);
             case "createSchedule":
                 return createCreateScheduleItemController();
+            case "sendState":
+                return createUpdateDroneLocationController();
             case "getAssignedDrones":
                 return createGetAllAssignedToPickUpDronesController(ctx);
             default:
@@ -48,7 +52,12 @@ public class WebApiControllerFactory {
         }
     }
 
-    private Controller<Request> createScheduleItemsByUserIdController(RoutingContext ctx) {
+    private UpdateDroneLocationController createUpdateDroneLocationController() {
+        UpdateDroneLocation useCase = new UpdateDroneLocation(droneRepository);
+        return new UpdateDroneLocationController(useCase);
+    }
+
+    private ScheduleItemsByAccountIdController createScheduleItemsByUserIdController(RoutingContext ctx) {
         ScheduleItemsByAccountIdResponseHandler responseHandler = new ScheduleItemsByAccountIdResponseHandler(ctx);
         ScheduleItemsByAccountIdPresenter outPort = new ScheduleItemsByAccountIdPresenter(responseHandler);
         ScheduleItemsByAccountId useCase = new ScheduleItemsByAccountId(scheduleItemRepository, outPort);
@@ -56,7 +65,7 @@ public class WebApiControllerFactory {
         return new ScheduleItemsByAccountIdController(useCase);
     }
 
-    private Controller<Request> createCreateScheduleItemController() {
+    private CreateScheduleItemController createCreateScheduleItemController() {
         CreateScheduleItem useCase = new CreateScheduleItem(scheduleItemRepository);
         return new CreateScheduleItemController(useCase);
     }
