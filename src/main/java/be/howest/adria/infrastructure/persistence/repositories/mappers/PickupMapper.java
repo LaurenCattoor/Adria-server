@@ -5,6 +5,7 @@ import be.howest.adria.domain.*;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.util.Date;
 import java.util.UUID;
 
 public class PickupMapper implements ResultSetMapper<Pickup> {
@@ -33,8 +34,10 @@ public class PickupMapper implements ResultSetMapper<Pickup> {
         return Pickup.create(pickupId, droneId, accountId, pickupTime, pickupLocation, status, trashType);
     }
 
-    private java.util.Date getPickupTime(ResultSet resultSet) throws SQLException {
+    private Date getPickupTime(ResultSet resultSet) throws SQLException {
         Timestamp timestamp = resultSet.getTimestamp(PICKUP_TIME);
         return (timestamp != null) ? new java.util.Date(timestamp.getTime()) : null;
     }
+
+
 }
