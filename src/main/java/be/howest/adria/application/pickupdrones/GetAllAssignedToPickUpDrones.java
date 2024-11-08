@@ -6,6 +6,7 @@ import be.howest.adria.application.contracts.usecases.OutputPort;
 import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.domain.Drone;
 import be.howest.adria.domain.Pickup;
+import be.howest.adria.domain.PickupStatus;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,7 +28,7 @@ public class GetAllAssignedToPickUpDrones implements UseCase<GetAllAssignedToPic
 
     @Override
     public void execute(GetAllAssignedToPickUpDronesInput input) {
-        List<Pickup> pickups = pickupRepository.byAccountId(input.accountId);
+        List<Pickup> pickups = pickupRepository.byAccountIdAndStatus(input.accountId, PickupStatus.BUSY);
         List<Drone> drones = new ArrayList<>();
         for (Pickup pickup : pickups) {
             Optional<Drone> drone = droneRepository.byId(pickup.getDroneId());
