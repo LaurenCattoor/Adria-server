@@ -1,13 +1,21 @@
 package be.howest.adria.main.factories;
 
+import be.howest.adria.application.contracts.repositories.DroneRepository;
+import be.howest.adria.application.contracts.repositories.PickupRepository;
 import be.howest.adria.application.contracts.repositories.ScheduleItemRepository;
 import be.howest.adria.application.pickupdrones.CreateScheduleItem;
+import be.howest.adria.application.pickupdrones.RequestPickup;
 import be.howest.adria.application.pickupdrones.ScheduleItemsByAccountId;
+import be.howest.adria.infrastructure.persistence.repositories.SqliteDroneRepository;
+import be.howest.adria.infrastructure.persistence.repositories.SqlitePickupRepository;
 import be.howest.adria.infrastructure.persistence.repositories.SqliteScheduleItemRepository;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.controllers.CreateScheduleItemController;
+import be.howest.adria.infrastructure.webapi.controllers.RequestPickupController;
 import be.howest.adria.infrastructure.webapi.controllers.ScheduleItemsByAccountIdController;
+import be.howest.adria.infrastructure.webapi.presenters.RequestPickupPresenter;
 import be.howest.adria.infrastructure.webapi.presenters.ScheduleItemsByAccountIdPresenter;
+import be.howest.adria.infrastructure.webapi.responsehandlers.RequestPickupResponseHandler;
 import be.howest.adria.infrastructure.webapi.responsehandlers.ScheduleItemsByAccountIdResponseHandler;
 import be.howest.adria.infrastructure.webapi.shared.Request;
 import io.vertx.ext.web.RoutingContext;
@@ -15,6 +23,8 @@ import io.vertx.ext.web.RoutingContext;
 public class WebApiControllerFactory {
     private static final WebApiControllerFactory instance = new WebApiControllerFactory();
     private final ScheduleItemRepository scheduleItemRepository = SqliteScheduleItemRepository.instance();
+    private final DroneRepository droneRepository = SqliteDroneRepository.instance();
+    private final PickupRepository pickupRepository = SqlitePickupRepository.instance();
 
     public static WebApiControllerFactory instance() {
         return instance;
@@ -31,6 +41,8 @@ public class WebApiControllerFactory {
                 return createScheduleItemsByUserIdController(ctx);
             case "createSchedule":
                 return createCreateScheduleItemController();
+            case "requestPickup":
+                return createRequestPickupController(ctx);
             default:
                 throw new IllegalArgumentException("Unknown operationId: " + operationId);
         }
@@ -48,4 +60,11 @@ public class WebApiControllerFactory {
         CreateScheduleItem useCase = new CreateScheduleItem(scheduleItemRepository);
         return new CreateScheduleItemController(useCase);
     }
+
+    private Controller<Request> createRequestPickupController(RoutingContext ctx) {
+        RequestPickupResponseHandler responseHandler = new RequestPickupResponseHandler(ctx);
+        RequestPickupPresenter presenter = new RequestPickupPresenter(responseHandler);
+        RequestPickup useCase = new RequestPickup(droneRepository, pickupRepository, presenter);
+
+        return new RequestPickupController(useCase); }
 }
