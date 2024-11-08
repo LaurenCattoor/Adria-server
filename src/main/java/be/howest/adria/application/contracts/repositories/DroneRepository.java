@@ -15,4 +15,6 @@ public interface DroneRepository {
     void save(Drone drone);
 
     void remove(Drone drone);
+
+    Optional<Drone> findAvailableDrone();
 }
