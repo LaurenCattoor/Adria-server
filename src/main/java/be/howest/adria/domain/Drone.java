@@ -8,21 +8,22 @@ public class Drone {
     private final float maxCapacity;
     private Location currentLocation;
     private DroneStatus status;
+    private float condition;
 
-    public static Drone create(float maxCapacity, DroneStatus status){
-        return create(UUID.randomUUID(), 0, maxCapacity, status);
+    public static Drone create(float maxCapacity){
+        return create(UUID.randomUUID(), 0, maxCapacity, 100f);
     }
 
-    public static Drone create(UUID droneId, int amountOfFlights, float maxCapacity, DroneStatus status){
+    public static Drone create(UUID droneId, int amountOfFlights, float maxCapacity, float condition){
         // Validation...
-        return new Drone(droneId, amountOfFlights, maxCapacity, status);
+        return new Drone(droneId, amountOfFlights, maxCapacity, condition);
     }
 
-    private Drone(UUID droneId, int amountOfFlights, float maxCapacity, DroneStatus status) {
+    private Drone(UUID droneId, int amountOfFlights, float maxCapacity, float condition) {
         this.droneId = droneId;
         this.maxCapacity = maxCapacity;
         this.amountOfFlights = amountOfFlights;
-        this.status = status;
+        this.condition = condition;
     }
 
     public UUID getDroneId(){
@@ -31,6 +32,10 @@ public class Drone {
 
     public int getAmountOfFlights(){
         return amountOfFlights;
+    }
+
+    public float getCondition() {
+        return this.condition;
     }
 
     public float getMaxCapacity(){
@@ -53,6 +58,10 @@ public class Drone {
         this.status = status;
     }
 
+    public void setCondition(float condition){
+        this.condition = condition;
+    }
+
     public void incrementFlights(){
         amountOfFlights++;
     }
@@ -60,5 +69,4 @@ public class Drone {
     public boolean isAvailable(){
         return status.equals(DroneStatus.AVAILABLE);
     }
-
 }

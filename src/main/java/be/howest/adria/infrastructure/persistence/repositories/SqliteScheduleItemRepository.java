@@ -36,7 +36,7 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
 
     private static final String QRY_INSERT_SCHEDULE_ITEM = """
             INSERT INTO schedule_items (`schedule_item_id`, `trash_type`, `frequency`, `day`, `time`, `last_scheduled_date`, `disabled`)
-            VALUES (?, ?, ?, ?, ?, ?);
+            VALUES (?, ?, ?, ?, ?, ?, ?);
             """;
 
     private static final String QRY_UPDATE_SCHEDULE_ITEM = """

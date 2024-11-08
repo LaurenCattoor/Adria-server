@@ -22,7 +22,7 @@ public class SqlitePickupRepository implements PickupRepository {
     private static final String QRY_FIND_ALL = """
            SELECT `pickup_id`, `adria_id`, `drone_id`, `location`, `date_time`, `trash_type`, `status`
            FROM pickups;
-            """;
+           """;
 
     private static final String QRY_FIND_BY_ACCOUNT_ID = """
             SELECT `pickup_id`, `adria_id`, `drone_id`, `location`, `date_time`, `trash_type`, `status`
@@ -37,7 +37,7 @@ public class SqlitePickupRepository implements PickupRepository {
             """;
 
     private static final String QRY_INSERT_PICKUP = """
-            INSERT INTO pickups (pickup_id, drone_id, pickup_time, pickup_location, adria_id, trash_type, status)
+            INSERT INTO pickups (`pickup_id`, `drone_id`, `date_time`, `location`, `adria_id`, `trash_type`, `status`)
             VALUES (?, ?, ?, ?, ?, ?, ?);
             """;
 

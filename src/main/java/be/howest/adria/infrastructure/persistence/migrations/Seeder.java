@@ -1,13 +1,201 @@
 package be.howest.adria.infrastructure.persistence.migrations;
 
-public class Seeder {
-    // Define the repositories
+import be.howest.adria.application.contracts.repositories.AccountRepository;
+import be.howest.adria.application.contracts.repositories.DroneRepository;
+import be.howest.adria.application.contracts.repositories.PickupRepository;
+import be.howest.adria.application.contracts.repositories.ScheduleItemRepository;
+import be.howest.adria.domain.*;
 
-    public Seeder() {
-        // Initialize the repositories
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.UUID;
+
+public class Seeder {
+    private final Calendar pastCalendar = Calendar.getInstance();
+    private final Calendar futureCalendar = Calendar.getInstance();
+
+    private final AccountRepository accountRepository;
+    private final DroneRepository droneRepository;
+    private final PickupRepository pickupRepository;
+    private final ScheduleItemRepository scheduleItemRepository;
+
+    public Seeder(
+            AccountRepository accountRepository,
+            DroneRepository droneRepository,
+            PickupRepository pickupRepository,
+            ScheduleItemRepository scheduleItemRepository
+    ) {
+        this.accountRepository = accountRepository;
+        this.droneRepository = droneRepository;
+        this.pickupRepository = pickupRepository;
+        this.scheduleItemRepository = scheduleItemRepository;
+
+        pastCalendar.add(Calendar.YEAR, 60);
+        futureCalendar.add(Calendar.YEAR, 60);
     }
 
     public void seed() {
-        // Seed the repositories
+        seedAccounts();
+        seedDrones();
+        seedPickups();
+        seedScheduleItems();
+    }
+
+    private void seedAccounts() {
+        Account johnDoe = Account.create(UUID.randomUUID(), "John Doe");
+        Account janeWoke = Account.create("Jane Woke");
+        Account jackBlack = Account.create("Jack Black");
+        Account jillWhite = Account.create(UUID.fromString("f94c7857-8935-45d0-b94a-ecbd3763709a"), "Jill White");
+
+        accountRepository.save(johnDoe);
+        accountRepository.save(janeWoke);
+        accountRepository.save(jackBlack);
+        accountRepository.save(jillWhite);
+    }
+
+    private void seedDrones() {
+        Drone drone1 = Drone.create(100);
+        Drone drone2 = Drone.create(200);
+        Drone drone3 = Drone.create(UUID.randomUUID(), 1, 25, 100f);
+        Drone drone4 = Drone.create(UUID.randomUUID(), 2, 50, 98.31f);
+        Drone drone5 = Drone.create(UUID.fromString("2b1e0c4c-9877-481b-83e2-3d2860b6c141"), 30, 100, 52.14f);
+
+        droneRepository.save(drone1);
+        droneRepository.save(drone2);
+        droneRepository.save(drone3);
+        droneRepository.save(drone4);
+        droneRepository.save(drone5);
+    }
+
+    private void seedPickups() {
+        Pickup pickup1 = Pickup.create(
+                UUID.randomUUID(),
+                UUID.randomUUID(),
+                new Date(),
+                new Location(34.0522, -118.2437, 50.0),
+                PickupStatus.COMPLETED,
+                TrashType.RECYCLABLE
+        );
+
+        Pickup pickup2 = Pickup.create(
+                UUID.fromString("e290f1ee-6c54-4b01-90e6-d701748f0853"),
+                UUID.fromString("f290f1ee-6c54-4b01-90e6-d701748f0854"),
+                UUID.fromString("c290f1ee-6c54-4b01-90e6-d701748f0855"),
+                generateRandomPastDate(),
+                new Location(40.7128, -74.0060, 20.0),
+                PickupStatus.BUSY,
+                TrashType.BULK
+        );
+
+        Pickup pickup3 = Pickup.create(
+                UUID.randomUUID(),
+                UUID.randomUUID(),
+                UUID.randomUUID(),
+                generateRandomFutureDate(),
+                new Location(51.5074, -0.1278, 30.0),
+                PickupStatus.SCHEDULED,
+                TrashType.HAZARDOUS
+        );
+
+        Pickup pickup4 = Pickup.create(
+                UUID.fromString("a290f1ee-6c54-4b01-90e6-d701748f0857"),
+                UUID.fromString("b290f1ee-6c54-4b01-90e6-d701748f0858"),
+                generateRandomPastDate(),
+                new Location(48.8566, 2.3522, 40.0),
+                PickupStatus.BUSY,
+                TrashType.BULK
+        );
+
+        Pickup pickup5 = Pickup.create(
+                UUID.fromString("2b1e0c4c-9877-481b-83e2-3d2860b6c141"),
+                UUID.fromString("f94c7857-8935-45d0-b94a-ecbd3763709a"),
+                UUID.fromString("340b4c9f-9cdb-435b-affb-93fb2bd4ca0f"),
+                generateRandomFutureDate(),
+                new Location(35.6895, 139.6917, 60.0),
+                PickupStatus.CANCELED,
+                TrashType.HOUSEHOLD
+        );
+
+        pickupRepository.save(pickup1);
+        pickupRepository.save(pickup2);
+        pickupRepository.save(pickup3);
+        pickupRepository.save(pickup4);
+        pickupRepository.save(pickup5);
+    }
+
+    private void seedScheduleItems() {
+        ScheduleItem scheduleItem1 = ScheduleItem.create(
+                UUID.randomUUID(),
+                UUID.randomUUID(),
+                TrashType.BULK,
+                ScheduleFrequency.WEEKLY,
+                new ScheduleDate(DayOfTheWeek.FRIDAY, 3624528455L),
+                generateRandomPastDate(),
+                false
+        );
+
+        ScheduleItem scheduleItem2 = ScheduleItem.create(
+                TrashType.HOUSEHOLD,
+                ScheduleFrequency.MONTHLY,
+                new ScheduleDate(DayOfTheWeek.MONDAY, 3624442055L),
+                generateRandomPastDate(),
+                true
+        );
+
+        ScheduleItem scheduleItem3 = ScheduleItem.create(
+                UUID.randomUUID(),
+                UUID.fromString("54d0e01d-58cd-4d6e-b11b-8d9a0a28dc5c"),
+                TrashType.RECYCLABLE,
+                ScheduleFrequency.BI_WEEKLY,
+                new ScheduleDate(DayOfTheWeek.WEDNESDAY, 3624614855L),
+                generateRandomPastDate(),
+                false
+        );
+
+        ScheduleItem scheduleItem4 = ScheduleItem.create(
+                TrashType.HAZARDOUS,
+                ScheduleFrequency.MONTHLY,
+                new ScheduleDate(DayOfTheWeek.SUNDAY, 3624701255L),
+                generateRandomPastDate(),
+                true
+        );
+
+        ScheduleItem scheduleItem5 = ScheduleItem.create(
+                UUID.fromString("e62166cf-3d7e-4eea-a717-331fdcac66f2"),
+                UUID.fromString("f94c7857-8935-45d0-b94a-ecbd3763709a"),
+                TrashType.BULK,
+                ScheduleFrequency.WEEKLY,
+                new ScheduleDate(DayOfTheWeek.TUESDAY, 3624553655L),
+                generateRandomPastDate(),
+                false
+        );
+
+        scheduleItemRepository.save(scheduleItem1);
+        scheduleItemRepository.save(scheduleItem2);
+        scheduleItemRepository.save(scheduleItem3);
+        scheduleItemRepository.save(scheduleItem4);
+        scheduleItemRepository.save(scheduleItem5);
+    }
+
+    /**
+     * Generate a random past date between 1 and 7 days ago from now.
+     *
+     * @return Date
+     */
+    private Date generateRandomPastDate() {
+        pastCalendar.add(Calendar.DAY_OF_YEAR, -(int) (Math.random() * 7));
+        return pastCalendar.getTime();
+    }
+
+    /**
+     * Generate a random future date between 1 and 7 days from now.
+     *
+     * @return Date
+     */
+    private Date generateRandomFutureDate() {
+        futureCalendar.add(Calendar.DAY_OF_YEAR, (int) (Math.random() * 7));
+        return futureCalendar.getTime();
     }
 }
