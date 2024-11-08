@@ -15,43 +15,43 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class PersistenceModule {
-  private static final Logger LOGGER = Logger.getLogger(PersistenceModule.class.getName());
-  private static Config config;
+    private static final Logger LOGGER = Logger.getLogger(PersistenceModule.class.getName());
+    private static Config config;
 
-  public static void init(Config cfg) {
-    config = cfg;
-    JdbcConnection.initialize(config.readSetting("sqlite.connectionString"));
-    buildRepositories();
-    migrateDatabase();
-    seedDatabase();
-  }
+    public static void init(Config cfg) {
+        config = cfg;
+        JdbcConnection.initialize(config.readSetting("sqlite.connectionString"));
+        buildRepositories();
+        migrateDatabase();
+        seedDatabase();
+    }
 
-  private static void buildRepositories() {
-    SqliteDroneRepository.initialize(JdbcConnection.instance(), new DroneMapper());
-    SqlitePickupRepository.initialize(JdbcConnection.instance(), new PickupMapper());
-    SqliteScheduleItemRepository.initialize(JdbcConnection.instance(), null);
-    SqliteAccountRepository.initialize(JdbcConnection.instance(), null);
-  }
+    private static void buildRepositories() {
+        SqliteDroneRepository.initialize(JdbcConnection.instance(), new DroneMapper());
+        SqlitePickupRepository.initialize(JdbcConnection.instance(), new PickupMapper());
+        SqliteScheduleItemRepository.initialize(JdbcConnection.instance(), null);
+        SqliteAccountRepository.initialize(JdbcConnection.instance(), null);
+    }
 
-  private static void migrateDatabase() {
-    migrateReadDatabase();
-  }
+    private static void migrateDatabase() {
+        migrateReadDatabase();
+    }
 
-  private static void migrateReadDatabase() {
-    String migrationFilePath = config.readSetting("sqlite.migration.file");
-    LOGGER.log(Level.INFO, "Migrating database with file {0}", migrationFilePath);
-    Migration.migrate(migrationFilePath, JdbcConnection.instance());
-  }
+    private static void migrateReadDatabase() {
+        String migrationFilePath = config.readSetting("sqlite.migration.file");
+        LOGGER.log(Level.INFO, "Migrating database with file {0}", migrationFilePath);
+        Migration.migrate(migrationFilePath, JdbcConnection.instance());
+    }
 
-  private static void seedDatabase() {
-    Seeder seeder = new Seeder(
-      // Pass the repositories here.
-    );
+    private static void seedDatabase() {
+        Seeder seeder = new Seeder(
+                // Pass the repositories here.
+        );
 
-    seeder.seed();
-  }
+        seeder.seed();
+    }
 
-  private PersistenceModule() {
-    throw new IllegalStateException("Utility class");
-  }
+    private PersistenceModule() {
+        throw new IllegalStateException("Utility class");
+    }
 }
