@@ -1,11 +1,15 @@
 package be.howest.adria.main.factories;
 
+import be.howest.adria.application.contracts.repositories.ScheduleItemRepository;
+import be.howest.adria.application.pickupdrones.CreateScheduleItem;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
+import be.howest.adria.infrastructure.webapi.controllers.CreateScheduleItemController;
 import be.howest.adria.infrastructure.webapi.shared.Request;
 import io.vertx.ext.web.RoutingContext;
 
 public class WebApiControllerFactory {
     private static final WebApiControllerFactory instance = new WebApiControllerFactory();
+    private final ScheduleItemRepository scheduleItemRepository = SqliteScheduleItemRepository.instance();
 
     public static WebApiControllerFactory instance() {
         return instance;
@@ -17,10 +21,15 @@ public class WebApiControllerFactory {
     public Controller<Request> createController(String operationId, RoutingContext ctx) {
         // This sonar smell will go away when you implement multiple controllers.
         switch (operationId) {
-            case "myOperationIdinWebapi.yaml":
-                // build and return the controller
+            case "createSchedule":
+                return createCreateScheduleItemController();
             default:
                 throw new IllegalArgumentException("Unknown operationId: " + operationId);
         }
+    }
+
+    private Controller<Request> createCreateScheduleItemController() {
+        CreateScheduleItem useCase = new CreateScheduleItem(scheduleItemRepository);
+        return new CreateScheduleItemController(useCase);
     }
 }

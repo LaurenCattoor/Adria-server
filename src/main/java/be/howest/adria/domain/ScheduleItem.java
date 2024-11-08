@@ -15,6 +15,10 @@ public class ScheduleItem {
         return create(UUID.randomUUID(), UUID.randomUUID(), trashType, frequency, scheduleDate);
     }
 
+    public static ScheduleItem create(UUID accountId, TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate){
+        return create(UUID.randomUUID(), accountId, trashType, frequency, scheduleDate);
+    }
+
     public static ScheduleItem create(UUID scheduleId, UUID accountId, TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate) {
         // Validation...
         return new ScheduleItem(scheduleId, accountId, trashType, frequency, scheduleDate);
