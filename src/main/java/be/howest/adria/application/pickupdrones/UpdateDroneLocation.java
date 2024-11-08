@@ -24,6 +24,7 @@ public class UpdateDroneLocation implements UseCase<UpdateDroneLocationInput> {
                 input.height
         );
         drone.setCurrentLocation(newLocation);
+        drone.setDroneStatus(input.status);
 
         droneRepository.save(drone);
     }
