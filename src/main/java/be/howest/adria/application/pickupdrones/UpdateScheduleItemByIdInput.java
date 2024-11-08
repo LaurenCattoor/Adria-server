@@ -1,9 +1,5 @@
 package be.howest.adria.application.pickupdrones;
 
-import be.howest.adria.domain.ScheduleDate;
-import be.howest.adria.domain.ScheduleFrequency;
-import be.howest.adria.domain.TrashType;
-
 import java.util.UUID;
 
 public class UpdateScheduleItemByIdInput {

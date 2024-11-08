@@ -2,10 +2,17 @@ package be.howest.adria.infrastructure.persistence;
 
 import be.howest.adria.infrastructure.persistence.migrations.Migration;
 import be.howest.adria.infrastructure.persistence.migrations.Seeder;
+import be.howest.adria.infrastructure.persistence.repositories.SqliteAccountRepository;
+import be.howest.adria.infrastructure.persistence.repositories.SqliteDroneRepository;
+import be.howest.adria.infrastructure.persistence.repositories.SqlitePickupRepository;
+import be.howest.adria.infrastructure.persistence.repositories.SqliteScheduleItemRepository;
+import be.howest.adria.infrastructure.persistence.repositories.mappers.DroneMapper;
+import be.howest.adria.infrastructure.persistence.repositories.mappers.PickupMapper;
 import be.howest.adria.infrastructure.persistence.shared.utils.JdbcConnection;
 import be.howest.adria.infrastructure.shared.utils.Config;
-import java.util.logging.Logger;
+
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class PersistenceModule {
   private static final Logger LOGGER = Logger.getLogger(PersistenceModule.class.getName());
@@ -20,7 +27,10 @@ public class PersistenceModule {
   }
 
   private static void buildRepositories() {
-    // Initialize here the repositories.
+    SqliteDroneRepository.initialize(JdbcConnection.instance(), new DroneMapper());
+    SqlitePickupRepository.initialize(JdbcConnection.instance(), new PickupMapper());
+    SqliteScheduleItemRepository.initialize(JdbcConnection.instance(), null);
+    SqliteAccountRepository.initialize(JdbcConnection.instance(), null);
   }
 
   private static void migrateDatabase() {

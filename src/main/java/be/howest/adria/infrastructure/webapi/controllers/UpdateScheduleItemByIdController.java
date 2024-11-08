@@ -2,12 +2,8 @@ package be.howest.adria.infrastructure.webapi.controllers;
 
 import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.application.pickupdrones.UpdateScheduleItemByIdInput;
-import be.howest.adria.domain.DayOfTheWeek;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.shared.Request;
-import be.howest.adria.domain.ScheduleFrequency;
-import be.howest.adria.domain.TrashType;
-import be.howest.adria.domain.ScheduleDate;
 
 import java.util.UUID;
 
