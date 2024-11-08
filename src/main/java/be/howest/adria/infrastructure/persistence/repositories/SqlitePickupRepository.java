@@ -37,7 +37,7 @@ public class SqlitePickupRepository implements PickupRepository {
             """;
 
     private static final String QRY_INSERT_PICKUP = """ 
-    INSERT INTO pickups (pickup_id, adria_id, drone_id, location, date_time, trash_type, status)
+    INSERT INTO pickups (`pickup_id`, `adria_id`, `drone_id`, `location`, `date_time`, `trash_type`, `status`)
     VALUES (?, ?, ?, ?, ?, ?, ?);
     """;
 
@@ -125,7 +125,7 @@ public class SqlitePickupRepository implements PickupRepository {
             statement.setString(1, pickup.getPickupId().toString());
             statement.setString(2, pickup.getAccountId().toString());
             statement.setString(3, pickup.getDroneId().toString());
-            statement.setString(4, String.format("%f,%f,%f", pickup.getPickupLocation().latitude(), pickup.getPickupLocation().longitude(), pickup.getPickupLocation().height()));
+            statement.setString(4, Location.toJson(pickup.getPickupLocation()));
             statement.setTimestamp(5, new java.sql.Timestamp(pickup.getPickupTime().getTime()));
             statement.setString(6, pickup.getTrashType().toString());
             statement.setString(7, pickup.getStatus().toString());
