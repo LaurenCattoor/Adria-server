@@ -1,9 +1,11 @@
 package be.howest.adria.main.factories;
 
 import be.howest.adria.application.contracts.repositories.ScheduleItemRepository;
+import be.howest.adria.application.pickupdrones.CreateScheduleItem;
 import be.howest.adria.application.pickupdrones.ScheduleItemsByAccountId;
 import be.howest.adria.infrastructure.persistence.repositories.SqliteScheduleItemRepository;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
+import be.howest.adria.infrastructure.webapi.controllers.CreateScheduleItemController;
 import be.howest.adria.infrastructure.webapi.controllers.ScheduleItemsByAccountIdController;
 import be.howest.adria.infrastructure.webapi.presenters.ScheduleItemsByAccountIdPresenter;
 import be.howest.adria.infrastructure.webapi.responsehandlers.ScheduleItemsByAccountIdResponseHandler;
@@ -18,7 +20,8 @@ public class WebApiControllerFactory {
         return instance;
     }
 
-    private WebApiControllerFactory() {}
+    private WebApiControllerFactory() {
+    }
 
     // This sonar smell will go away when you implement multiple controllers.
     public Controller<Request> createController(String operationId, RoutingContext ctx) {
@@ -26,6 +29,8 @@ public class WebApiControllerFactory {
         switch (operationId) {
             case "scheduleItemsByUserId":
                 return createScheduleItemsByUserIdController(ctx);
+            case "createSchedule":
+                return createCreateScheduleItemController();
             default:
                 throw new IllegalArgumentException("Unknown operationId: " + operationId);
         }
@@ -37,5 +42,10 @@ public class WebApiControllerFactory {
         ScheduleItemsByAccountId useCase = new ScheduleItemsByAccountId(scheduleItemRepository, outPort);
 
         return new ScheduleItemsByAccountIdController(useCase);
+    }
+
+    private Controller<Request> createCreateScheduleItemController() {
+        CreateScheduleItem useCase = new CreateScheduleItem(scheduleItemRepository);
+        return new CreateScheduleItemController(useCase);
     }
 }
