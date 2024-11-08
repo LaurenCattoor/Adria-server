@@ -1,23 +1,21 @@
 package be.howest.adria.main.factories;
 
 import be.howest.adria.application.contracts.repositories.DroneRepository;
-import be.howest.adria.application.contracts.repositories.DroneRepository;
 import be.howest.adria.application.contracts.repositories.PickupRepository;
 import be.howest.adria.application.contracts.repositories.ScheduleItemRepository;
 import be.howest.adria.application.pickupdrones.CreateScheduleItem;
 import be.howest.adria.application.pickupdrones.RequestPickup;
 import be.howest.adria.application.pickupdrones.ScheduleItemsByAccountId;
-import be.howest.adria.infrastructure.persistence.repositories.SqliteDroneRepository;
-import be.howest.adria.infrastructure.persistence.repositories.SqlitePickupRepository;
 import be.howest.adria.application.pickupdrones.UpdateDroneLocation;
 import be.howest.adria.infrastructure.persistence.repositories.SqliteDroneRepository;
+import be.howest.adria.infrastructure.persistence.repositories.SqlitePickupRepository;
 import be.howest.adria.infrastructure.persistence.repositories.SqliteScheduleItemRepository;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.controllers.CreateScheduleItemController;
 import be.howest.adria.infrastructure.webapi.controllers.RequestPickupController;
 import be.howest.adria.infrastructure.webapi.controllers.ScheduleItemsByAccountIdController;
-import be.howest.adria.infrastructure.webapi.presenters.RequestPickupPresenter;
 import be.howest.adria.infrastructure.webapi.controllers.UpdateDroneLocationController;
+import be.howest.adria.infrastructure.webapi.presenters.RequestPickupPresenter;
 import be.howest.adria.infrastructure.webapi.presenters.ScheduleItemsByAccountIdPresenter;
 import be.howest.adria.infrastructure.webapi.responsehandlers.RequestPickupResponseHandler;
 import be.howest.adria.infrastructure.webapi.responsehandlers.ScheduleItemsByAccountIdResponseHandler;
@@ -77,5 +75,6 @@ public class WebApiControllerFactory {
         RequestPickupPresenter presenter = new RequestPickupPresenter(responseHandler);
         RequestPickup useCase = new RequestPickup(droneRepository, pickupRepository, presenter);
 
-        return new RequestPickupController(useCase); }
+        return new RequestPickupController(useCase);
+    }
 }
