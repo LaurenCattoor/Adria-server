@@ -96,7 +96,7 @@ public class WebApiControllerFactory {
     private Controller<Request> createRequestPickupController(RoutingContext ctx) {
         RequestPickupResponseHandler responseHandler = new RequestPickupResponseHandler(ctx);
         RequestPickupPresenter presenter = new RequestPickupPresenter(responseHandler);
-        RequestPickup useCase = new RequestPickup(droneRepository, pickupRepository, presenter);
+        RequestPickup useCase = new RequestPickup(pickupRepository, presenter);
 
         return new RequestPickupController(useCase);
     }

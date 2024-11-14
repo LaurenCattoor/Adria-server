@@ -5,12 +5,12 @@ import java.util.UUID;
 
 public class RequestPickupOutput {
     private Pickup pickup;
-    private UUID drone_id;
+    private UUID droneId;
     private int estimatedArrivalTime;
 
-    public RequestPickupOutput(Pickup pickup, UUID drone_id, int estimatedArrivalTime) {
+    public RequestPickupOutput(Pickup pickup, UUID droneId, int estimatedArrivalTime) {
         this.pickup = pickup;
-        this.drone_id = drone_id;
+        this.droneId = droneId;
         this.estimatedArrivalTime = estimatedArrivalTime;
     }
 }
