@@ -6,12 +6,15 @@ import be.howest.adria.application.contracts.repositories.PickupRepository;
 import be.howest.adria.application.contracts.repositories.ScheduleItemRepository;
 import be.howest.adria.domain.*;
 
+import java.security.SecureRandom;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Random;
 import java.util.UUID;
-import java.util.concurrent.ThreadLocalRandom;
 
 public class Seeder {
+    private static final Random random = new SecureRandom();
+
     private final Calendar pastCalendar = Calendar.getInstance();
     private final Calendar futureCalendar = Calendar.getInstance();
 
@@ -57,11 +60,11 @@ public class Seeder {
     }
 
     private void seedDrones() {
-        Drone drone1 = Drone.create(100);
-        Drone drone2 = Drone.create(200);
-        Drone drone3 = Drone.create(UUID.randomUUID(), 1, 25, 100f);
-        Drone drone4 = Drone.create(UUID.randomUUID(), 2, 50, 98.31f);
-        Drone drone5 = Drone.create(UUID.fromString("2b1e0c4c-9877-481b-83e2-3d2860b6c141"), 30, 100, 52.14f);
+        Drone drone1 = Drone.create(100, DroneStatus.AVAILABLE);
+        Drone drone2 = Drone.create(200, DroneStatus.AVAILABLE);
+        Drone drone3 = Drone.create(UUID.randomUUID(), 1, 25, 100f, DroneStatus.AVAILABLE);
+        Drone drone4 = Drone.create(UUID.randomUUID(), 2, 50, 98.31f, DroneStatus.AVAILABLE);
+        Drone drone5 = Drone.create(UUID.fromString("2b1e0c4c-9877-481b-83e2-3d2860b6c141"), 30, 100, 52.14f, DroneStatus.AVAILABLE);
 
         droneRepository.save(drone1);
         droneRepository.save(drone2);
@@ -186,7 +189,7 @@ public class Seeder {
      * @return Date
      */
     private Date generateRandomPastDate() {
-        pastCalendar.add(Calendar.DAY_OF_YEAR, -ThreadLocalRandom.current().nextInt(1, 8));
+        pastCalendar.add(Calendar.DAY_OF_YEAR, -random.nextInt(1, 8));
         return pastCalendar.getTime();
     }
 
@@ -196,7 +199,7 @@ public class Seeder {
      * @return Date
      */
     private Date generateRandomFutureDate() {
-        futureCalendar.add(Calendar.DAY_OF_YEAR, ThreadLocalRandom.current().nextInt(1, 8));
+        futureCalendar.add(Calendar.DAY_OF_YEAR, random.nextInt(1, 8));
         return futureCalendar.getTime();
     }
 }

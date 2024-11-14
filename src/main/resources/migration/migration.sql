@@ -76,5 +76,6 @@ CREATE TABLE `drones`
     `drone_id`          TINYTEXT PRIMARY KEY,
     `amount_of_flights` INT,
     `max_capacity`      DECIMAL(10, 2),
-    `condition`         DECIMAL(3, 2)
+    `condition`         DECIMAL(3, 2),
+    `status`            VARCHAR(50)
 );

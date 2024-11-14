@@ -1,6 +1,7 @@
 package be.howest.adria.infrastructure.persistence.repositories.mappers;
 
 import be.howest.adria.domain.Drone;
+import be.howest.adria.domain.DroneStatus;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -11,6 +12,7 @@ public class DroneMapper implements ResultSetMapper<Drone> {
     private static final String AMOUNT_OF_FLIGHTS = "amount_of_flights";
     private static final String MAX_CAPACITY = "max_capacity";
     private static final String CONDITION = "condition";
+    private static final String STATUS = "status";
 
     @Override
     public Drone map(ResultSet resultSet) throws SQLException {
@@ -21,12 +23,14 @@ public class DroneMapper implements ResultSetMapper<Drone> {
         int amountOfFlights = resultSet.getInt(AMOUNT_OF_FLIGHTS);
         float maxCapacity = resultSet.getFloat(MAX_CAPACITY);
         float condition = resultSet.getFloat(CONDITION);
+        DroneStatus status = DroneStatus.valueOf(resultSet.getString(STATUS));
 
         return Drone.create(
                 droneId,
                 amountOfFlights,
                 maxCapacity,
-                condition
+                condition,
+                status
         );
     }
 }

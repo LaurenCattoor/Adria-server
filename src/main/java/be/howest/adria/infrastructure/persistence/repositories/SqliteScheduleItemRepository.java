@@ -45,7 +45,6 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
     private static final String QRY_INSERT_SCHEDULE_ITEM_INTO_PROFILE_SCHEDULE_ITEMS = """
             INSERT INTO profile_schedule_items (`adria_id`, `schedule_item_id`)
             VALUES (?, ?);
-            VALUES (?, ?, ?, ?, ?, ?, ?);
             """;
 
     private static final String QRY_UPDATE_SCHEDULE_ITEM = """
