@@ -7,16 +7,14 @@ import java.util.UUID;
 public class RequestPickupInput {
     private UUID pickupId;
     private UUID accountId;
-    private UUID droneId;
     private Location location;
     private TrashType trashType;
 
-    public RequestPickupInput( UUID pickupId, UUID accountId, UUID droneId,  Location location, TrashType trashType) {
+    public RequestPickupInput( UUID pickupId, UUID accountId, Location location, TrashType trashType) {
         this.accountId = accountId;
         this.location = location;
         this.trashType = trashType;
         this.pickupId = pickupId;
-        this.droneId = droneId;
     }
 
     public UUID getAccountId() {
@@ -33,9 +31,5 @@ public class RequestPickupInput {
 
     public UUID getPickupId() {
         return pickupId;
-    }
-
-    public UUID getDroneId() {
-        return droneId;
     }
 }
