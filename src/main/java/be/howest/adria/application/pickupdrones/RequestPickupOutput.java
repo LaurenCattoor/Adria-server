@@ -1,28 +1,16 @@
 package be.howest.adria.application.pickupdrones;
 
 import be.howest.adria.domain.Pickup;
-import be.howest.adria.domain.Drone;
+import java.util.UUID;
 
 public class RequestPickupOutput {
     private Pickup pickup;
-    private Drone drone;
+    private UUID drone_id;
     private int estimatedArrivalTime;
 
-    public RequestPickupOutput(Pickup pickup, Drone drone, int estimatedArrivalTime) {
+    public RequestPickupOutput(Pickup pickup, UUID drone_id, int estimatedArrivalTime) {
         this.pickup = pickup;
-        this.drone = drone;
+        this.drone_id = drone_id;
         this.estimatedArrivalTime = estimatedArrivalTime;
-    }
-
-    public Pickup getPickup() {
-        return pickup;
-    }
-
-    public Drone getDrone() {
-        return drone;
-    }
-
-    public int getEstimatedArrivalTime() {
-        return estimatedArrivalTime;
     }
 }
