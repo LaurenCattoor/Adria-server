@@ -3,7 +3,6 @@ package be.howest.adria.infrastructure.persistence.repositories;
 import be.howest.adria.application.contracts.repositories.ScheduleItemRepository;
 import be.howest.adria.domain.ScheduleItem;
 import be.howest.adria.infrastructure.persistence.repositories.mappers.ResultSetMapper;
-import be.howest.adria.infrastructure.persistence.repositories.mappers.ScheduleItemMapper;
 import be.howest.adria.infrastructure.persistence.shared.utils.JdbcConnection;
 
 import java.sql.Connection;
@@ -58,7 +57,6 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
             UPDATE schedule_items SET disabled = 1 WHERE schedule_item_id = ?;
             """;
 
-    private static final String ADRIA_ID = "adria_id";
 
     public static ScheduleItemRepository initialize(
             JdbcConnection jdbcConnection,
@@ -148,8 +146,7 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
             statement.setString(1, id.toString());
             try (ResultSet resultSet = statement.executeQuery()) {
                 if (resultSet.next()) {
-                    UUID adriaId = UUID.fromString(resultSet.getString(ADRIA_ID));
-                    return Optional.of(new ScheduleItemMapper(adriaId).map(resultSet));
+                    return Optional.of(scheduleItemMapper.map(resultSet));
                 }
             }
         } catch (SQLException e) {
@@ -168,13 +165,8 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
              PreparedStatement statement = connection.prepareStatement(QRY_BY_ACCOUNT_ID)) {
             statement.setString(1, accountId.toString());
             try (ResultSet resultSet = statement.executeQuery()) {
-                ScheduleItemMapper mapper = null;
                 while (resultSet.next()) {
-                    UUID adriaId = UUID.fromString(resultSet.getString(ADRIA_ID));
-                    if (mapper == null || !mapper.getAdriaId().equals(adriaId)) {
-                        mapper = new ScheduleItemMapper(adriaId);
-                    }
-                    scheduleItems.add(mapper.map(resultSet));
+                    scheduleItems.add(scheduleItemMapper.map(resultSet));
                 }
             }
         } catch (SQLException e) {

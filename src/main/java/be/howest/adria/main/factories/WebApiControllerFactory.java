@@ -82,7 +82,7 @@ public class WebApiControllerFactory {
         return new GetAllAssignedToPickUpDronesController(useCase);
     }
 
-    private Controller<Request> createUpdateScheduleItemByIdInputController() {
+    private UpdateScheduleItemByIdController createUpdateScheduleItemByIdInputController() {
         UpdateScheduleItemById useCase = new UpdateScheduleItemById(scheduleItemRepository);
         return new UpdateScheduleItemByIdController(useCase);
     }

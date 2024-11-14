@@ -15,15 +15,7 @@ public class ScheduleItemMapper implements ResultSetMapper<ScheduleItem> {
     private static final String TIME = "time";
     private static final String LAST_SCHEDULE_DATE = "last_scheduled_date";
     private static final String DISABLED = "disabled";
-
-    private final UUID adriaId;
-    public ScheduleItemMapper(UUID adriaId){
-        this.adriaId = adriaId;
-    }
-
-    public UUID getAdriaId() {
-        return adriaId;
-    }
+    private static final String ADRIA_ID = "adria_id";
 
     @Override
     public ScheduleItem map(ResultSet resultSet) throws SQLException {
@@ -32,6 +24,7 @@ public class ScheduleItemMapper implements ResultSetMapper<ScheduleItem> {
         }
 
         UUID scheduleId = UUID.fromString(resultSet.getString(SCHEDULE_ID));
+        UUID adriaId = UUID.fromString(resultSet.getString(ADRIA_ID));
         TrashType trashType = TrashType.valueOf(resultSet.getString(TRASH_TYPE));
         ScheduleFrequency frequency = ScheduleFrequency.valueOf(resultSet.getString(FREQUENCY));
         DayOfTheWeek day = DayOfTheWeek.valueOf(resultSet.getString(DAY));
