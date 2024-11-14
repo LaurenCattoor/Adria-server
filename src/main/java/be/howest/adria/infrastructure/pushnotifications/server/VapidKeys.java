@@ -5,6 +5,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.security.Security;
 
+import com.google.gson.JsonSyntaxException;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 
 import com.google.gson.Gson;
@@ -29,6 +30,8 @@ public class VapidKeys {
             return gson.fromJson(reader, KeyPairJson.class);
         } catch (IOException e) {
             throw new IllegalArgumentException("VAPID keys file not found: " + keysFile.getAbsolutePath());
+        } catch (JsonSyntaxException e) {
+            throw new IllegalArgumentException("Invalid JSON format in VAPID keys file: \"" + keysFile.getAbsolutePath(), e);
         }
 
     }

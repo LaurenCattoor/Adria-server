@@ -1,6 +1,5 @@
 package be.howest.adria.infrastructure.pushnotifications;
 
-import java.security.Key;
 import java.security.Security;
 
 import be.howest.adria.infrastructure.pushnotifications.database.SubscriptionDb;
@@ -21,9 +20,9 @@ public class PushNotificationModule {
 
     public static void init(Config config) throws Exception {
         String vapidKeysPath = config.readSetting("pushnotifications.vapidkeys.path");
-        //KeyPairJson vapidKeys = VapidKeys.load(vapidKeysPath);
+        KeyPairJson vapidKeys = VapidKeys.load(vapidKeysPath);
         //todo: remove this has been added to test
-        KeyPairJson vapidKeys = new KeyPairJson("BB1IRsprrmuPzCVbsFHDApjUsOKFNFG_PTpLs_-gCNXtTAlVGr3GWF6S64srZdG9YzToFlt0nfyNyGWfk6V9AbM", "y-Lsxcw2fSpfbVRUm5_N7dnU70kkxVHPjOq6SSKu2uI");
+        //KeyPairJson vapidKeys = new KeyPairJson("BB1IRsprrmuPzCVbsFHDApjUsOKFNFG_PTpLs_-gCNXtTAlVGr3GWF6S64srZdG9YzToFlt0nfyNyGWfk6V9AbM", "y-Lsxcw2fSpfbVRUm5_N7dnU70kkxVHPjOq6SSKu2uI");
         System.out.println(vapidKeys.publicKey);
         System.out.println(vapidKeys.privateKey);
         PushService pushService = new PushService()
