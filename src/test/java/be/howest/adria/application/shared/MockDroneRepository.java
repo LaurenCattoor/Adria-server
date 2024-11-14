@@ -2,7 +2,6 @@ package be.howest.adria.application.shared;
 
 import be.howest.adria.application.contracts.repositories.DroneRepository;
 import be.howest.adria.domain.Drone;
-import be.howest.adria.domain.DroneStatus;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,13 +16,6 @@ public class MockDroneRepository implements DroneRepository {
         return drones.stream()
                 .filter(drone -> drone.getDroneId().equals(droneId))
                 .findFirst();
-    }
-
-    @Override
-    public List<Drone> byStatus(DroneStatus status) {
-        return drones.stream()
-                .filter(drone -> drone.getDroneStatus().equals(status))
-                .toList();
     }
 
     @Override
