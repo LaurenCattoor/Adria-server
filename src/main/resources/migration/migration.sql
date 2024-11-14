@@ -30,10 +30,9 @@ CREATE TABLE profiles
 CREATE TABLE profile_schedule_items
 (
     adria_id         TINYTEXT,
-    profile_name     VARCHAR(100),
     schedule_item_id TINYTEXT,
-    PRIMARY KEY (adria_id, profile_name, schedule_item_id),
-    FOREIGN KEY (adria_id, profile_name) REFERENCES profiles (adria_id, profile_name),
+    PRIMARY KEY (adria_id, schedule_item_id),
+    FOREIGN KEY (adria_id) REFERENCES profiles (adria_id),
     FOREIGN KEY (schedule_item_id) REFERENCES schedule_items (schedule_item_id)
 );
 

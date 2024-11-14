@@ -5,7 +5,9 @@ import be.howest.adria.application.contracts.repositories.PickupRepository;
 import be.howest.adria.application.contracts.repositories.ScheduleItemRepository;
 import be.howest.adria.application.pickupdrones.CreateScheduleItem;
 import be.howest.adria.application.pickupdrones.RequestPickup;
+import be.howest.adria.application.pickupdrones.GetAllAssignedToPickUpDrones;
 import be.howest.adria.application.pickupdrones.ScheduleItemsByAccountId;
+import be.howest.adria.application.pickupdrones.UpdateScheduleItemById;
 import be.howest.adria.application.pickupdrones.UpdateDroneLocation;
 import be.howest.adria.infrastructure.persistence.repositories.SqliteDroneRepository;
 import be.howest.adria.infrastructure.persistence.repositories.SqlitePickupRepository;
@@ -13,11 +15,15 @@ import be.howest.adria.infrastructure.persistence.repositories.SqliteScheduleIte
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.controllers.CreateScheduleItemController;
 import be.howest.adria.infrastructure.webapi.controllers.RequestPickupController;
+import be.howest.adria.infrastructure.webapi.controllers.GetAllAssignedToPickUpDronesController;
 import be.howest.adria.infrastructure.webapi.controllers.ScheduleItemsByAccountIdController;
+import be.howest.adria.infrastructure.webapi.controllers.UpdateScheduleItemByIdController;
 import be.howest.adria.infrastructure.webapi.controllers.UpdateDroneLocationController;
 import be.howest.adria.infrastructure.webapi.presenters.RequestPickupPresenter;
+import be.howest.adria.infrastructure.webapi.presenters.GetAllAssignedToPickUpDronesPresenter;
 import be.howest.adria.infrastructure.webapi.presenters.ScheduleItemsByAccountIdPresenter;
 import be.howest.adria.infrastructure.webapi.responsehandlers.RequestPickupResponseHandler;
+import be.howest.adria.infrastructure.webapi.responsehandlers.GetAllAssignedToPickUpDronesResponseHandler;
 import be.howest.adria.infrastructure.webapi.responsehandlers.ScheduleItemsByAccountIdResponseHandler;
 import be.howest.adria.infrastructure.webapi.shared.Request;
 import io.vertx.ext.web.RoutingContext;
@@ -43,10 +49,14 @@ public class WebApiControllerFactory {
                 return createScheduleItemsByUserIdController(ctx);
             case "createSchedule":
                 return createCreateScheduleItemController();
+            case "updateSchedule":
+                return createUpdateScheduleItemByIdInputController();
             case "requestPickup":
                 return createRequestPickupController(ctx);
             case "sendState":
                 return createUpdateDroneLocationController();
+            case "getAssignedDrones":
+                return createGetAllAssignedToPickUpDronesController(ctx);
             default:
                 throw new IllegalArgumentException("Unknown operationId: " + operationId);
         }
@@ -68,6 +78,19 @@ public class WebApiControllerFactory {
     private CreateScheduleItemController createCreateScheduleItemController() {
         CreateScheduleItem useCase = new CreateScheduleItem(scheduleItemRepository);
         return new CreateScheduleItemController(useCase);
+    }
+
+    private GetAllAssignedToPickUpDronesController createGetAllAssignedToPickUpDronesController(RoutingContext ctx) {
+        GetAllAssignedToPickUpDronesResponseHandler responseHandler = new GetAllAssignedToPickUpDronesResponseHandler(ctx);
+        GetAllAssignedToPickUpDronesPresenter outPort = new GetAllAssignedToPickUpDronesPresenter(responseHandler);
+        GetAllAssignedToPickUpDrones useCase = new GetAllAssignedToPickUpDrones(pickupRepository, droneRepository, outPort);
+
+        return new GetAllAssignedToPickUpDronesController(useCase);
+    }
+
+    private UpdateScheduleItemByIdController createUpdateScheduleItemByIdInputController() {
+        UpdateScheduleItemById useCase = new UpdateScheduleItemById(scheduleItemRepository);
+        return new UpdateScheduleItemByIdController(useCase);
     }
 
     private Controller<Request> createRequestPickupController(RoutingContext ctx) {
