@@ -30,7 +30,6 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
         WHERE si.schedule_item_id = ?;
         """;
 
-
     private static final String QRY_BY_ACCOUNT_ID = """
             SELECT psi.`adria_id`, si.`schedule_item_id`, si.`trash_type`, si.`frequency`, si.`day`, si.`time`, si.`last_scheduled_date`, si.`disabled`
             FROM schedule_items si
@@ -56,7 +55,6 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
     private static final String QRY_DELETE_SCHEDULE_ITEM = """
             UPDATE schedule_items SET disabled = 1 WHERE schedule_item_id = ?;
             """;
-
 
     public static ScheduleItemRepository initialize(
             JdbcConnection jdbcConnection,
@@ -155,8 +153,6 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
         }
         return Optional.empty();
     }
-
-
 
     @Override
     public List<ScheduleItem> byAccountId(UUID accountId) {

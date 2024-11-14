@@ -12,8 +12,8 @@ public class PickupMapper implements ResultSetMapper<Pickup> {
     private static final String PICKUP_ID = "pickup_id";
     private static final String DRONE_ID = "drone_id";
     private static final String ACCOUNT_ID = "adria_id";
-    private static final String PICKUP_TIME = "pickup_time";
-    private static final String PICKUP_LOCATION = "pickup_location";
+    private static final String PICKUP_TIME = "date_time";
+    private static final String PICKUP_LOCATION = "location";
     private static final String TRASH_TYPE = "trash_type";
     private static final String STATUS = "status";
 

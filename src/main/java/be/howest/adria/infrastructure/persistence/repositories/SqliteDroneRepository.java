@@ -23,15 +23,9 @@ public class SqliteDroneRepository implements DroneRepository {
     private static SqliteDroneRepository instance;
     private final ResultSetMapper<Drone> droneMapper;
     private static final String QRY_BY_ID = """
-            SELECT `drone_id`, `amount_of_flights`, `max_capacity`, `status`
+            SELECT `drone_id`, `amount_of_flights`, `max_capacity`, `condition`, `status`
             FROM `drones`
             WHERE `drone_id` = ?;
-            """;
-
-    private static final String QRY_BY_STATUS = """
-            SELECT `drone_id`, `amount_of_flights`, `max_capacity`, `status`
-            FROM `drones`
-            WHERE `status` = ?;
             """;
 
     private static final String QRY_DELETE_BY_ID = """
@@ -40,8 +34,14 @@ public class SqliteDroneRepository implements DroneRepository {
             """;
 
     private static final String QRY_INSERT_DRONE = """
-            INSERT INTO `drones` (`drone_id`, `amount_of_flights`, `max_capacity`, `status`)
-            VALUES (?, ?, ?, ?);
+            INSERT INTO `drones` (`drone_id`, `amount_of_flights`, `max_capacity`, `condition`, `status`)
+            VALUES (?, ?, ?, ?, ?);
+            """;
+
+    private static final String QRY_BY_STATUS = """
+            SELECT `drone_id`, `amount_of_flights`, `max_capacity`, `condition`, `status`
+            FROM `drones`
+            WHERE `status` = ?;
             """;
 
     private final JdbcConnection jdbcConnection;
@@ -121,7 +121,8 @@ public class SqliteDroneRepository implements DroneRepository {
                 statement.setString(1, drone.getDroneId().toString());
                 statement.setInt(2, drone.getAmountOfFlights());
                 statement.setFloat(3, drone.getMaxCapacity());
-                statement.setString(4, drone.getDroneStatus().toString());
+                statement.setFloat(4, drone.getCondition());
+                statement.setString(5, drone.getDroneStatus().toString());
                 statement.executeUpdate();
             }
 

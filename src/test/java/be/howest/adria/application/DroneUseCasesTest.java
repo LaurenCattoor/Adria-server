@@ -32,7 +32,7 @@ class DroneUseCasesTest {
     void testUpdateDroneLocation() {
         // Arrange
         UUID droneId = UUID.randomUUID();
-        Drone drone = Drone.create(droneId, 1, 100f, DroneStatus.AVAILABLE);
+        Drone drone = Drone.create(droneId, 1, 100f, 100, DroneStatus.AVAILABLE);
         mockDroneRepository.save(drone);
         UpdateDroneLocationInput input = new UpdateDroneLocationInput(droneId, 51.2194475, 3.2246997, 41.231, DroneStatus.AVAILABLE);
 
@@ -47,7 +47,7 @@ class DroneUseCasesTest {
     void testUpdateDroneStatus() {
         // Arrange
         UUID droneId = UUID.randomUUID();
-        Drone drone = Drone.create(droneId, 71, 50f, DroneStatus.AVAILABLE);
+        Drone drone = Drone.create(droneId, 71, 50f, 100, DroneStatus.AVAILABLE);
         mockDroneRepository.save(drone);
         UpdateDroneLocationInput input = new UpdateDroneLocationInput(droneId, 11.531, 6.2516, 18.631, DroneStatus.MAINTENANCE);
 
@@ -62,7 +62,7 @@ class DroneUseCasesTest {
     void testGetDroneLocation() {
         // Arrange
         UUID droneId = UUID.randomUUID();
-        Drone drone = Drone.create(droneId, 71, 50f, DroneStatus.AVAILABLE);
+        Drone drone = Drone.create(droneId, 71, 50f, 100, DroneStatus.BUSY);
         Location location = new Location(51.2194475, 3.2246997, 41.231);
         drone.setCurrentLocation(location);
         mockDroneRepository.save(drone);

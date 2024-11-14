@@ -21,14 +21,14 @@ class UpdateScheduleItemByIdTest {
     private UseCase<UpdateScheduleItemByIdInput> useCase;
 
     @BeforeEach
-    void setUp(){
+    void setUp() {
         mockScheduleItemRepository = new MockScheduleItemRepository();
         mockAccountRepository = new MockAccountRepository();
         useCase = new UpdateScheduleItemById(mockScheduleItemRepository, mockAccountRepository);
     }
 
     @Test
-    void testExecute_WithValidInput_UpdateScheduleItemById(){
+    void testExecute_WithValidInput_UpdateScheduleItemById() {
         // Arrange
         UUID accountId = UUID.randomUUID();
         UUID scheduleId = UUID.randomUUID();
@@ -50,7 +50,7 @@ class UpdateScheduleItemByIdTest {
     }
 
     @Test
-    void testExecute_WithNoValidInput_UpdateScheduleItemById(){
+    void testExecute_WithNoValidInput_UpdateScheduleItemById() {
         // Arrange
         UUID accountId = UUID.randomUUID();
         UUID badAccountId = UUID.randomUUID();

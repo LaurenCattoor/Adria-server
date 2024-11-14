@@ -46,7 +46,10 @@ public class PersistenceModule {
 
     private static void seedDatabase() {
         Seeder seeder = new Seeder(
-                // Pass the repositories here.
+                SqliteAccountRepository.instance(),
+                SqliteDroneRepository.instance(),
+                SqlitePickupRepository.instance(),
+                SqliteScheduleItemRepository.instance()
         );
 
         seeder.seed();

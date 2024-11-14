@@ -45,7 +45,7 @@ public class SqlitePickupRepository implements PickupRepository {
             """;
 
     private static final String QRY_INSERT_PICKUP = """
-            INSERT INTO pickups (pickup_id, drone_id, pickup_time, pickup_location, adria_id, trash_type, status)
+            INSERT INTO pickups (`pickup_id`, `drone_id`, `date_time`, `location`, `adria_id`, `trash_type`, `status`)
             VALUES (?, ?, ?, ?, ?, ?, ?);
             """;
 

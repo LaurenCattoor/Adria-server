@@ -11,6 +11,7 @@ public class DroneMapper implements ResultSetMapper<Drone> {
     private static final String DRONE_ID = "drone_id";
     private static final String AMOUNT_OF_FLIGHTS = "amount_of_flights";
     private static final String MAX_CAPACITY = "max_capacity";
+    private static final String CONDITION = "condition";
     private static final String STATUS = "status";
 
     @Override
@@ -21,12 +22,14 @@ public class DroneMapper implements ResultSetMapper<Drone> {
         UUID droneId = UUID.fromString(resultSet.getString(DRONE_ID));
         int amountOfFlights = resultSet.getInt(AMOUNT_OF_FLIGHTS);
         float maxCapacity = resultSet.getFloat(MAX_CAPACITY);
+        float condition = resultSet.getFloat(CONDITION);
         DroneStatus status = DroneStatus.valueOf(resultSet.getString(STATUS));
 
         return Drone.create(
                 droneId,
                 amountOfFlights,
                 maxCapacity,
+                condition,
                 status
         );
     }

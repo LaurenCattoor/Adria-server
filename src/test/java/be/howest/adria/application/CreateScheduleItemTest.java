@@ -20,7 +20,7 @@ class CreateScheduleItemTest {
     private UseCase<CreateScheduleItemInput> useCase;
 
     @BeforeEach
-    void setUp(){
+    void setUp() {
         mockScheduleItemRepository = new MockScheduleItemRepository();
         mockAccountRepository = new MockAccountRepository();
         useCase = new be.howest.adria.application.pickupdrones.CreateScheduleItem(mockScheduleItemRepository, mockAccountRepository);

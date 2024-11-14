@@ -25,7 +25,7 @@ public class CreateScheduleItem implements UseCase<CreateScheduleItemInput> {
         Account account = accountRepository.byId(input.adriaId)
                 .orElseThrow(() -> new NoSuchElementException("Account with id " + input.adriaId + " not found"));
         Optional<ScheduleItem> item = scheduleItemRepository.byId(input.scheduleId);
-        if(item.isPresent()) {
+        if (item.isPresent()) {
             throw new IllegalStateException("Schedule item with id " + input.scheduleId + " already exists");
         }
         ScheduleItem scheduleItem = ScheduleItem.create(input.scheduleId, account.getAccountId(), input.trashType, input.frequency, input.scheduleDate, input.lastScheduleDate, input.disabled);
