@@ -6,6 +6,7 @@ import be.howest.adria.application.contracts.repositories.ScheduleItemRepository
 import be.howest.adria.application.pickupdrones.CreateScheduleItem;
 import be.howest.adria.application.pickupdrones.GetAllAssignedToPickUpDrones;
 import be.howest.adria.application.pickupdrones.ScheduleItemsByAccountId;
+import be.howest.adria.application.pickupdrones.UpdateScheduleItemById;
 import be.howest.adria.application.pickupdrones.UpdateDroneLocation;
 import be.howest.adria.infrastructure.persistence.repositories.SqliteDroneRepository;
 import be.howest.adria.infrastructure.persistence.repositories.SqlitePickupRepository;
@@ -14,6 +15,7 @@ import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.controllers.CreateScheduleItemController;
 import be.howest.adria.infrastructure.webapi.controllers.GetAllAssignedToPickUpDronesController;
 import be.howest.adria.infrastructure.webapi.controllers.ScheduleItemsByAccountIdController;
+import be.howest.adria.infrastructure.webapi.controllers.UpdateScheduleItemByIdController;
 import be.howest.adria.infrastructure.webapi.controllers.UpdateDroneLocationController;
 import be.howest.adria.infrastructure.webapi.presenters.GetAllAssignedToPickUpDronesPresenter;
 import be.howest.adria.infrastructure.webapi.presenters.ScheduleItemsByAccountIdPresenter;
@@ -43,6 +45,8 @@ public class WebApiControllerFactory {
                 return createScheduleItemsByUserIdController(ctx);
             case "createSchedule":
                 return createCreateScheduleItemController();
+            case "updateSchedule":
+                return createUpdateScheduleItemByIdInputController();
             case "sendState":
                 return createUpdateDroneLocationController();
             case "getAssignedDrones":
@@ -76,5 +80,10 @@ public class WebApiControllerFactory {
         GetAllAssignedToPickUpDrones useCase = new GetAllAssignedToPickUpDrones(pickupRepository, droneRepository, outPort);
 
         return new GetAllAssignedToPickUpDronesController(useCase);
+    }
+
+    private UpdateScheduleItemByIdController createUpdateScheduleItemByIdInputController() {
+        UpdateScheduleItemById useCase = new UpdateScheduleItemById(scheduleItemRepository);
+        return new UpdateScheduleItemByIdController(useCase);
     }
 }
