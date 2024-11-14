@@ -54,7 +54,7 @@ class ScheduleItemsByAccountIdTest {
     }
 
     @Test
-    void testExecute_WithValidAccountId_ReturnsZerpScheduleItems() {
+    void testExecute_WithValidAccountId_ReturnsZeroScheduleItems() {
         // Arrange
         UUID accountId = UUID.randomUUID();
         Account account = Account.create(accountId, "Jurre");
