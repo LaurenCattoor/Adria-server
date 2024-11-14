@@ -6,6 +6,7 @@ import be.howest.adria.application.contracts.usecases.OutputPort;
 import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.domain.*;
 import java.util.Optional;
+import java.util.Random;
 import java.util.UUID;
 
 public class RequestPickup implements UseCase<RequestPickupInput> {
@@ -13,6 +14,8 @@ public class RequestPickup implements UseCase<RequestPickupInput> {
     private final DroneRepository droneRepository;
     private final PickupRepository pickupRepository;
     private final OutputPort<RequestPickupOutput> outputPort;
+    Random random = new Random();
+    int estimatedArrivalTime = random.nextInt(5);
 
     public RequestPickup(DroneRepository droneRepository, PickupRepository pickupRepository, OutputPort<RequestPickupOutput> outputPort) {
         this.droneRepository = droneRepository;
@@ -21,7 +24,6 @@ public class RequestPickup implements UseCase<RequestPickupInput> {
     }
 
     @Override public void execute(RequestPickupInput input) {
-        // Step 1: Create a new Pickup instance
         Pickup newPickup = Pickup.create(
                 UUID.randomUUID(),
                 input.getAccountId(),
@@ -30,11 +32,12 @@ public class RequestPickup implements UseCase<RequestPickupInput> {
                 PickupStatus.BUSY,
                 input.getTrashType()
         );
-        // Step 2: Save the new pickup
+
         pickupRepository.save(newPickup);
-        // Step 3: Prepare the output
-        RequestPickupOutput output = new RequestPickupOutput(newPickup, null,0);
-        // Step 4: Pass the output to the OutputPort
+
+        UUID drone_id = UUID.randomUUID();
+        RequestPickupOutput output = new RequestPickupOutput(newPickup, drone_id, estimatedArrivalTime);
+
         outputPort.present(output); }
 }
 
