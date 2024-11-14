@@ -21,31 +21,25 @@ public class RequestPickupController implements Controller<Request> {
     @Override
     public void handle(Request request) {
         try {
-            // Extract and validate parameters from the request body
             JsonObject body = request.body();
             String accountIdParam = body.getString("adriaId");
             JsonObject locationParam = body.getJsonObject("location");
             String trashTypeParam = body.getString("trashType");
 
-            // Check for missing parameters
             if (accountIdParam == null || locationParam == null || trashTypeParam == null) {
                 throw new IllegalArgumentException("Missing required request parameters");
             }
 
-            // Parse and convert parameters
             UUID accountId = UUID.fromString(accountIdParam);
             double latitude = locationParam.getDouble("latitude");
             double longitude = locationParam.getDouble("longitude");
             double height = locationParam.getDouble("height");
             TrashType trashType = TrashType.valueOf(trashTypeParam);
 
-            // Create Location and RequestPickupInput objects
             Location location = new Location(latitude, longitude, height);
             UUID pickup_id = UUID.randomUUID();
-            UUID drone_id = UUID.randomUUID();
-            RequestPickupInput input = new RequestPickupInput(pickup_id, accountId, drone_id, location, trashType);
-            System.out.println("input for execute" + input);
-            // Execute the use case
+            RequestPickupInput input = new RequestPickupInput(pickup_id, accountId, location, trashType);
+
             requestPickupUseCase.execute(input);
 
         } catch (NullPointerException | IllegalArgumentException e) {

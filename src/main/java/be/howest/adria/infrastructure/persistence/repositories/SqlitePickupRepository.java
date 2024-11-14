@@ -129,7 +129,6 @@ public class SqlitePickupRepository implements PickupRepository {
             statement.setTimestamp(5, new java.sql.Timestamp(pickup.getPickupTime().getTime()));
             statement.setString(6, pickup.getTrashType().toString());
             statement.setString(7, pickup.getStatus().toString());
-            System.out.println("Executing statement: " + statement);
             statement.executeUpdate();
 
         } catch (SQLException e) {

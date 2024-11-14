@@ -15,11 +15,6 @@ public class RequestPickupResponseHandler implements ResponseHandler<RequestPick
 
     @Override
     public void handle(RequestPickupOutput output) {
-//        JsonObject response = new JsonObject() // TODO: Pass RequestPickupOutput to ApiResult.ok instead of manual JSON (map) creation.
-//                .put("pickupId", output.getPickup().getPickupId().toString())
-//                .put("droneId", output.getDrone().getDroneId().toString())
-//                .put("estimatedArrivalTime", output.getEstimatedArrivalTime());
-
         ApiResult.ok(ctx, output);
     }
 }
