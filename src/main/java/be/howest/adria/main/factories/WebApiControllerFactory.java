@@ -1,5 +1,6 @@
 package be.howest.adria.main.factories;
 
+import be.howest.adria.application.contracts.repositories.AccountRepository;
 import be.howest.adria.application.contracts.repositories.DroneRepository;
 import be.howest.adria.application.contracts.repositories.PickupRepository;
 import be.howest.adria.application.contracts.repositories.ScheduleItemRepository;
@@ -8,6 +9,7 @@ import be.howest.adria.application.pickupdrones.GetAllAssignedToPickUpDrones;
 import be.howest.adria.application.pickupdrones.ScheduleItemsByAccountId;
 import be.howest.adria.application.pickupdrones.UpdateScheduleItemById;
 import be.howest.adria.application.pickupdrones.UpdateDroneLocation;
+import be.howest.adria.infrastructure.persistence.repositories.SqliteAccountRepository;
 import be.howest.adria.infrastructure.persistence.repositories.SqliteDroneRepository;
 import be.howest.adria.infrastructure.persistence.repositories.SqlitePickupRepository;
 import be.howest.adria.infrastructure.persistence.repositories.SqliteScheduleItemRepository;
@@ -29,6 +31,7 @@ public class WebApiControllerFactory {
     private final ScheduleItemRepository scheduleItemRepository = SqliteScheduleItemRepository.instance();
     private final DroneRepository droneRepository = SqliteDroneRepository.instance();
     private final PickupRepository pickupRepository = SqlitePickupRepository.instance();
+    private final AccountRepository accountRepository = SqliteAccountRepository.instance();
 
     public static WebApiControllerFactory instance() {
         return instance;
@@ -64,13 +67,13 @@ public class WebApiControllerFactory {
     private ScheduleItemsByAccountIdController createScheduleItemsByUserIdController(RoutingContext ctx) {
         ScheduleItemsByAccountIdResponseHandler responseHandler = new ScheduleItemsByAccountIdResponseHandler(ctx);
         ScheduleItemsByAccountIdPresenter outPort = new ScheduleItemsByAccountIdPresenter(responseHandler);
-        ScheduleItemsByAccountId useCase = new ScheduleItemsByAccountId(scheduleItemRepository, outPort);
+        ScheduleItemsByAccountId useCase = new ScheduleItemsByAccountId(scheduleItemRepository, accountRepository, outPort);
 
         return new ScheduleItemsByAccountIdController(useCase);
     }
 
     private CreateScheduleItemController createCreateScheduleItemController() {
-        CreateScheduleItem useCase = new CreateScheduleItem(scheduleItemRepository);
+        CreateScheduleItem useCase = new CreateScheduleItem(scheduleItemRepository, accountRepository);
         return new CreateScheduleItemController(useCase);
     }
 
@@ -83,7 +86,7 @@ public class WebApiControllerFactory {
     }
 
     private UpdateScheduleItemByIdController createUpdateScheduleItemByIdInputController() {
-        UpdateScheduleItemById useCase = new UpdateScheduleItemById(scheduleItemRepository);
+        UpdateScheduleItemById useCase = new UpdateScheduleItemById(scheduleItemRepository, accountRepository);
         return new UpdateScheduleItemByIdController(useCase);
     }
 }
