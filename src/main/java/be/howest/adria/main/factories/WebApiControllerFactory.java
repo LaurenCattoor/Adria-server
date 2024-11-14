@@ -4,24 +4,18 @@ import be.howest.adria.application.contracts.repositories.AccountRepository;
 import be.howest.adria.application.contracts.repositories.DroneRepository;
 import be.howest.adria.application.contracts.repositories.PickupRepository;
 import be.howest.adria.application.contracts.repositories.ScheduleItemRepository;
-import be.howest.adria.application.pickupdrones.CreateScheduleItem;
-import be.howest.adria.application.pickupdrones.GetAllAssignedToPickUpDrones;
-import be.howest.adria.application.pickupdrones.ScheduleItemsByAccountId;
-import be.howest.adria.application.pickupdrones.UpdateScheduleItemById;
-import be.howest.adria.application.pickupdrones.UpdateDroneLocation;
+import be.howest.adria.application.pickupdrones.*;
 import be.howest.adria.infrastructure.persistence.repositories.SqliteAccountRepository;
 import be.howest.adria.infrastructure.persistence.repositories.SqliteDroneRepository;
 import be.howest.adria.infrastructure.persistence.repositories.SqlitePickupRepository;
 import be.howest.adria.infrastructure.persistence.repositories.SqliteScheduleItemRepository;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
-import be.howest.adria.infrastructure.webapi.controllers.CreateScheduleItemController;
-import be.howest.adria.infrastructure.webapi.controllers.GetAllAssignedToPickUpDronesController;
-import be.howest.adria.infrastructure.webapi.controllers.ScheduleItemsByAccountIdController;
-import be.howest.adria.infrastructure.webapi.controllers.UpdateScheduleItemByIdController;
-import be.howest.adria.infrastructure.webapi.controllers.UpdateDroneLocationController;
+import be.howest.adria.infrastructure.webapi.controllers.*;
 import be.howest.adria.infrastructure.webapi.presenters.GetAllAssignedToPickUpDronesPresenter;
+import be.howest.adria.infrastructure.webapi.presenters.GetDroneLocationPresenter;
 import be.howest.adria.infrastructure.webapi.presenters.ScheduleItemsByAccountIdPresenter;
 import be.howest.adria.infrastructure.webapi.responsehandlers.GetAllAssignedToPickUpDronesResponseHandler;
+import be.howest.adria.infrastructure.webapi.responsehandlers.GetDroneLocationResponseHandler;
 import be.howest.adria.infrastructure.webapi.responsehandlers.ScheduleItemsByAccountIdResponseHandler;
 import be.howest.adria.infrastructure.webapi.shared.Request;
 import io.vertx.ext.web.RoutingContext;
@@ -54,6 +48,8 @@ public class WebApiControllerFactory {
                 return createUpdateDroneLocationController();
             case "getAssignedDrones":
                 return createGetAllAssignedToPickUpDronesController(ctx);
+            case "getDroneLocation":
+                return createGetDroneLocationController(ctx);
             default:
                 throw new IllegalArgumentException("Unknown operationId: " + operationId);
         }
@@ -88,5 +84,13 @@ public class WebApiControllerFactory {
     private UpdateScheduleItemByIdController createUpdateScheduleItemByIdInputController() {
         UpdateScheduleItemById useCase = new UpdateScheduleItemById(scheduleItemRepository, accountRepository);
         return new UpdateScheduleItemByIdController(useCase);
+    }
+
+    private GetDroneLocationController createGetDroneLocationController(RoutingContext ctx) {
+        GetDroneLocationResponseHandler responseHandler = new GetDroneLocationResponseHandler(ctx);
+        GetDroneLocationPresenter outPort = new GetDroneLocationPresenter(responseHandler);
+        GetDroneLocation useCase = new GetDroneLocation(droneRepository, outPort);
+
+        return new GetDroneLocationController(useCase);
     }
 }
