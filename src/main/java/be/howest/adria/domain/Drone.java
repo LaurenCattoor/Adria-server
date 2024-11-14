@@ -10,11 +10,11 @@ public class Drone {
     private DroneStatus status;
     private float condition;
 
-    public static Drone create(float maxCapacity){
+    public static Drone create(float maxCapacity) {
         return create(UUID.randomUUID(), 0, maxCapacity, 100f);
     }
 
-    public static Drone create(UUID droneId, int amountOfFlights, float maxCapacity, float condition){
+    public static Drone create(UUID droneId, int amountOfFlights, float maxCapacity, float condition) {
         // Validation...
         return new Drone(droneId, amountOfFlights, maxCapacity, condition);
     }
@@ -24,13 +24,14 @@ public class Drone {
         this.maxCapacity = maxCapacity;
         this.amountOfFlights = amountOfFlights;
         this.condition = condition;
+        this.status = DroneStatus.AVAILABLE;
     }
 
-    public UUID getDroneId(){
+    public UUID getDroneId() {
         return droneId;
     }
 
-    public int getAmountOfFlights(){
+    public int getAmountOfFlights() {
         return amountOfFlights;
     }
 
@@ -38,35 +39,35 @@ public class Drone {
         return this.condition;
     }
 
-    public float getMaxCapacity(){
+    public float getMaxCapacity() {
         return maxCapacity;
     }
 
-    public Location getCurrentLocation(){
+    public Location getCurrentLocation() {
         return currentLocation;
     }
 
-    public DroneStatus getDroneStatus(){
+    public DroneStatus getDroneStatus() {
         return status;
     }
 
-    public void setCurrentLocation(Location l){
+    public void setCurrentLocation(Location l) {
         currentLocation = l;
     }
 
-    public void setDroneStatus(DroneStatus status){
+    public void setDroneStatus(DroneStatus status) {
         this.status = status;
     }
 
-    public void setCondition(float condition){
+    public void setCondition(float condition) {
         this.condition = condition;
     }
 
-    public void incrementFlights(){
+    public void incrementFlights() {
         amountOfFlights++;
     }
 
-    public boolean isAvailable(){
+    public boolean isAvailable() {
         return status.equals(DroneStatus.AVAILABLE);
     }
 }

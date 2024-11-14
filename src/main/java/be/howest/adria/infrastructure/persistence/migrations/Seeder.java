@@ -6,11 +6,10 @@ import be.howest.adria.application.contracts.repositories.PickupRepository;
 import be.howest.adria.application.contracts.repositories.ScheduleItemRepository;
 import be.howest.adria.domain.*;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class Seeder {
     private final Calendar pastCalendar = Calendar.getInstance();
@@ -20,6 +19,8 @@ public class Seeder {
     private final DroneRepository droneRepository;
     private final PickupRepository pickupRepository;
     private final ScheduleItemRepository scheduleItemRepository;
+
+    private final UUID accountId = UUID.fromString("f94c7857-8935-45d0-b94a-ecbd3763709a");
 
     public Seeder(
             AccountRepository accountRepository,
@@ -47,7 +48,7 @@ public class Seeder {
         Account johnDoe = Account.create(UUID.randomUUID(), "John Doe");
         Account janeWoke = Account.create("Jane Woke");
         Account jackBlack = Account.create("Jack Black");
-        Account jillWhite = Account.create(UUID.fromString("f94c7857-8935-45d0-b94a-ecbd3763709a"), "Jill White");
+        Account jillWhite = Account.create(accountId, "Jill White");
 
         accountRepository.save(johnDoe);
         accountRepository.save(janeWoke);
@@ -110,7 +111,7 @@ public class Seeder {
 
         Pickup pickup5 = Pickup.create(
                 UUID.fromString("2b1e0c4c-9877-481b-83e2-3d2860b6c141"),
-                UUID.fromString("f94c7857-8935-45d0-b94a-ecbd3763709a"),
+                accountId,
                 UUID.fromString("340b4c9f-9cdb-435b-affb-93fb2bd4ca0f"),
                 generateRandomFutureDate(),
                 new Location(35.6895, 139.6917, 60.0),
@@ -164,7 +165,7 @@ public class Seeder {
 
         ScheduleItem scheduleItem5 = ScheduleItem.create(
                 UUID.fromString("e62166cf-3d7e-4eea-a717-331fdcac66f2"),
-                UUID.fromString("f94c7857-8935-45d0-b94a-ecbd3763709a"),
+                accountId,
                 TrashType.BULK,
                 ScheduleFrequency.WEEKLY,
                 new ScheduleDate(DayOfTheWeek.TUESDAY, 3624553655L),
@@ -185,7 +186,7 @@ public class Seeder {
      * @return Date
      */
     private Date generateRandomPastDate() {
-        pastCalendar.add(Calendar.DAY_OF_YEAR, -(int) (Math.random() * 7));
+        pastCalendar.add(Calendar.DAY_OF_YEAR, -ThreadLocalRandom.current().nextInt(1, 8));
         return pastCalendar.getTime();
     }
 
@@ -195,7 +196,7 @@ public class Seeder {
      * @return Date
      */
     private Date generateRandomFutureDate() {
-        futureCalendar.add(Calendar.DAY_OF_YEAR, (int) (Math.random() * 7));
+        futureCalendar.add(Calendar.DAY_OF_YEAR, ThreadLocalRandom.current().nextInt(1, 8));
         return futureCalendar.getTime();
     }
 }
