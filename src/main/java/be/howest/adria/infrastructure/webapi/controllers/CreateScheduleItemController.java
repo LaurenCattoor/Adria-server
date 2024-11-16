@@ -11,7 +11,7 @@ import be.howest.adria.infrastructure.webapi.shared.Request;
 
 import java.util.UUID;
 
-public class CreateScheduleItemController  implements Controller<Request> {
+public class CreateScheduleItemController implements Controller<Request> {
     private final UseCase<CreateScheduleItemInput> createScheduleItemInputUseCase;
 
     public CreateScheduleItemController(UseCase<CreateScheduleItemInput> createScheduleItemInputUseCase) {

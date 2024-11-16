@@ -1,6 +1,7 @@
 package be.howest.adria.application;
 
 import be.howest.adria.application.contracts.usecases.UseCase;
+import be.howest.adria.application.pickupdrones.CreateScheduleItem;
 import be.howest.adria.application.pickupdrones.CreateScheduleItemInput;
 import be.howest.adria.application.shared.MockAccountRepository;
 import be.howest.adria.application.shared.MockScheduleItemRepository;
@@ -23,7 +24,7 @@ class CreateScheduleItemTest {
     void setUp() {
         mockScheduleItemRepository = new MockScheduleItemRepository();
         mockAccountRepository = new MockAccountRepository();
-        useCase = new be.howest.adria.application.pickupdrones.CreateScheduleItem(mockScheduleItemRepository, mockAccountRepository);
+        useCase = new CreateScheduleItem(mockScheduleItemRepository, mockAccountRepository);
     }
 
     @Test

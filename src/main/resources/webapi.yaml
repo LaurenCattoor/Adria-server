@@ -587,13 +587,9 @@ paths:
             schema:
               type: object
               properties:
-                adriaId:
-                  type: string
-                  description: Unique identifier for the user
-                  example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
                 locationName:
                   type: string
-                  description: The custom name for the location
+                  description: The custom unique name for the location
                   example: "Example Location"
                 location:
                   type: object

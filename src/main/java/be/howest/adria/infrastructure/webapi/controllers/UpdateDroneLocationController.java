@@ -17,7 +17,7 @@ public class UpdateDroneLocationController implements Controller<Request> {
     }
 
     public void handle(Request request) {
-        UUID todoListId = UUID.fromString(request.pathParam("droneId"));
+        UUID droneId = UUID.fromString(request.pathParam("droneId"));
 
         JsonObject locationObject = request.body().getJsonObject("location");
         double latitude = locationObject.getDouble("latitude");
@@ -27,7 +27,7 @@ public class UpdateDroneLocationController implements Controller<Request> {
         DroneStatus status = DroneStatus.valueOf(request.body().getString("status"));
 
         updateDroneLocationUseCase.execute(
-                new UpdateDroneLocationInput(todoListId, latitude, longitude, height, status)
+                new UpdateDroneLocationInput(droneId, latitude, longitude, height, status)
         );
     }
 }
