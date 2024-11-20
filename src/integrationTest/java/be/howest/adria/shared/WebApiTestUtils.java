@@ -32,6 +32,10 @@ public class WebApiTestUtils {
         assertOnWrongStatusCode(204, response);
     }
 
+    public static void assertNotFound(HttpResponse<?> response) {
+        assertOnWrongStatusCode(404, response);
+    }
+
     public static String createRequestBody(Object object) {
         return gson.toJson(object);
     }
