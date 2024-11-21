@@ -37,8 +37,8 @@ public class RequestPickupController implements Controller<Request> {
             TrashType trashType = TrashType.valueOf(trashTypeParam);
 
             Location location = new Location(latitude, longitude, height);
-            UUID pickup_id = UUID.randomUUID();
-            RequestPickupInput input = new RequestPickupInput(pickup_id, accountId, location, trashType);
+            UUID pickupId = UUID.randomUUID();
+            RequestPickupInput input = new RequestPickupInput(pickupId, accountId, location, trashType);
 
             requestPickupUseCase.execute(input);
 

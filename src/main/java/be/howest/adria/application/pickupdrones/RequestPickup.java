@@ -4,6 +4,7 @@ import be.howest.adria.application.contracts.repositories.PickupRepository;
 import be.howest.adria.application.contracts.usecases.OutputPort;
 import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.domain.*;
+
 import java.security.SecureRandom;
 import java.util.Random;
 import java.util.UUID;
@@ -20,9 +21,12 @@ public class RequestPickup implements UseCase<RequestPickupInput> {
         this.outputPort = outputPort;
     }
 
-    @Override public void execute(RequestPickupInput input) {
+    @Override
+    public void execute(RequestPickupInput input) {
+        UUID droneId = UUID.randomUUID();
+
         Pickup newPickup = Pickup.create(
-                UUID.randomUUID(),
+                droneId,
                 input.getAccountId(),
                 new java.util.Date(),
                 input.getLocation(),
@@ -32,9 +36,9 @@ public class RequestPickup implements UseCase<RequestPickupInput> {
 
         pickupRepository.save(newPickup);
 
-        UUID droneId = UUID.randomUUID();
         RequestPickupOutput output = new RequestPickupOutput(newPickup, droneId, estimatedArrivalTime);
 
-        outputPort.present(output); }
+        outputPort.present(output);
+    }
 }
 

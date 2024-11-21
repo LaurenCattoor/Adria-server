@@ -4,76 +4,78 @@
 ----------------------------------
 */
 
-DROP TABLE IF EXISTS accounts;
-DROP TABLE IF EXISTS profiles;
-DROP TABLE IF EXISTS profile_schedule_items;
-DROP TABLE IF EXISTS schedule_items;
-DROP TABLE IF EXISTS pickup_points;
-DROP TABLE IF EXISTS pickups;
-DROP TABLE IF EXISTS drones;
+DROP TABLE IF EXISTS `accounts`;
+DROP TABLE IF EXISTS `profiles`;
+DROP TABLE IF EXISTS `profile_schedule_items`;
+DROP TABLE IF EXISTS `schedule_items`;
+DROP TABLE IF EXISTS `pickup_points`;
+DROP TABLE IF EXISTS `pickups`;
+DROP TABLE IF EXISTS `drones`;
 
 
-CREATE TABLE accounts
+
+CREATE TABLE `accounts`
 (
-    adria_id     TINYTEXT PRIMARY KEY,
-    account_name VARCHAR(100)
+    `adria_id`     TINYTEXT PRIMARY KEY,
+    `account_name` VARCHAR(100)
 );
 
-CREATE TABLE profiles
+CREATE TABLE `profiles`
 (
-    adria_id     TINYTEXT,
-    profile_name VARCHAR(100),
-    PRIMARY KEY (adria_id, profile_name),
-    FOREIGN KEY (adria_id) REFERENCES accounts (adria_id)
+    `adria_id`     TINYTEXT,
+    `profile_name` VARCHAR(100),
+    PRIMARY KEY (`adria_id`, `profile_name`),
+    FOREIGN KEY (`adria_id`) REFERENCES `accounts` (`adria_id`)
 );
 
-CREATE TABLE profile_schedule_items
+CREATE TABLE `profile_schedule_items`
 (
-    adria_id         TINYTEXT,
-    schedule_item_id TINYTEXT,
-    PRIMARY KEY (adria_id, schedule_item_id),
-    FOREIGN KEY (adria_id) REFERENCES profiles (adria_id),
-    FOREIGN KEY (schedule_item_id) REFERENCES schedule_items (schedule_item_id)
+    `adria_id`         TINYTEXT,
+    `schedule_item_id` TINYTEXT,
+    PRIMARY KEY (`adria_id`, `schedule_item_id`),
+    FOREIGN KEY (`adria_id`) REFERENCES `profiles` (`adria_id`),
+    FOREIGN KEY (`schedule_item_id`) REFERENCES `schedule_items` (`schedule_item_id`)
 );
 
-CREATE TABLE schedule_items
+CREATE TABLE `schedule_items`
 (
-    schedule_item_id    TINYTEXT PRIMARY KEY,
-    trash_type          VARCHAR(50),
-    frequency           VARCHAR(50),
-    `day`               VARCHAR(50),
-    `time`              TIME,
-    last_scheduled_date DATE,
-    `disabled`          BOOLEAN
+    `schedule_item_id`    TINYTEXT PRIMARY KEY,
+    `trash_type`          VARCHAR(50),
+    `frequency`           VARCHAR(50),
+    `day`                 VARCHAR(50),
+    `time`                TIME,
+    `last_scheduled_date` DATE,
+    `disabled`            BOOLEAN
 );
 
-CREATE TABLE pickup_points
+CREATE TABLE `pickup_points`
 (
-    adria_id          TINYTEXT,
-    profile_name      VARCHAR(100),
-    pickup_point_name VARCHAR(100),
-    location          VARCHAR(255),
-    PRIMARY KEY (adria_id, profile_name, pickup_point_name),
-    FOREIGN KEY (adria_id, profile_name) REFERENCES profiles (adria_id, profile_name)
+    `adria_id`          TINYTEXT,
+    `profile_name`      VARCHAR(100),
+    `pickup_point_name` VARCHAR(100),
+    `location`          VARCHAR(255),
+    PRIMARY KEY (`adria_id`, `profile_name`, `pickup_point_name`),
+    FOREIGN KEY (`adria_id`, `profile_name`) REFERENCES `profiles` (`adria_id`, `profile_name`)
 );
 
-CREATE TABLE pickups
+CREATE TABLE `pickups`
 (
-    pickup_id    TINYTEXT PRIMARY KEY,
-    adria_id     TINYTEXT,
-    drone_id     TINYTEXT,
+    `pickup_id`  TINYTEXT PRIMARY KEY,
+    `adria_id`   TINYTEXT,
+    `drone_id`   TINYTEXT,
     `location`   VARCHAR(255),
-    date_time    DATETIME,
-    trash_type   VARCHAR(50),
+    `date_time`  DATETIME,
+    `trash_type` VARCHAR(50),
     `status`     VARCHAR(50),
-    FOREIGN KEY (adria_id) REFERENCES profiles (adria_id),
-    FOREIGN KEY (drone_id) REFERENCES drones (drone_id)
+    FOREIGN KEY (`adria_id`) REFERENCES `profiles` (`adria_id`),
+    FOREIGN KEY (`drone_id`) REFERENCES `drones` (`drone_id`)
 );
 
-CREATE TABLE drones
+CREATE TABLE `drones`
 (
-    drone_id          TINYTEXT PRIMARY KEY,
-    amount_of_flights INT,
-    max_capacity      DECIMAL(10, 2),
-    `condition`       VARCHAR(50)
+    `drone_id`          TINYTEXT PRIMARY KEY,
+    `amount_of_flights` INT,
+    `max_capacity`      DECIMAL(10, 2),
+    `condition`         DECIMAL(3, 2),
+    `status`            VARCHAR(50)
 );
