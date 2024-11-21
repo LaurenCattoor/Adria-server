@@ -150,6 +150,11 @@ public class SqliteDroneRepository implements DroneRepository {
         }
     }
 
+    @Override public Optional<Drone> findAvailableDrone() {
+        List<Drone> availableDrones = byStatus(DroneStatus.AVAILABLE);
+        return availableDrones.isEmpty() ? Optional.empty() : Optional.of(availableDrones.get(0));
+    }
+
     private void removeDroneCascade(Connection connection, Drone drone) throws SQLException {
         try (PreparedStatement statement = connection.prepareStatement(QRY_DELETE_BY_ID)) {
             statement.setString(1, drone.getDroneId().toString());

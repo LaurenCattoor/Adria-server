@@ -36,4 +36,10 @@ public class MockDroneRepository implements DroneRepository {
     public void remove(Drone drone) {
         drones.remove(drone);
     }
+
+    @Override
+    public Optional<Drone> findAvailableDrone() {
+        List<Drone> availableDrones = byStatus(DroneStatus.AVAILABLE);
+        return availableDrones.isEmpty() ? Optional.empty() : Optional.of(availableDrones.get(0));
+    }
 }

@@ -22,13 +22,13 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
     private final ResultSetMapper<ScheduleItem> scheduleItemMapper;
 
     private static final String QRY_BY_SCHEDULE_ITEM_ID = """
-        SELECT psi.`adria_id`, si.`schedule_item_id`, si.`trash_type`, si.`frequency`, si.`day`, si.`time`, 
-               si.`last_scheduled_date`, si.`disabled`
-        FROM schedule_items si
-        LEFT JOIN profile_schedule_items psi 
-            ON psi.schedule_item_id = si.schedule_item_id
-        WHERE si.schedule_item_id = ?;
-        """;
+            SELECT psi.`adria_id`, si.`schedule_item_id`, si.`trash_type`, si.`frequency`, si.`day`, si.`time`, 
+                   si.`last_scheduled_date`, si.`disabled`
+            FROM schedule_items si
+            LEFT JOIN profile_schedule_items psi 
+                ON psi.schedule_item_id = si.schedule_item_id
+            WHERE si.schedule_item_id = ?;
+            """;
 
     private static final String QRY_BY_ACCOUNT_ID = """
             SELECT psi.`adria_id`, si.`schedule_item_id`, si.`trash_type`, si.`frequency`, si.`day`, si.`time`, si.`last_scheduled_date`, si.`disabled`

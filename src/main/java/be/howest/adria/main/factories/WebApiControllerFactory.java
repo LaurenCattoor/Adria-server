@@ -13,9 +13,11 @@ import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.controllers.*;
 import be.howest.adria.infrastructure.webapi.presenters.GetAllAssignedToPickUpDronesPresenter;
 import be.howest.adria.infrastructure.webapi.presenters.GetDroneLocationPresenter;
+import be.howest.adria.infrastructure.webapi.presenters.RequestPickupPresenter;
 import be.howest.adria.infrastructure.webapi.presenters.ScheduleItemsByAccountIdPresenter;
 import be.howest.adria.infrastructure.webapi.responsehandlers.GetAllAssignedToPickUpDronesResponseHandler;
 import be.howest.adria.infrastructure.webapi.responsehandlers.GetDroneLocationResponseHandler;
+import be.howest.adria.infrastructure.webapi.responsehandlers.RequestPickupResponseHandler;
 import be.howest.adria.infrastructure.webapi.responsehandlers.ScheduleItemsByAccountIdResponseHandler;
 import be.howest.adria.infrastructure.webapi.shared.Request;
 import io.vertx.ext.web.RoutingContext;
@@ -44,6 +46,8 @@ public class WebApiControllerFactory {
                 return createCreateScheduleItemController();
             case "updateSchedule":
                 return createUpdateScheduleItemByIdInputController();
+            case "requestPickup":
+                return createRequestPickupController(ctx);
             case "sendState":
                 return createUpdateDroneLocationController();
             case "getAssignedDrones":
@@ -92,5 +96,13 @@ public class WebApiControllerFactory {
         GetDroneLocation useCase = new GetDroneLocation(droneRepository, outPort);
 
         return new GetDroneLocationController(useCase);
+    }
+
+    private RequestPickupController createRequestPickupController(RoutingContext ctx) {
+        RequestPickupResponseHandler responseHandler = new RequestPickupResponseHandler(ctx);
+        RequestPickupPresenter presenter = new RequestPickupPresenter(responseHandler);
+        RequestPickup useCase = new RequestPickup(pickupRepository, droneRepository, presenter);
+
+        return new RequestPickupController(useCase);
     }
 }
