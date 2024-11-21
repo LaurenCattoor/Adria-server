@@ -1,6 +1,9 @@
 package be.howest.adria.infrastructure.persistence.repositories.mappers;
 
-import be.howest.adria.domain.*;
+import be.howest.adria.domain.Location;
+import be.howest.adria.domain.Pickup;
+import be.howest.adria.domain.PickupStatus;
+import be.howest.adria.domain.TrashType;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

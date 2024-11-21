@@ -9,7 +9,7 @@ public record Location(double latitude, double longitude, double height) {
     }
 
     public static Location fromJson(String json) {
-        JsonObject locationObject = new Gson().fromJson(json, JsonObject.class);
+        JsonObject locationObject = new JsonObject(json);
         return new Location(
                 locationObject.getDouble("latitude"),
                 locationObject.getDouble("longitude"),
