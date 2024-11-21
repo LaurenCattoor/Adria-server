@@ -5,10 +5,10 @@ import be.howest.adria.domain.TrashType;
 import java.util.UUID;
 
 public class RequestPickupInput {
-    private UUID pickupId;
-    private UUID accountId;
-    private Location location;
-    private TrashType trashType;
+    private final UUID pickupId;
+    private final UUID accountId;
+    private final Location location;
+    private final TrashType trashType;
 
     public RequestPickupInput( UUID pickupId, UUID accountId, Location location, TrashType trashType) {
         this.accountId = accountId;

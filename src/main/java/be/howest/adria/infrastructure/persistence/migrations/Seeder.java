@@ -1,9 +1,6 @@
 package be.howest.adria.infrastructure.persistence.migrations;
 
-import be.howest.adria.application.contracts.repositories.AccountRepository;
-import be.howest.adria.application.contracts.repositories.DroneRepository;
-import be.howest.adria.application.contracts.repositories.PickupRepository;
-import be.howest.adria.application.contracts.repositories.ScheduleItemRepository;
+import be.howest.adria.application.contracts.repositories.*;
 import be.howest.adria.domain.*;
 
 import java.security.SecureRandom;
@@ -22,6 +19,7 @@ public class Seeder {
     private final DroneRepository droneRepository;
     private final PickupRepository pickupRepository;
     private final ScheduleItemRepository scheduleItemRepository;
+    private final PickupPointRepository pickupPointRepository;
 
     private final UUID accountId = UUID.fromString("f94c7857-8935-45d0-b94a-ecbd3763709a");
 
@@ -29,32 +27,38 @@ public class Seeder {
             AccountRepository accountRepository,
             DroneRepository droneRepository,
             PickupRepository pickupRepository,
-            ScheduleItemRepository scheduleItemRepository
+            ScheduleItemRepository scheduleItemRepository,
+            PickupPointRepository pickupPointRepository
     ) {
         this.accountRepository = accountRepository;
         this.droneRepository = droneRepository;
         this.pickupRepository = pickupRepository;
         this.scheduleItemRepository = scheduleItemRepository;
+        this.pickupPointRepository = pickupPointRepository;
 
         pastCalendar.add(Calendar.YEAR, 60);
         futureCalendar.add(Calendar.YEAR, 60);
     }
 
     public void seed() {
-        seedAccounts();
+        UUID stubAccountIdString = UUID.randomUUID();
+        seedAccounts(stubAccountIdString);
         seedDrones();
         seedPickups();
         seedScheduleItems();
+        seedPickupPoints(stubAccountIdString);
     }
 
-    private void seedAccounts() {
+    private void seedAccounts(UUID stubAccountId) {
         Account johnDoe = Account.create(UUID.randomUUID(), "John Doe");
         Account janeWoke = Account.create("Jane Woke");
+        Account jinnySirry = Account.create(stubAccountId, "Jinny Sirry");
         Account jackBlack = Account.create("Jack Black");
         Account jillWhite = Account.create(accountId, "Jill White");
 
         accountRepository.save(johnDoe);
         accountRepository.save(janeWoke);
+        accountRepository.save(jinnySirry);
         accountRepository.save(jackBlack);
         accountRepository.save(jillWhite);
     }
@@ -181,6 +185,44 @@ public class Seeder {
         scheduleItemRepository.save(scheduleItem3);
         scheduleItemRepository.save(scheduleItem4);
         scheduleItemRepository.save(scheduleItem5);
+    }
+
+    private void seedPickupPoints(UUID stubAccountId) {
+        PickupPoint pickupPoint1 = PickupPoint.create(
+                stubAccountId,
+                "Home",
+                new Location(35.6895, 139.6917, 60.0)
+        );
+
+        PickupPoint pickupPoint2 = PickupPoint.create(
+                stubAccountId,
+                "Restaurant",
+                new Location(40.7128, -74.0060, 20.0)
+        );
+
+        PickupPoint pickupPoint3 = PickupPoint.create(
+                stubAccountId,
+                "Work",
+                new Location(51.5074, -0.1278, 30.0)
+        );
+
+        PickupPoint pickupPoint4 = PickupPoint.create(
+                accountId,
+                "Work",
+                new Location(48.8566, 2.3522, 40.0)
+        );
+
+        PickupPoint pickupPoint5 = PickupPoint.create(
+                accountId,
+                "Home",
+                new Location(35.6895, 139.6917, 60.0)
+        );
+
+        pickupPointRepository.save(pickupPoint1);
+        pickupPointRepository.save(pickupPoint2);
+        pickupPointRepository.save(pickupPoint3);
+        pickupPointRepository.save(pickupPoint4);
+        pickupPointRepository.save(pickupPoint5);
     }
 
     /**
