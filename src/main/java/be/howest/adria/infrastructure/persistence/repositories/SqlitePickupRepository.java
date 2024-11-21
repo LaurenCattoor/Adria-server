@@ -44,10 +44,10 @@ public class SqlitePickupRepository implements PickupRepository {
             WHERE pickup_id = ?;
             """;
 
-    private static final String QRY_INSERT_PICKUP = """
-            INSERT INTO pickups (`pickup_id`, `drone_id`, `date_time`, `location`, `adria_id`, `trash_type`, `status`)
-            VALUES (?, ?, ?, ?, ?, ?, ?);
-            """;
+    private static final String QRY_INSERT_PICKUP = """ 
+    INSERT INTO pickups (`pickup_id`, `adria_id`, `drone_id`, `location`, `date_time`, `trash_type`, `status`)
+    VALUES (?, ?, ?, ?, ?, ?, ?);
+    """;
 
     public static PickupRepository initialize(
             JdbcConnection jdbcConnection,
@@ -154,10 +154,10 @@ public class SqlitePickupRepository implements PickupRepository {
              PreparedStatement statement = connection.prepareStatement(QRY_INSERT_PICKUP)) {
 
             statement.setString(1, pickup.getPickupId().toString());
-            statement.setString(2, pickup.getDroneId().toString());
-            statement.setTimestamp(3, new Timestamp(pickup.getPickupTime().getTime()));
+            statement.setString(2, pickup.getAccountId().toString());
+            statement.setString(3, pickup.getDroneId().toString());
             statement.setString(4, Location.toJson(pickup.getPickupLocation()));
-            statement.setString(5, pickup.getAccountId().toString());
+            statement.setTimestamp(5, new java.sql.Timestamp(pickup.getPickupTime().getTime()));
             statement.setString(6, pickup.getTrashType().toString());
             statement.setString(7, pickup.getStatus().toString());
             statement.executeUpdate();
