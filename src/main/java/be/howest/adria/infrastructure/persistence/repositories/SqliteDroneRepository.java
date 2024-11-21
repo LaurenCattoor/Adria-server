@@ -144,7 +144,7 @@ public class SqliteDroneRepository implements DroneRepository {
 
             connection.commit();
         } catch (SQLException e) {
-            String errorMessage = String.format("Failed to remove todo list %s", drone);
+            String errorMessage = String.format("Failed to remove drone %s", drone);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }

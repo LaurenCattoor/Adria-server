@@ -41,6 +41,4 @@ public class PickupMapper implements ResultSetMapper<Pickup> {
         Timestamp timestamp = resultSet.getTimestamp(PICKUP_TIME);
         return (timestamp != null) ? new java.util.Date(timestamp.getTime()) : null;
     }
-
-
 }

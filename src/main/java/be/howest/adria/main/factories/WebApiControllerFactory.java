@@ -1,14 +1,8 @@
 package be.howest.adria.main.factories;
 
-import be.howest.adria.application.contracts.repositories.AccountRepository;
-import be.howest.adria.application.contracts.repositories.DroneRepository;
-import be.howest.adria.application.contracts.repositories.PickupRepository;
-import be.howest.adria.application.contracts.repositories.ScheduleItemRepository;
+import be.howest.adria.application.contracts.repositories.*;
 import be.howest.adria.application.pickupdrones.*;
-import be.howest.adria.infrastructure.persistence.repositories.SqliteAccountRepository;
-import be.howest.adria.infrastructure.persistence.repositories.SqliteDroneRepository;
-import be.howest.adria.infrastructure.persistence.repositories.SqlitePickupRepository;
-import be.howest.adria.infrastructure.persistence.repositories.SqliteScheduleItemRepository;
+import be.howest.adria.infrastructure.persistence.repositories.*;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.controllers.*;
 import be.howest.adria.infrastructure.webapi.presenters.*;
@@ -22,6 +16,7 @@ public class WebApiControllerFactory {
     private final DroneRepository droneRepository = SqliteDroneRepository.instance();
     private final PickupRepository pickupRepository = SqlitePickupRepository.instance();
     private final AccountRepository accountRepository = SqliteAccountRepository.instance();
+    private final PickupPointRepository pickupPointRepository = SqlitePickupPointRepository.instance();
 
     public static WebApiControllerFactory instance() {
         return instance;
@@ -48,6 +43,8 @@ public class WebApiControllerFactory {
                 return createGetAllAssignedToPickUpDronesController(ctx);
             case "getDroneLocation":
                 return createGetDroneLocationController(ctx);
+            case "createPickupPoint":
+                return createCreatePickupPointController();
             case "getPickups":
                 return createGetPickupsByAccountIdController(ctx);
             default:
@@ -100,6 +97,11 @@ public class WebApiControllerFactory {
         RequestPickup useCase = new RequestPickup(accountRepository, pickupRepository, droneRepository, presenter);
 
         return new RequestPickupController(useCase);
+    }
+
+    private CreatePickupPointController createCreatePickupPointController() {
+        CreatePickupPoint useCase = new CreatePickupPoint(pickupPointRepository);
+        return new CreatePickupPointController(useCase);
     }
 
     private GetPickupsByAccountIdController createGetPickupsByAccountIdController(RoutingContext ctx) {

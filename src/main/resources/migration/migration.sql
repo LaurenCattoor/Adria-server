@@ -50,12 +50,12 @@ CREATE TABLE `schedule_items`
 
 CREATE TABLE `pickup_points`
 (
+    `pickup_point_id`   TINYTEXT,
     `adria_id`          TINYTEXT,
-    `profile_name`      VARCHAR(100),
     `pickup_point_name` VARCHAR(100),
     `location`          VARCHAR(255),
-    PRIMARY KEY (`adria_id`, `profile_name`, `pickup_point_name`),
-    FOREIGN KEY (`adria_id`, `profile_name`) REFERENCES `profiles` (`adria_id`, `profile_name`)
+    PRIMARY KEY (`pickup_point_id`),
+    FOREIGN KEY (`adria_id`) REFERENCES `profiles` (`adria_id`)
 );
 
 CREATE TABLE `pickups`
