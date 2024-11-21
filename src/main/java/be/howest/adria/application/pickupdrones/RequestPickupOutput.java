@@ -4,9 +4,9 @@ import be.howest.adria.domain.Pickup;
 import java.util.UUID;
 
 public class RequestPickupOutput {
-    private Pickup pickup;
-    private UUID droneId;
-    private int estimatedArrivalTime;
+    public final Pickup pickup;
+    public final UUID droneId;
+    public final int estimatedArrivalTime;
 
     public RequestPickupOutput(Pickup pickup, UUID droneId, int estimatedArrivalTime) {
         this.pickup = pickup;
