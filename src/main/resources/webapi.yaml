@@ -399,34 +399,22 @@ paths:
                           description: Height of the drone's location
                           example: 40.7128
 
-  /api/users/{adria_id}/pickup/disable:
+  /api/users/{adria_id}/pickup/cancel:
     post:
-      summary: Disable next pickup
-      description: Disables the next pickup.
-      operationId: disablePickup
+      summary: Cancel next pickup
+      description: Cancels the next pickup.
+      operationId: cancelPickup
       tags:
-        - Disable pickup
+        - Cancel pickup
       parameters:
         - name: adria_id
           in: path
           required: true
           schema:
             type: string
-      requestBody:
-        description: Data required to create a schedule
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                adriaId:
-                  type: string
-                  description: Unique identifier for the user
-                  example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
       responses:
         "204":
-          description: Pickup disabled successfully
+          description: Pickup cancelled successfully
           content:
             application/json:
               schema:
@@ -434,11 +422,12 @@ paths:
                 properties:
                   message:
                     type: string
-                    example: "Your pickup was disabled successfully!"
+                    example: "Your pickup was cancelled successfully!"
         "400":
           description: Invalid input or missing required fields
         "500":
           description: Internal server error
+
 
   /api/request-pickup:
     post:
