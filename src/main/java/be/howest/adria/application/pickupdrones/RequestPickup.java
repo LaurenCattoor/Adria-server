@@ -46,7 +46,7 @@ public class RequestPickup implements UseCase<RequestPickupInput> {
 
         pickupRepository.save(newPickup);
 
-        RequestPickupOutput output = new RequestPickupOutput(newPickup, droneId, estimatedArrivalTime);
+        RequestPickupOutput output = new RequestPickupOutput(newPickup, estimatedArrivalTime);
 
         outputPort.present(output);
     }
