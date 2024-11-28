@@ -45,6 +45,8 @@ public class WebApiControllerFactory {
                 return createGetDroneLocationController(ctx);
             case "createPickupPoint":
                 return createCreatePickupPointController();
+            case "getPickups":
+                return createGetPickupsByAccountIdController(ctx);
             case "cancelPickup":
                 return createCancelPickupController(ctx);
             default:
@@ -94,7 +96,7 @@ public class WebApiControllerFactory {
     private RequestPickupController createRequestPickupController(RoutingContext ctx) {
         RequestPickupResponseHandler responseHandler = new RequestPickupResponseHandler(ctx);
         RequestPickupPresenter presenter = new RequestPickupPresenter(responseHandler);
-        RequestPickup useCase = new RequestPickup(pickupRepository, droneRepository, presenter);
+        RequestPickup useCase = new RequestPickup(accountRepository, pickupRepository, droneRepository, presenter);
 
         return new RequestPickupController(useCase);
     }
@@ -102,6 +104,14 @@ public class WebApiControllerFactory {
     private CreatePickupPointController createCreatePickupPointController() {
         CreatePickupPoint useCase = new CreatePickupPoint(pickupPointRepository);
         return new CreatePickupPointController(useCase);
+    }
+
+    private GetPickupsByAccountIdController createGetPickupsByAccountIdController(RoutingContext ctx) {
+        GetPickupsByAccountIdResponseHandler responseHandler = new GetPickupsByAccountIdResponseHandler(ctx);
+        GetPickupsByAccountIdPresenter presenter = new GetPickupsByAccountIdPresenter(responseHandler);
+        GetPickupsByAccountId useCase = new GetPickupsByAccountId(accountRepository, pickupRepository, presenter);
+
+        return new GetPickupsByAccountIdController(useCase);
     }
 
     private CancelPickupController createCancelPickupController(RoutingContext ctx) {
