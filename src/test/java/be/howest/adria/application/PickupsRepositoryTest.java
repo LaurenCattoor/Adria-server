@@ -1,9 +1,6 @@
 package be.howest.adria.application;
 
-import be.howest.adria.application.pickupdrones.GetPickupsByAccountId;
-import be.howest.adria.application.pickupdrones.GetPickupsByAccountIdInput;
-import be.howest.adria.application.pickupdrones.RequestPickup;
-import be.howest.adria.application.pickupdrones.RequestPickupInput;
+import be.howest.adria.application.pickupdrones.*;
 import be.howest.adria.application.shared.*;
 import be.howest.adria.domain.*;
 import org.junit.jupiter.api.BeforeEach;
@@ -22,6 +19,7 @@ class PickupsRepositoryTest {
 
     private RequestPickup requestPickupUseCase;
     private GetPickupsByAccountId getPickupsByAccountIdUseCase;
+    private CancelPickup cancelPickupUseCase;
 
     @BeforeEach
     void setUp() {
@@ -40,6 +38,12 @@ class PickupsRepositoryTest {
                 mockAccountRepository,
                 mockPickupRepository,
                 new MockGetPickupsByAccountIdOutputPort()
+        );
+
+        cancelPickupUseCase = new CancelPickup(
+                mockAccountRepository,
+                mockPickupRepository,
+                new MockCancelPickupOutputPort()
         );
     }
 
@@ -125,7 +129,6 @@ class PickupsRepositoryTest {
     }
 
 
-
     @Test
     void testGetPickupsByAccountId() {
         // Arrange
@@ -182,5 +185,91 @@ class PickupsRepositoryTest {
 
         // Assert
         assertEquals(0, mockPickupRepository.byAccountId(account.getAccountId()).size());
+    }
+
+    @Test
+    void testCancelPickup_success() {
+        // Arrange
+        UUID accountId = UUID.randomUUID();
+        Account account = Account.create(accountId, "Jurre");
+        mockAccountRepository.save(account);
+
+        Drone drone = Drone.create(75, DroneStatus.AVAILABLE);
+        mockDroneRepository.save(drone);
+
+        requestPickupUseCase.execute(
+                new RequestPickupInput(
+                        accountId,
+                        new Location(15, 12, 51),
+                        TrashType.BULK
+                )
+        );
+
+        Pickup pickup = mockPickupRepository.byAccountId(accountId).get(0);
+
+        // Act
+        cancelPickupUseCase.execute(
+                new CancelPickupInput(accountId)
+        );
+
+        // Assert
+        assertEquals(PickupStatus.CANCELED, pickup.getStatus());
+    }
+
+    @Test
+    void testCancelPickup_incorrectAccountId() {
+        // Arrange
+        Account account = Account.create("Jurre");
+        mockAccountRepository.save(account);
+
+        // Act
+        UUID randomAccountId = UUID.randomUUID();
+        CancelPickupInput input = new CancelPickupInput(randomAccountId);
+
+        // Assert
+        assertThrows(NoSuchElementException.class, () -> cancelPickupUseCase.execute(input));
+    }
+
+    @Test
+    void testCancelPickup_noPickups() {
+        // Arrange
+        Account account = Account.create("Jurre");
+        mockAccountRepository.save(account);
+
+        // Act
+        CancelPickupInput input = new CancelPickupInput(account.getAccountId());
+
+        // Assert
+        assertThrows(NoSuchElementException.class, () -> {
+            cancelPickupUseCase.execute(input);
+        });
+    }
+
+    @Test
+    void testCancelPickup_noScheduledOrBusyPickups() {
+        // Arrange
+        UUID accountId = UUID.randomUUID();
+        Account account = Account.create(accountId, "Jurre");
+        mockAccountRepository.save(account);
+
+        Drone drone = Drone.create(75, DroneStatus.AVAILABLE);
+        mockDroneRepository.save(drone);
+
+        requestPickupUseCase.execute(
+                new RequestPickupInput(
+                        accountId,
+                        new Location(15, 12, 51),
+                        TrashType.BULK
+                )
+        );
+
+        Pickup pickup = mockPickupRepository.byAccountId(accountId).get(0);
+        pickup.setPickupStatus(PickupStatus.COMPLETED);
+
+        // Act
+        CancelPickupInput input = new CancelPickupInput(accountId);
+
+        // Assert
+        assertThrows(NoSuchElementException.class, () -> cancelPickupUseCase.execute(input));
     }
 }

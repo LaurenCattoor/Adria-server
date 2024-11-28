@@ -47,6 +47,8 @@ public class WebApiControllerFactory {
                 return createCreatePickupPointController();
             case "getPickups":
                 return createGetPickupsByAccountIdController(ctx);
+            case "cancelPickup":
+                return createCancelPickupController(ctx);
             case "sendPickupData":
                 return createSendCollectedPickupDataController();
             default:
@@ -117,5 +119,13 @@ public class WebApiControllerFactory {
     private SendCollectedPickupDataController createSendCollectedPickupDataController() {
         SendCollectedPickupData useCase = new SendCollectedPickupData(droneRepository);
         return new SendCollectedPickupDataController(useCase);
+    }
+
+    private CancelPickupController createCancelPickupController(RoutingContext ctx) {
+        CancelPickupResponseHandler responseHandler = new CancelPickupResponseHandler(ctx);
+        CancelPickupPresenter presenter = new CancelPickupPresenter(responseHandler);
+        CancelPickup useCase = new CancelPickup(accountRepository, pickupRepository, presenter);
+
+        return new CancelPickupController(useCase);
     }
 }

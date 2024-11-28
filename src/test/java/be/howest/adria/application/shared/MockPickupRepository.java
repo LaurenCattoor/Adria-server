@@ -4,10 +4,7 @@ import be.howest.adria.application.contracts.repositories.PickupRepository;
 import be.howest.adria.domain.Pickup;
 import be.howest.adria.domain.PickupStatus;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 public class MockPickupRepository implements PickupRepository {
     private final List<Pickup> pickups = new ArrayList<>();
@@ -21,6 +18,7 @@ public class MockPickupRepository implements PickupRepository {
     public List<Pickup> byAccountId(UUID accountId) {
         return pickups.stream()
                 .filter(pickup -> pickup.getAccountId().equals(accountId))
+                .sorted(Comparator.comparing(Pickup::getPickupTime))
                 .toList();
     }
 
@@ -29,6 +27,7 @@ public class MockPickupRepository implements PickupRepository {
         return pickups.stream()
                 .filter(pickup -> pickup.getAccountId().equals(accountId))
                 .filter(pickup -> pickup.getStatus().equals(status))
+                .sorted(Comparator.comparing(Pickup::getPickupTime))
                 .toList();
     }
 
