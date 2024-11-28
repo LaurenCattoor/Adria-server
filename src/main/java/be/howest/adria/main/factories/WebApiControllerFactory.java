@@ -47,6 +47,8 @@ public class WebApiControllerFactory {
                 return createCreatePickupPointController();
             case "getPickups":
                 return createGetPickupsByAccountIdController(ctx);
+            case "sendPickupData":
+                return createSendCollectedPickupDataController();
             default:
                 throw new IllegalArgumentException("Unknown operationId: " + operationId);
         }
@@ -110,5 +112,10 @@ public class WebApiControllerFactory {
         GetPickupsByAccountId useCase = new GetPickupsByAccountId(accountRepository, pickupRepository, presenter);
 
         return new GetPickupsByAccountIdController(useCase);
+    }
+
+    private SendCollectedPickupDataController createSendCollectedPickupDataController() {
+        SendCollectedPickupData useCase = new SendCollectedPickupData(droneRepository);
+        return new SendCollectedPickupDataController(useCase);
     }
 }

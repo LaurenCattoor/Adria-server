@@ -24,7 +24,7 @@ public class UpdateDroneLocationController implements Controller<Request> {
         double longitude = locationObject.getDouble("longitude");
         double height = locationObject.getDouble("height");
 
-        DroneStatus status = DroneStatus.valueOf(request.body().getString("status"));
+        DroneStatus status = DroneStatus.fromString(request.body().getString("status"));
 
         updateDroneLocationUseCase.execute(
                 new UpdateDroneLocationInput(droneId, latitude, longitude, height, status)

@@ -115,7 +115,7 @@ paths:
   /api/drones/{drone_id}/pickup/completed:
     post:
       summary: Drone sends the data of the collected pickup
-      description: When a drone completes a pickup, it sends all necessary data about it to the server.
+      description: When a drone completes a pickup, it sends data about its current state to the server.
       operationId: sendPickupData
       tags:
         - Pickup Data
@@ -135,7 +135,7 @@ paths:
               properties:
                 location:
                   type: object
-                  description: Coordinates of the pickup location
+                  description: Coordinates of the drone location
                   properties:
                     latitude:
                       type: number
@@ -150,12 +150,12 @@ paths:
                     height:
                       type: number
                       format: double
-                      description: Height of the pickup location
+                      description: Height coordinate
                       example: 15.7
                 weight:
                   type: number
                   format: float
-                  description: Weight of the collected trash
+                  description: Current drone's weight
                   example: 7.15
                 status:
                   type: string

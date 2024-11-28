@@ -1,9 +1,6 @@
 package be.howest.adria.application;
 
-import be.howest.adria.application.pickupdrones.GetDroneLocation;
-import be.howest.adria.application.pickupdrones.GetDroneLocationInput;
-import be.howest.adria.application.pickupdrones.UpdateDroneLocation;
-import be.howest.adria.application.pickupdrones.UpdateDroneLocationInput;
+import be.howest.adria.application.pickupdrones.*;
 import be.howest.adria.application.shared.MockDroneRepository;
 import be.howest.adria.application.shared.MockGetDroneLocationOutputPort;
 import be.howest.adria.domain.Drone;
@@ -15,24 +12,27 @@ import org.junit.jupiter.api.Test;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class DroneUseCasesTest {
     private MockDroneRepository mockDroneRepository;
     private UpdateDroneLocation updateDroneLocationUseCase;
     private GetDroneLocation getDroneLocationUseCase;
+    private SendCollectedPickupData sendCollectedPickupDataUseCase;
 
     @BeforeEach
     void setUp() {
         mockDroneRepository = new MockDroneRepository();
         updateDroneLocationUseCase = new UpdateDroneLocation(mockDroneRepository);
         getDroneLocationUseCase = new GetDroneLocation(mockDroneRepository, new MockGetDroneLocationOutputPort());
+        sendCollectedPickupDataUseCase = new SendCollectedPickupData(mockDroneRepository);
     }
 
     @Test
     void testUpdateDroneLocation() {
         // Arrange
         UUID droneId = UUID.randomUUID();
-        Drone drone = Drone.create(droneId, 1, 100f, 100, DroneStatus.AVAILABLE);
+        Drone drone = Drone.create(droneId, 1, 100f, 100, DroneStatus.AVAILABLE, 0f);
         mockDroneRepository.save(drone);
         UpdateDroneLocationInput input = new UpdateDroneLocationInput(droneId, 51.2194475, 3.2246997, 41.231, DroneStatus.AVAILABLE);
 
@@ -47,7 +47,7 @@ class DroneUseCasesTest {
     void testUpdateDroneStatus() {
         // Arrange
         UUID droneId = UUID.randomUUID();
-        Drone drone = Drone.create(droneId, 71, 50f, 100, DroneStatus.AVAILABLE);
+        Drone drone = Drone.create(droneId, 71, 50f, 100, DroneStatus.AVAILABLE, 12.81f);
         mockDroneRepository.save(drone);
         UpdateDroneLocationInput input = new UpdateDroneLocationInput(droneId, 11.531, 6.2516, 18.631, DroneStatus.MAINTENANCE);
 
@@ -62,7 +62,7 @@ class DroneUseCasesTest {
     void testGetDroneLocation() {
         // Arrange
         UUID droneId = UUID.randomUUID();
-        Drone drone = Drone.create(droneId, 71, 50f, 100, DroneStatus.BUSY);
+        Drone drone = Drone.create(droneId, 71, 50f, 100, DroneStatus.BUSY, 12.81f);
         Location location = new Location(51.2194475, 3.2246997, 41.231);
         drone.setCurrentLocation(location);
         mockDroneRepository.save(drone);
@@ -77,5 +77,48 @@ class DroneUseCasesTest {
 
         // Assert
         assertEquals(location, mockDroneRepository.byId(droneId).orElseThrow().getCurrentLocation());
+    }
+
+    @Test
+    void testSendCollectedPickupData_success() {
+        // Arrange
+        UUID droneId = UUID.randomUUID();
+        Drone drone = Drone.create(droneId, 71, 50f, 100, DroneStatus.BUSY, 12.81f);
+        mockDroneRepository.save(drone);
+        SendCollectedPickupDataInput input = new SendCollectedPickupDataInput(droneId, 37.81f, DroneStatus.BUSY, 12.81d, 34.14d, 31.61d);
+
+        // Act
+        sendCollectedPickupDataUseCase.execute(input);
+
+        // Assert
+        assertEquals(37.81f, mockDroneRepository.byId(droneId).orElseThrow().getCurrentWeight());
+    }
+
+    @Test
+    void testSendCollectedPickupData_hugeWeight() {
+        // Arrange
+        UUID droneId = UUID.randomUUID();
+        Drone drone = Drone.create(droneId, 71, 50f, 100, DroneStatus.BUSY, 12.81f);
+        mockDroneRepository.save(drone);
+
+        // Act
+        SendCollectedPickupDataInput input = new SendCollectedPickupDataInput(droneId, 101f, DroneStatus.BUSY, 12.81d, 34.14d, 31.61d);
+
+        // Assert
+        assertThrows(IllegalArgumentException.class, () -> sendCollectedPickupDataUseCase.execute(input));
+    }
+
+    @Test
+    void testSendCollectedPickupData_negativeWeight() {
+        // Arrange
+        UUID droneId = UUID.randomUUID();
+        Drone drone = Drone.create(droneId, 71, 50f, 100, DroneStatus.BUSY, 12.81f);
+        mockDroneRepository.save(drone);
+
+        // Act
+        SendCollectedPickupDataInput input = new SendCollectedPickupDataInput(droneId, -0.01f, DroneStatus.BUSY, 12.81d, 34.14d, 31.61d);
+
+        // Assert
+        assertThrows(IllegalArgumentException.class, () -> sendCollectedPickupDataUseCase.execute(input));
     }
 }

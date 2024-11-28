@@ -31,5 +31,4 @@ public class CreateScheduleItem implements UseCase<CreateScheduleItemInput> {
         ScheduleItem scheduleItem = ScheduleItem.create(input.scheduleId, account.getAccountId(), input.trashType, input.frequency, input.scheduleDate, input.lastScheduleDate, input.disabled);
         scheduleItemRepository.save(scheduleItem);
     }
-
 }
