@@ -66,13 +66,13 @@ public class Seeder {
     private void seedDrones() {
         Drone drone1 = Drone.create(100, DroneStatus.AVAILABLE);
         Drone drone2 = Drone.create(200, DroneStatus.AVAILABLE);
-        Drone drone3 = Drone.create(UUID.randomUUID(), 1, 25, 100f, DroneStatus.AVAILABLE);
-        Drone drone4 = Drone.create(UUID.randomUUID(), 2, 50, 98.31f, DroneStatus.AVAILABLE);
+        Drone drone3 = Drone.create(UUID.randomUUID(), 1, 25, 100f, DroneStatus.AVAILABLE, 29.1f);
+        Drone drone4 = Drone.create(UUID.randomUUID(), 2, 50, 98.31f, DroneStatus.AVAILABLE, 0f);
         Drone drone5 = Drone.create(200, DroneStatus.BUSY);
         Drone drone6 = Drone.create(100, DroneStatus.DISABLED);
         Drone drone7 = Drone.create(75, DroneStatus.MAINTENANCE);
         Drone drone8 = Drone.create(200, DroneStatus.BUSY);
-        Drone drone9 = Drone.create(UUID.fromString("2b1e0c4c-9877-481b-83e2-3d2860b6c141"), 30, 100, 52.14f, DroneStatus.AVAILABLE);
+        Drone drone9 = Drone.create(UUID.fromString("2b1e0c4c-9877-481b-83e2-3d2860b6c141"), 30, 100, 52.14f, DroneStatus.AVAILABLE, 41.34f);
 
         droneRepository.save(drone1);
         droneRepository.save(drone2);

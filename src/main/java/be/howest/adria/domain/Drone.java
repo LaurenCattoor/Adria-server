@@ -6,25 +6,27 @@ public class Drone {
     private final UUID droneId;
     private int amountOfFlights;
     private final float maxCapacity;
+    private float currentWeight;
     private Location currentLocation;
     private DroneStatus status;
     private float condition;
 
     public static Drone create(float maxCapacity, DroneStatus status) {
-        return create(UUID.randomUUID(), 0, maxCapacity, 100f, status);
+        return create(UUID.randomUUID(), 0, maxCapacity, 100f, status, 0);
     }
 
-    public static Drone create(UUID droneId, int amountOfFlights, float maxCapacity, float condition, DroneStatus status) {
+    public static Drone create(UUID droneId, int amountOfFlights, float maxCapacity, float condition, DroneStatus status, float currentWeight) {
         // Validation...
-        return new Drone(droneId, amountOfFlights, maxCapacity, condition, status);
+        return new Drone(droneId, amountOfFlights, maxCapacity, condition, status, currentWeight);
     }
 
-    private Drone(UUID droneId, int amountOfFlights, float maxCapacity, float condition, DroneStatus status) {
+    private Drone(UUID droneId, int amountOfFlights, float maxCapacity, float condition, DroneStatus status, float currentWeight) {
         this.droneId = droneId;
         this.maxCapacity = maxCapacity;
         this.amountOfFlights = amountOfFlights;
         this.condition = condition;
         this.status = status;
+        this.currentWeight = currentWeight;
     }
 
     public UUID getDroneId() {
@@ -33,6 +35,10 @@ public class Drone {
 
     public int getAmountOfFlights() {
         return amountOfFlights;
+    }
+
+    public float getCurrentWeight() {
+        return currentWeight;
     }
 
     public float getCondition() {
@@ -55,12 +61,20 @@ public class Drone {
         currentLocation = l;
     }
 
+    public void setCurrentWeight(float weight) {
+        currentWeight = weight;
+    }
+
     public void setDroneStatus(DroneStatus status) {
         this.status = status;
     }
 
     public void setCondition(float condition) {
         this.condition = condition;
+    }
+
+    public void addWeight(float weight) {
+        currentWeight += weight;
     }
 
     public void incrementFlights() {

@@ -4,5 +4,9 @@ public enum DroneStatus {
     AVAILABLE,
     DISABLED,
     MAINTENANCE,
-    BUSY
+    BUSY;
+
+    public static DroneStatus fromString(String status) {
+        return DroneStatus.valueOf(status.toUpperCase());
+    }
 }

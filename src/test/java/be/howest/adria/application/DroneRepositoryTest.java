@@ -23,7 +23,7 @@ class DroneRepositoryTest {
     void testSaveDrone() {
         // Arrange
         UUID droneId = UUID.randomUUID();
-        Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE);
+        Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 35.1f);
 
         // Act
         mockDroneRepository.save(drone);
@@ -36,7 +36,7 @@ class DroneRepositoryTest {
     void testFindDroneById() {
         // Arrange
         UUID droneId = UUID.randomUUID();
-        Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE);
+        Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 51.f);
         mockDroneRepository.save(drone);
 
         // Act
@@ -52,9 +52,9 @@ class DroneRepositoryTest {
         // Arrange
         UUID droneId1 = UUID.randomUUID();
         UUID droneId2 = UUID.randomUUID();
-        Drone drone1 = Drone.create(droneId1, 0, 100, 100, DroneStatus.AVAILABLE);
-        Drone drone2 = Drone.create(droneId2, 0, 100, 100, DroneStatus.AVAILABLE);
-        Drone drone3 = Drone.create(droneId2, 0, 100, 100, DroneStatus.BUSY);
+        Drone drone1 = Drone.create(droneId1, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+        Drone drone2 = Drone.create(droneId2, 0, 100, 100, DroneStatus.AVAILABLE, 14.41f);
+        Drone drone3 = Drone.create(droneId2, 0, 100, 100, DroneStatus.BUSY, 16.71f);
         mockDroneRepository.save(drone1);
         mockDroneRepository.save(drone2);
         mockDroneRepository.save(drone3);
@@ -70,7 +70,7 @@ class DroneRepositoryTest {
     void testDeleteDrone() {
         // Arrange
         UUID droneId = UUID.randomUUID();
-        Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE);
+        Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 13.17f);
         mockDroneRepository.save(drone);
 
         // Act
