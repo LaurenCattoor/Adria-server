@@ -38,6 +38,10 @@ public class CancelPickup implements UseCase<CancelPickupInput> {
             throw new NoSuchElementException("No pickups found for account with ID " + input.adriaId);
 
         Pickup pickup = pickups.get(0);
+
+        if (pickup.getStatus() == PickupStatus.CANCELED)
+            throw new IllegalStateException("Pickup already canceled");
+
         pickup.setPickupStatus(PickupStatus.CANCELED);
 
         pickupsRepository.save(pickup);
