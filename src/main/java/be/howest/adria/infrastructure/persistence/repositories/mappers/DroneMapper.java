@@ -23,14 +23,15 @@ public class DroneMapper implements ResultSetMapper<Drone> {
         int amountOfFlights = resultSet.getInt(AMOUNT_OF_FLIGHTS);
         float maxCapacity = resultSet.getFloat(MAX_CAPACITY);
         float condition = resultSet.getFloat(CONDITION);
-        DroneStatus status = DroneStatus.valueOf(resultSet.getString(STATUS));
+        DroneStatus status = DroneStatus.fromString(resultSet.getString(STATUS));
 
         return Drone.create(
                 droneId,
                 amountOfFlights,
                 maxCapacity,
                 condition,
-                status
+                status,
+                0
         );
     }
 }
