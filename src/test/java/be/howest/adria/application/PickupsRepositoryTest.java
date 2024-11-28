@@ -246,7 +246,7 @@ class PickupsRepositoryTest {
     }
 
     @Test
-    void testCancelPickup_alreadyCanceled() {
+    void testCancelPickup_noScheduledOrBusyPickups() {
         // Arrange
         UUID accountId = UUID.randomUUID();
         Account account = Account.create(accountId, "Jurre");
@@ -264,12 +264,12 @@ class PickupsRepositoryTest {
         );
 
         Pickup pickup = mockPickupRepository.byAccountId(accountId).get(0);
-        pickup.setPickupStatus(PickupStatus.CANCELED);
+        pickup.setPickupStatus(PickupStatus.COMPLETED);
 
         // Act
         CancelPickupInput input = new CancelPickupInput(accountId);
 
         // Assert
-        assertThrows(IllegalStateException.class, () -> cancelPickupUseCase.execute(input));
+        assertThrows(NoSuchElementException.class, () -> cancelPickupUseCase.execute(input));
     }
 }

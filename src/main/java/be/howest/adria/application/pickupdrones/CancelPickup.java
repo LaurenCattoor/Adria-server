@@ -37,10 +37,11 @@ public class CancelPickup implements UseCase<CancelPickupInput> {
         if (pickups.isEmpty())
             throw new NoSuchElementException("No pickups found for account with ID " + input.adriaId);
 
-        Pickup pickup = pickups.get(0);
-
-        if (pickup.getStatus() == PickupStatus.CANCELED)
-            throw new IllegalStateException("Pickup already canceled");
+        Pickup pickup = pickups.stream()
+                .filter(p -> p.getStatus() == PickupStatus.SCHEDULED ||
+                             p.getStatus() == PickupStatus.BUSY
+               ).findFirst()
+                .orElseThrow(() -> new NoSuchElementException("No scheduled or busy pickups found for account with ID " + input.adriaId));
 
         pickup.setPickupStatus(PickupStatus.CANCELED);
 

@@ -11,10 +11,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -114,6 +111,7 @@ public class SqlitePickupRepository implements PickupRepository {
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
+        pickups.sort(Comparator.comparing(Pickup::getPickupTime));
         return pickups;
     }
 
@@ -134,6 +132,7 @@ public class SqlitePickupRepository implements PickupRepository {
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
+        pickups.sort(Comparator.comparing(Pickup::getPickupTime));
         return pickups;
     }
 
