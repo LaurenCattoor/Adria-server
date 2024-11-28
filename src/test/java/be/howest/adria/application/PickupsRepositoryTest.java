@@ -1,0 +1,186 @@
+package be.howest.adria.application;
+
+import be.howest.adria.application.pickupdrones.GetPickupsByAccountId;
+import be.howest.adria.application.pickupdrones.GetPickupsByAccountIdInput;
+import be.howest.adria.application.pickupdrones.RequestPickup;
+import be.howest.adria.application.pickupdrones.RequestPickupInput;
+import be.howest.adria.application.shared.*;
+import be.howest.adria.domain.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.util.NoSuchElementException;
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+class PickupsRepositoryTest {
+    private MockDroneRepository mockDroneRepository;
+    private MockAccountRepository mockAccountRepository;
+    private MockPickupRepository mockPickupRepository;
+
+    private RequestPickup requestPickupUseCase;
+    private GetPickupsByAccountId getPickupsByAccountIdUseCase;
+
+    @BeforeEach
+    void setUp() {
+        mockDroneRepository = new MockDroneRepository();
+        mockAccountRepository = new MockAccountRepository();
+        mockPickupRepository = new MockPickupRepository();
+
+        requestPickupUseCase = new RequestPickup(
+                mockAccountRepository,
+                mockPickupRepository,
+                mockDroneRepository,
+                new MockRequestPickupOutputPort()
+        );
+
+        getPickupsByAccountIdUseCase = new GetPickupsByAccountId(
+                mockAccountRepository,
+                mockPickupRepository,
+                new MockGetPickupsByAccountIdOutputPort()
+        );
+    }
+
+    @Test
+    void testRequestPickup() {
+        // Arrange
+        UUID accountId1 = UUID.randomUUID();
+        UUID accountId2 = UUID.randomUUID();
+        Account account1 = Account.create(accountId1, "Jurre");
+        Account account2 = Account.create(accountId2, "Niels");
+        mockAccountRepository.save(account1);
+        mockAccountRepository.save(account2);
+
+        Drone drone1 = Drone.create(75, DroneStatus.AVAILABLE);
+        Drone drone2 = Drone.create(100, DroneStatus.AVAILABLE);
+        mockDroneRepository.save(drone1);
+        mockDroneRepository.save(drone2);
+
+        // Act
+        requestPickupUseCase.execute(
+                new RequestPickupInput(
+                        accountId1,
+                        new Location(15, 12, 51),
+                        TrashType.BULK
+                )
+        );
+
+        requestPickupUseCase.execute(
+                new RequestPickupInput(
+                        accountId2,
+                        new Location(15, 12, 51),
+                        TrashType.BULK
+                )
+        );
+
+        // Assert
+        assertEquals(1, mockPickupRepository.byAccountId(accountId1).size());
+        assertEquals(2, mockPickupRepository.findAll().size());
+    }
+
+    @Test
+    void testRequestPickup_incorrectAccountId() {
+        // Arrange
+        Account account = Account.create("Jurre");
+        mockAccountRepository.save(account);
+
+        // Act
+        UUID randomAccountId = UUID.randomUUID();
+        RequestPickupInput input = new RequestPickupInput(
+                randomAccountId,
+                new Location(15, 12, 51),
+                TrashType.BULK
+        );
+
+        // Assert
+        assertThrows(NoSuchElementException.class, () -> requestPickupUseCase.execute(input));
+    }
+
+    @Test
+    void testRequestPickup_noAvailableDrones() {
+        // Arrange
+        Account account = Account.create("Jurre");
+        mockAccountRepository.save(account);
+
+        Drone drone1 = Drone.create(75, DroneStatus.BUSY);
+        Drone drone2 = Drone.create(50, DroneStatus.MAINTENANCE);
+        Drone drone3 = Drone.create(100, DroneStatus.DISABLED);
+        Drone drone4 = Drone.create(75, DroneStatus.BUSY);
+        mockDroneRepository.save(drone1);
+        mockDroneRepository.save(drone2);
+        mockDroneRepository.save(drone3);
+        mockDroneRepository.save(drone4);
+
+        // Act
+        RequestPickupInput input = new RequestPickupInput(
+                account.getAccountId(),
+                new Location(15, 12, 51),
+                TrashType.BULK
+        );
+
+        // Assert
+        assertThrows(IllegalStateException.class, () -> requestPickupUseCase.execute(input));
+    }
+
+
+
+    @Test
+    void testGetPickupsByAccountId() {
+        // Arrange
+        UUID accountId = UUID.randomUUID();
+        Account account = Account.create(accountId, "Jurre");
+        mockAccountRepository.save(account);
+
+        Drone drone1 = Drone.create(75, DroneStatus.AVAILABLE);
+        Drone drone2 = Drone.create(100, DroneStatus.BUSY);
+        mockDroneRepository.save(drone1);
+        mockDroneRepository.save(drone2);
+
+        requestPickupUseCase.execute(
+                new RequestPickupInput(
+                        accountId,
+                        new Location(15, 12, 51),
+                        TrashType.BULK
+                )
+        );
+
+        // Act
+        getPickupsByAccountIdUseCase.execute(
+                new GetPickupsByAccountIdInput(accountId)
+        );
+
+        // Assert
+        assertEquals(1, mockPickupRepository.byAccountId(accountId).size());
+    }
+
+    @Test
+    void testGetPickupsByAccountId_incorrectAccountId() {
+        // Arrange
+        Account account = Account.create("Jurre");
+        mockAccountRepository.save(account);
+
+        // Act
+        UUID randomAccountId = UUID.randomUUID();
+        GetPickupsByAccountIdInput input = new GetPickupsByAccountIdInput(randomAccountId);
+
+        // Assert
+        assertThrows(NoSuchElementException.class, () -> getPickupsByAccountIdUseCase.execute(input));
+    }
+
+    @Test
+    void testGetPickupsByAccountId_noPickups() {
+        // Arrange
+        Account account = Account.create("Jurre");
+        mockAccountRepository.save(account);
+
+        // Act
+        getPickupsByAccountIdUseCase.execute(
+                new GetPickupsByAccountIdInput(account.getAccountId())
+        );
+
+        // Assert
+        assertEquals(0, mockPickupRepository.byAccountId(account.getAccountId()).size());
+    }
+}

@@ -5,14 +5,8 @@ import be.howest.adria.application.pickupdrones.*;
 import be.howest.adria.infrastructure.persistence.repositories.*;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.controllers.*;
-import be.howest.adria.infrastructure.webapi.presenters.GetAllAssignedToPickUpDronesPresenter;
-import be.howest.adria.infrastructure.webapi.presenters.GetDroneLocationPresenter;
-import be.howest.adria.infrastructure.webapi.presenters.RequestPickupPresenter;
-import be.howest.adria.infrastructure.webapi.presenters.ScheduleItemsByAccountIdPresenter;
-import be.howest.adria.infrastructure.webapi.responsehandlers.GetAllAssignedToPickUpDronesResponseHandler;
-import be.howest.adria.infrastructure.webapi.responsehandlers.GetDroneLocationResponseHandler;
-import be.howest.adria.infrastructure.webapi.responsehandlers.RequestPickupResponseHandler;
-import be.howest.adria.infrastructure.webapi.responsehandlers.ScheduleItemsByAccountIdResponseHandler;
+import be.howest.adria.infrastructure.webapi.presenters.*;
+import be.howest.adria.infrastructure.webapi.responsehandlers.*;
 import be.howest.adria.infrastructure.webapi.shared.Request;
 import io.vertx.ext.web.RoutingContext;
 
@@ -51,6 +45,8 @@ public class WebApiControllerFactory {
                 return createGetDroneLocationController(ctx);
             case "createPickupPoint":
                 return createCreatePickupPointController();
+            case "getPickups":
+                return createGetPickupsByAccountIdController(ctx);
             default:
                 throw new IllegalArgumentException("Unknown operationId: " + operationId);
         }
@@ -98,7 +94,7 @@ public class WebApiControllerFactory {
     private RequestPickupController createRequestPickupController(RoutingContext ctx) {
         RequestPickupResponseHandler responseHandler = new RequestPickupResponseHandler(ctx);
         RequestPickupPresenter presenter = new RequestPickupPresenter(responseHandler);
-        RequestPickup useCase = new RequestPickup(pickupRepository, droneRepository, presenter);
+        RequestPickup useCase = new RequestPickup(accountRepository, pickupRepository, droneRepository, presenter);
 
         return new RequestPickupController(useCase);
     }
@@ -106,5 +102,13 @@ public class WebApiControllerFactory {
     private CreatePickupPointController createCreatePickupPointController() {
         CreatePickupPoint useCase = new CreatePickupPoint(pickupPointRepository);
         return new CreatePickupPointController(useCase);
+    }
+
+    private GetPickupsByAccountIdController createGetPickupsByAccountIdController(RoutingContext ctx) {
+        GetPickupsByAccountIdResponseHandler responseHandler = new GetPickupsByAccountIdResponseHandler(ctx);
+        GetPickupsByAccountIdPresenter presenter = new GetPickupsByAccountIdPresenter(responseHandler);
+        GetPickupsByAccountId useCase = new GetPickupsByAccountId(accountRepository, pickupRepository, presenter);
+
+        return new GetPickupsByAccountIdController(useCase);
     }
 }
