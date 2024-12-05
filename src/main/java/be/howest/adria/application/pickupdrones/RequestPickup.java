@@ -39,11 +39,10 @@ public class RequestPickup implements UseCase<RequestPickupInput> {
         Account account = accountRepository.byId(input.accountId)
                 .orElseThrow(() -> new NoSuchElementException("Account with id " + input.accountId + " not found"));
 
-        Optional<Drone> availableDrone = droneRepository.findAvailableDrone();
-        if (availableDrone.isEmpty())
-            throw new IllegalStateException("No available drones");
+        Drone availableDrone = droneRepository.findAvailableDrone()
+                .orElseThrow(() -> new IllegalStateException("No available drones"));
 
-        UUID droneId = availableDrone.get().getDroneId();
+        UUID droneId = availableDrone.getDroneId();
 
         Pickup newPickup = Pickup.create(
                 droneId,

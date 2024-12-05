@@ -20,11 +20,9 @@ public class GetDroneLocation implements UseCase<GetDroneLocationInput> {
 
     @Override
     public void execute(GetDroneLocationInput input) {
-        Optional<Drone> drone = droneRepository.byId(input.droneId);
-        if (drone.isEmpty()) {
-            throw new IllegalArgumentException("Drone not found");
-        }
+        Drone drone = droneRepository.byId(input.droneId)
+                .orElseThrow(() -> new IllegalArgumentException("Drone not found"));
 
-        outputPort.present(new GetDroneLocationOutput(drone.get().getCurrentLocation()));
+        outputPort.present(new GetDroneLocationOutput(drone.getCurrentLocation()));
     }
 }
