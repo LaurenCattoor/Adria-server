@@ -27,9 +27,11 @@ public class ScheduleItemMapper implements ResultSetMapper<ScheduleItem> {
         UUID adriaId = UUID.fromString(resultSet.getString(ADRIA_ID));
         TrashType trashType = TrashType.fromString(resultSet.getString(TRASH_TYPE));
         ScheduleFrequency frequency = ScheduleFrequency.fromString(resultSet.getString(FREQUENCY));
+
         DayOfTheWeek day = DayOfTheWeek.fromString(resultSet.getString(DAY));
         long time = resultSet.getTimestamp(TIME).getTime();
         ScheduleDate scheduleDate = new ScheduleDate(day, time);
+
         Date lastScheduleDate = new Date(resultSet.getDate(LAST_SCHEDULE_DATE).getTime());
         boolean disabled = resultSet.getBoolean(DISABLED);
         return ScheduleItem.create(scheduleId, adriaId, trashType, frequency, scheduleDate, lastScheduleDate, disabled);

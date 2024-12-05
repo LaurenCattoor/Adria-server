@@ -26,7 +26,5 @@ public class UpdateScheduleItemById implements UseCase<UpdateScheduleItemByIdInp
         if(!scheduleItem.getAccountId().equals(account.getAccountId())) throw new IllegalArgumentException("Schedule id mismatch");
         scheduleItem.setDisabled(input.disabled);
         scheduleItemRepository.save(scheduleItem);
-
-
     }
 }

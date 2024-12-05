@@ -121,7 +121,6 @@ public class SqlitePickupPointRepository implements PickupPointRepository {
             statement.setString(3, pickupPoint.name());
             statement.setString(4, Location.toJson(pickupPoint.location()));
             statement.executeUpdate();
-
         } catch (SQLException e) {
             String errorMessage = String.format("Failed to save pickup point: %s", pickupPoint);
             LOGGER.log(Level.SEVERE, errorMessage, e);

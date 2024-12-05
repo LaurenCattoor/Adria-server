@@ -133,5 +133,4 @@ class ScheduleItemTests {
 
         assertFalse(scheduleItem.isDisabled());
     }
-
 }

@@ -16,7 +16,6 @@ class AccountTests {
         Account account = Account.create(accountId, "Adria");
         Account account1 = Account.create("Adria");
 
-
         assertNotNull(account);
         assertNotNull(account1);
     }
@@ -38,5 +37,4 @@ class AccountTests {
 
         assertEquals("Adria", account.getName());
     }
-
 }

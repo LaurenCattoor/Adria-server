@@ -1,4 +1,69 @@
 package be.howest.adria.domain;
 
-public class LocationTests {
+import io.vertx.core.json.JsonObject;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+class LocationTests {
+    @Test
+    void testCreateLocation() {
+        Location location = new Location(24.9, 9.2, 0.5);
+
+        assertNotNull(location);
+    }
+
+    @Test
+    void testGetLatitude() {
+        Location location = new Location(24.9, 9.2, 0.5);
+
+        assertEquals(24.9, location.latitude());
+    }
+
+    @Test
+    void testGetLongitude() {
+        Location location = new Location(24.9, 9.2, 0.5);
+
+        assertEquals(9.2, location.longitude());
+    }
+
+    @Test
+    void testGetHeight() {
+        Location location = new Location(24.9, 9.2, 0.5);
+
+        assertEquals(0.5, location.height());
+    }
+
+    @Test
+    void testToJson() {
+        Location location = new Location(24.9, 9.2, 0.5);
+
+        String json = Location.toJson(location);
+
+        assertEquals("{\"latitude\":24.9,\"longitude\":9.2,\"height\":0.5}", json);
+    }
+
+    @Test
+    void testFromJsonStr() {
+        String json = "{\"latitude\":24.9,\"longitude\":9.2,\"height\":0.5}";
+
+        Location location = Location.fromJsonStr(json);
+
+        assertEquals(24.9, location.latitude());
+        assertEquals(9.2, location.longitude());
+        assertEquals(0.5, location.height());
+    }
+
+    @Test
+    void testFromJsonObj() {
+        String json = "{\"latitude\":24.9,\"longitude\":9.2,\"height\":0.5}";
+        JsonObject locationObject = new JsonObject(json);
+
+        Location location = Location.fromJsonObj(locationObject);
+
+        assertEquals(24.9, location.latitude());
+        assertEquals(9.2, location.longitude());
+        assertEquals(0.5, location.height());
+    }
 }

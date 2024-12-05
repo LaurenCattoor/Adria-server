@@ -2,12 +2,12 @@ package be.howest.adria.infrastructure.webapi.controllers;
 
 import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.application.pickupdrones.CreateScheduleItemInput;
-import be.howest.adria.domain.DayOfTheWeek;
 import be.howest.adria.domain.ScheduleDate;
 import be.howest.adria.domain.ScheduleFrequency;
 import be.howest.adria.domain.TrashType;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.shared.Request;
+import io.vertx.core.json.JsonObject;
 
 import java.util.UUID;
 
@@ -27,9 +27,10 @@ public class CreateScheduleItemController implements Controller<Request> {
         UUID adriaId = UUID.fromString(request.pathParam("adria_id"));
         TrashType trashType = TrashType.fromString(request.body().getString("trashType"));
         ScheduleFrequency frequency = ScheduleFrequency.fromString(request.body().getString("frequency"));
-        DayOfTheWeek scheduleDay = DayOfTheWeek.fromString(request.body().getJsonObject("scheduleDate").getString("scheduleDay"));
-        long scheduleTime = request.body().getJsonObject("scheduleDate").getLong("scheduleTime");
-        ScheduleDate scheduleDate = new ScheduleDate(scheduleDay, scheduleTime);
+
+        JsonObject scheduleDateJson = request.body().getJsonObject("scheduleDate");
+        ScheduleDate scheduleDate = ScheduleDate.fromJsonObj(scheduleDateJson);
+
         return new CreateScheduleItemInput(adriaId, trashType, frequency, scheduleDate);
     }
 }
