@@ -2,28 +2,30 @@ package be.howest.adria.infrastructure.webapi.shared;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-
 import io.netty.handler.codec.http.HttpResponseStatus;
 import io.vertx.ext.web.RoutingContext;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class ApiResult {
     private static final Gson gson = new GsonBuilder()
-                .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
-                .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeAdapter())
-                .create();
+            .excludeFieldsWithoutExposeAnnotation()
+            .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
+            .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeAdapter())
+            .create();
+
     public static void created(RoutingContext ctx, String location) {
         ctx.response()
                 .putHeader("Location", location)
                 .setStatusCode(201)
                 .end();
     }
-    
+
     public static void problemDetails(RoutingContext ctx, ProblemDetails problemDetails) {
         ctx.response()
                 .setStatusCode(problemDetails.getStatus())
-                .putHeader("Content-Type", "application/problem+json")
+                .putHeader("Content-Type", "application/json")
                 .end(gson.toJson(problemDetails));
     }
 

@@ -126,7 +126,8 @@ public class WebApiModule extends AbstractVerticle {
 
         if (cause instanceof BadRequestException
                 || cause instanceof IllegalArgumentException
-                || cause instanceof SchemaValidationException) {
+                || cause instanceof SchemaValidationException
+                || cause instanceof IllegalStateException) {
             problemDetails.setTitle("Bad Request");
             problemDetails.setStatus(400);
             problemDetails.setType("https://tools.ietf.org/html/rfc7231#section-6.5.1");

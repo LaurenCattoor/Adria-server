@@ -18,7 +18,7 @@ public class CreatePickupPoint implements UseCase<CreatePickupPointInput> {
     public void execute(CreatePickupPointInput input) {
         List<PickupPoint>  pickupPoint = pickupPointsRepository.byAccountId(input.adriaId);
         if (pickupPoint.stream().anyMatch(pp -> pp.name().equals(input.locationName))) {
-            throw new IllegalStateException("Pickup point with name " + input.locationName + " already exists.");
+            throw new IllegalStateException("Pickup point with name '" + input.locationName + "' already exists.");
         }
 
         if (input.locationName == null || input.locationName.isEmpty()) {
