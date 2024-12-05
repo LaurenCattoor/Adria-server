@@ -144,7 +144,8 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
             statement.setString(1, id.toString());
             try (ResultSet resultSet = statement.executeQuery()) {
                 if (resultSet.next()) {
-                    return Optional.of(scheduleItemMapper.map(resultSet));
+                    ScheduleItem scheduleItem = scheduleItemMapper.map(resultSet);
+                    return Optional.of(scheduleItem);
                 }
             }
         } catch (SQLException e) {
@@ -162,7 +163,9 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
             statement.setString(1, accountId.toString());
             try (ResultSet resultSet = statement.executeQuery()) {
                 while (resultSet.next()) {
-                    scheduleItems.add(scheduleItemMapper.map(resultSet));
+                    ScheduleItem scheduleItem = scheduleItemMapper.map(resultSet);
+                    if (scheduleItem != null)
+                        scheduleItems.add(scheduleItem);
                 }
             }
         } catch (SQLException e) {

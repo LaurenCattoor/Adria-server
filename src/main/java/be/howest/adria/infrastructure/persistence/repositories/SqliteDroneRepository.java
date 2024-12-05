@@ -96,7 +96,8 @@ public class SqliteDroneRepository implements DroneRepository {
             ResultSet resultSet = statement.executeQuery();
             while (resultSet.next()) {
                 Drone drone = droneMapper.map(resultSet);
-                drones.add(drone);
+                if (drone != null)
+                    drones.add(drone);
             }
 
             return drones;

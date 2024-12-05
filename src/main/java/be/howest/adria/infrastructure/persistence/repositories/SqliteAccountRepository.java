@@ -19,7 +19,7 @@ public class SqliteAccountRepository implements AccountRepository {
     private static final Logger LOGGER = Logger.getLogger(SqliteAccountRepository.class.getName());
     private static AccountRepository instance;
     private final JdbcConnection jdbcConnection;
-    private final ResultSetMapper<Account> accountMapper; // TODO: Implement this.
+    private final ResultSetMapper<Account> accountMapper;
 
     private static final String QRY_INSERT_ACCOUNT = """ 
             INSERT INTO accounts (adria_id, account_name) VALUES (?, ?);
@@ -68,12 +68,8 @@ public class SqliteAccountRepository implements AccountRepository {
 
             try (ResultSet resultSet = statement.executeQuery()) {
                 if (resultSet.next()) {
-                    return Optional.of(
-                            Account.create(
-                                    UUID.fromString(resultSet.getString("adria_id")),
-                                    resultSet.getString("account_name")
-                            )
-                    );
+                    Account account = accountMapper.map(resultSet);
+                    return Optional.ofNullable(account);
                 }
             }
 

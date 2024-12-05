@@ -85,7 +85,9 @@ public class SqlitePickupRepository implements PickupRepository {
              PreparedStatement statement = connection.prepareStatement(QRY_FIND_ALL);
              ResultSet resultSet = statement.executeQuery()) {
             while (resultSet.next()) {
-                pickups.add(pickupMapper.map(resultSet));
+                Pickup pickup = pickupMapper.map(resultSet);
+                if (pickup != null)
+                    pickups.add(pickup);
             }
         } catch (SQLException e) {
             String errorMessage = "Failed to retrieve all pickups";
@@ -104,7 +106,9 @@ public class SqlitePickupRepository implements PickupRepository {
             statement.setString(1, accountId.toString());
             ResultSet resultSet = statement.executeQuery();
             while (resultSet.next()) {
-                pickups.add(pickupMapper.map(resultSet));
+                Pickup pickup = pickupMapper.map(resultSet);
+                if (pickup != null)
+                    pickups.add(pickup);
             }
         } catch (SQLException e) {
             String errorMessage = String.format("Failed to retrieve pickups by account ID %s", accountId);
@@ -125,7 +129,9 @@ public class SqlitePickupRepository implements PickupRepository {
             statement.setString(2, status.toString());
             ResultSet resultSet = statement.executeQuery();
             while (resultSet.next()) {
-                pickups.add(pickupMapper.map(resultSet));
+                Pickup pickup = pickupMapper.map(resultSet);
+                if (pickup != null)
+                    pickups.add(pickup);
             }
         } catch (SQLException e) {
             String errorMessage = String.format("Failed to retrieve pickups by account ID %s and status %s", accountId, status);
@@ -144,7 +150,8 @@ public class SqlitePickupRepository implements PickupRepository {
             statement.setString(1, id.toString());
             try (ResultSet resultSet = statement.executeQuery()) {
                 if (resultSet.next()) {
-                    return Optional.ofNullable(pickupMapper.map(resultSet));
+                    Pickup pickup = pickupMapper.map(resultSet);
+                    return Optional.ofNullable(pickup);
                 }
             }
         } catch (SQLException e) {

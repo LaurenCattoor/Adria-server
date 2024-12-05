@@ -97,7 +97,8 @@ public class SqlitePickupPointRepository implements PickupPointRepository {
             try (ResultSet resultSet = statement.executeQuery()) {
                 while (resultSet.next()) {
                     PickupPoint pickupPoint = pickupPointMapper.map(resultSet);
-                    pickupPoints.add(pickupPoint);
+                    if (pickupPoint != null)
+                        pickupPoints.add(pickupPoint);
                 }
             }
 
