@@ -30,9 +30,9 @@ public class PickupMapper implements ResultSetMapper<Pickup> {
         UUID droneId = UUID.fromString(resultSet.getString(DRONE_ID));
         UUID accountId = UUID.fromString(resultSet.getString(ACCOUNT_ID));
         java.util.Date pickupTime = getPickupTime(resultSet);
-        Location pickupLocation = Location.fromJson(resultSet.getString(PICKUP_LOCATION));
-        TrashType trashType = TrashType.valueOf(resultSet.getString(TRASH_TYPE));
-        PickupStatus status = PickupStatus.valueOf(resultSet.getString(STATUS));
+        Location pickupLocation = Location.fromJsonStr(resultSet.getString(PICKUP_LOCATION));
+        TrashType trashType = TrashType.fromString(resultSet.getString(TRASH_TYPE));
+        PickupStatus status = PickupStatus.fromString(resultSet.getString(STATUS));
 
         return Pickup.create(pickupId, droneId, accountId, pickupTime, pickupLocation, status, trashType);
     }

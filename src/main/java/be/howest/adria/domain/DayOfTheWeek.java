@@ -7,5 +7,9 @@ public enum DayOfTheWeek {
     THURSDAY,
     FRIDAY,
     SATURDAY,
-    SUNDAY
+    SUNDAY;
+
+    public static DayOfTheWeek fromString(String dayOfTheWeek) {
+        return DayOfTheWeek.valueOf(dayOfTheWeek.toUpperCase());
+    }
 }

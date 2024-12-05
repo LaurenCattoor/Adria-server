@@ -4,5 +4,9 @@ public enum ScheduleFrequency {
     WEEKLY,
     BI_WEEKLY,
     TRI_WEEKLY,
-    MONTHLY
+    MONTHLY;
+
+    public static ScheduleFrequency fromString(String frequency) {
+        return ScheduleFrequency.valueOf(frequency.toUpperCase());
+    }
 }

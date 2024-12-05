@@ -28,11 +28,7 @@ public class CreatePickupPoint implements UseCase<CreatePickupPointInput> {
         PickupPoint newPickupPoint = PickupPoint.create(
                 input.adriaId,
                 input.locationName,
-                new Location(
-                        input.latitude,
-                        input.longitude,
-                        input.height
-                )
+                input.location
         );
 
         pickupPointsRepository.save(newPickupPoint);

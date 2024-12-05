@@ -34,7 +34,7 @@ public class RequestPickupController implements Controller<Request> {
             double latitude = locationParam.getDouble("latitude");
             double longitude = locationParam.getDouble("longitude");
             double height = locationParam.getDouble("height");
-            TrashType trashType = TrashType.valueOf(trashTypeParam);
+            TrashType trashType = TrashType.fromString(trashTypeParam);
 
             Location location = new Location(latitude, longitude, height);
             RequestPickupInput input = new RequestPickupInput(accountId, location, trashType);

@@ -8,12 +8,16 @@ public record Location(double latitude, double longitude, double height) {
         return new Gson().toJson(location);
     }
 
-    public static Location fromJson(String json) {
+    public static Location fromJsonStr(String json) {
         JsonObject locationObject = new JsonObject(json);
+        return fromJsonObj(locationObject);
+    }
+
+    public static Location fromJsonObj(JsonObject json) {
         return new Location(
-                locationObject.getDouble("latitude"),
-                locationObject.getDouble("longitude"),
-                locationObject.getDouble("height")
+                json.getDouble("latitude"),
+                json.getDouble("longitude"),
+                json.getDouble("height")
         );
     }
 }

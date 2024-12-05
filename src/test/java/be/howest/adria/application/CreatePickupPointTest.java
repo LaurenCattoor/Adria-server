@@ -3,6 +3,7 @@ package be.howest.adria.application;
 import be.howest.adria.application.pickupdrones.CreatePickupPoint;
 import be.howest.adria.application.pickupdrones.CreatePickupPointInput;
 import be.howest.adria.application.shared.MockPickupPointRepository;
+import be.howest.adria.domain.Location;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -25,7 +26,11 @@ class CreatePickupPointTest {
     void testCreatePickupPoint_WithValidInput_ShouldCreatePickupPoint() {
         // Arrange
         UUID accountId = UUID.randomUUID();
-        CreatePickupPointInput input = new CreatePickupPointInput(accountId, "home", 24.9, 9.2, 0.5);
+        CreatePickupPointInput input = new CreatePickupPointInput(
+                accountId,
+                "home",
+                new Location(24.9, 9.2, 0.5)
+        );
 
         // Act
         createPickupPointUseCase.execute(input);
@@ -38,7 +43,11 @@ class CreatePickupPointTest {
     void testCreatePickupPoint_WithInvalidInput_ShouldThrowException() {
         // Arrange
         UUID pickupPointId = UUID.randomUUID();
-        CreatePickupPointInput input = new CreatePickupPointInput(pickupPointId, null, 24.9, 9.2, 0.5);
+        CreatePickupPointInput input = new CreatePickupPointInput(
+                pickupPointId,
+                null,
+                new Location(24.9, 9.2, 0.5)
+        );
 
         // Act & Assert
         assertThrows(IllegalArgumentException.class, () -> createPickupPointUseCase.execute(input));

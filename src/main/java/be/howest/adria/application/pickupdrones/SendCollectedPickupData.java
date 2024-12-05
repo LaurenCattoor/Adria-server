@@ -26,7 +26,7 @@ public class SendCollectedPickupData implements UseCase<SendCollectedPickupDataI
             throw new IllegalArgumentException("Weight exceeds drone's maximum capacity");
 
         drone.setCurrentWeight(input.weight);
-        drone.setCurrentLocation(new Location(input.latitude, input.longitude, input.height));
+        drone.setCurrentLocation(input.location);
         drone.setDroneStatus(input.droneStatus);
 
         droneRepository.save(drone);

@@ -4,5 +4,9 @@ public enum TrashType {
     HOUSEHOLD,
     RECYCLABLE,
     BULK,
-    HAZARDOUS
+    HAZARDOUS;
+
+    public static TrashType fromString(String type) {
+        return TrashType.valueOf(type.toUpperCase());
+    }
 }

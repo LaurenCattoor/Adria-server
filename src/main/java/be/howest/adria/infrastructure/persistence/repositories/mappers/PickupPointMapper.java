@@ -22,7 +22,7 @@ public class PickupPointMapper implements ResultSetMapper<PickupPoint> {
         UUID pickupPointId = UUID.fromString(resultSet.getString(PICKUP_POINT_ID));
         UUID accountId = UUID.fromString(resultSet.getString(ADRIA_ID));
         String pickupPointName = resultSet.getString(PICKUP_POINT_NAME);
-        Location location = Location.fromJson(resultSet.getString(LOCATION));
+        Location location = Location.fromJsonStr(resultSet.getString(LOCATION));
 
         return PickupPoint.create(pickupPointId, accountId, pickupPointName, location);
     }

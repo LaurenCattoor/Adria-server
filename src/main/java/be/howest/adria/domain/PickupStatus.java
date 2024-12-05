@@ -5,5 +5,9 @@ public enum PickupStatus {
     BUSY,
     CANCELED,
     FAILED,
-    COMPLETED
+    COMPLETED;
+
+    public static PickupStatus fromString(String status) {
+        return PickupStatus.valueOf(status.toUpperCase());
+    }
 }
