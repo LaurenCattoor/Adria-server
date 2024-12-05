@@ -18,7 +18,7 @@ public class Main {
       WebApiModule.init(config,
           WebApiControllerFactory.instance()::createController,
           PushServer.instance());
-    } catch (IOException e) {
+    } catch (Exception e) {
       throw new IllegalStateException("Failed to initialize application", e);
     }
   }
