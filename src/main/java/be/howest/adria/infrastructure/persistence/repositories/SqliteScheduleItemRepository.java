@@ -103,7 +103,7 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
 
             addScheduleItemToProfile(scheduleItem.getAccountId(), scheduleItem.getScheduleId());
         } catch (SQLException e) {
-            String errorMessage = String.format("Failed to save schedule item: %s", e);
+            String errorMessage = String.format("Failed to save schedule item: %s", scheduleItem);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
@@ -116,8 +116,9 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
             statement.setString(2, scheduleItemId.toString());
             statement.executeUpdate();
         } catch (SQLException e) {
-            LOGGER.severe("Failed to add schedule item to profile" + e.getMessage());
-            throw new IllegalStateException("Failed to add schedule item to profile", e);
+            String errorMessage = String.format("Failed to add schedule item: %s to profile: %s", scheduleItemId, adriaId);
+            LOGGER.log(Level.SEVERE, errorMessage, e);
+            throw new IllegalStateException(errorMessage, e);
         }
     }
 
@@ -130,8 +131,9 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
 
             connection.commit();
         } catch (SQLException e) {
-            LOGGER.severe("Failed to remove schedule item: " + e.getMessage());
-            throw new IllegalStateException("Failed to remove schedule item", e);
+            String errorMessage = String.format("Failed to remove schedule item: %s", scheduleItem);
+            LOGGER.log(Level.SEVERE, errorMessage, e);
+            throw new IllegalStateException(errorMessage, e);
         }
     }
 
@@ -149,8 +151,9 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
 
             return Optional.empty();
         } catch (SQLException e) {
-            LOGGER.severe("Failed to retrieve schedule item by id: " + e.getMessage());
-            throw new IllegalStateException("Failed to retrieve schedule item by id", e);
+            String errorMessage = String.format("Failed to retrieve schedule item by ID: %s", id);
+            LOGGER.log(Level.SEVERE, errorMessage, e);
+            throw new IllegalStateException(errorMessage, e);
         }
     }
 
@@ -170,8 +173,9 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
 
             return scheduleItems;
         } catch (SQLException e) {
-            LOGGER.severe("Failed to retrieve schedule items by account id: " + e.getMessage());
-            throw new IllegalStateException("Failed to retrieve schedule items by account id", e);
+            String errorMessage = String.format("Failed to retrieve schedule items by account id: %s", accountId);
+            LOGGER.log(Level.SEVERE, errorMessage, e);
+            throw new IllegalStateException(errorMessage, e);
         }
     }
 

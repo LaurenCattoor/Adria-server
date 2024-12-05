@@ -82,8 +82,9 @@ public class SqlitePickupPointRepository implements PickupPointRepository {
 
             return Optional.empty();
         } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Failed to retrieve pickup point by id", e);
-            throw new IllegalStateException("Failed to retrieve pickup point by id", e);
+            String errorMessage = String.format("Failed to retrieve pickup point by id: %s", id);
+            LOGGER.log(Level.SEVERE, errorMessage, e);
+            throw new IllegalStateException(errorMessage, e);
         }
     }
 
@@ -104,8 +105,9 @@ public class SqlitePickupPointRepository implements PickupPointRepository {
 
             return pickupPoints;
         } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Failed to retrieve pickup point by account id", e);
-            throw new IllegalStateException("Failed to retrieve pickup point by account id", e);
+            String errorMessage = String.format("Failed to retrieve pickup points by account id: %s", accountId);
+            LOGGER.log(Level.SEVERE, errorMessage, e);
+            throw new IllegalStateException(errorMessage, e);
         }
     }
 
@@ -121,7 +123,7 @@ public class SqlitePickupPointRepository implements PickupPointRepository {
             statement.executeUpdate();
 
         } catch (SQLException e) {
-            String errorMessage = "Failed to save pickup point";
+            String errorMessage = String.format("Failed to save pickup point: %s", pickupPoint);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
@@ -136,7 +138,7 @@ public class SqlitePickupPointRepository implements PickupPointRepository {
 
             connection.commit();
         } catch (SQLException e) {
-            String errorMessage = String.format("Failed to remove pickup point %s", pickupPoint);
+            String errorMessage = String.format("Failed to remove pickup point: %s", pickupPoint);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }

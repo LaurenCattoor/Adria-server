@@ -82,8 +82,9 @@ public class SqliteDroneRepository implements DroneRepository {
 
             return Optional.empty();
         } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Failed to retrieve drone by id", e);
-            throw new IllegalStateException("Failed to retrieve drone by id", e);
+            String errorMessage = String.format("Failed to retrieve drone by ID: %s", droneId);
+            LOGGER.log(Level.SEVERE, errorMessage, e);
+            throw new IllegalStateException(errorMessage, e);
         }
     }
 
@@ -103,7 +104,7 @@ public class SqliteDroneRepository implements DroneRepository {
 
             return drones;
         } catch (SQLException e) {
-            String errorMessage = String.format("Failed to retrieve drones by status %s", status);
+            String errorMessage = String.format("Failed to retrieve drones by status: %s", status);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
@@ -131,7 +132,7 @@ public class SqliteDroneRepository implements DroneRepository {
             // Commit transaction
             connection.commit();
         } catch (SQLException e) {
-            String errorMessage = String.format("Failed to save drone %s", e);
+            String errorMessage = String.format("Failed to save drone: %s", e);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
@@ -146,7 +147,7 @@ public class SqliteDroneRepository implements DroneRepository {
 
             connection.commit();
         } catch (SQLException e) {
-            String errorMessage = String.format("Failed to remove drone %s", drone);
+            String errorMessage = String.format("Failed to remove drone: %s", drone);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }

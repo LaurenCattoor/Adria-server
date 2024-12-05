@@ -72,8 +72,9 @@ public class SqliteAccountRepository implements AccountRepository {
 
             return Optional.empty();
         } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Failed to retrieve account by id", e);
-            throw new IllegalStateException("Failed to retrieve account by id", e);
+            String errorMessage = String.format("Failed to retrieve account by ID: %s", accountId);
+            LOGGER.log(Level.SEVERE, errorMessage, e);
+            throw new IllegalStateException(errorMessage, e);
         }
     }
 
@@ -97,8 +98,9 @@ public class SqliteAccountRepository implements AccountRepository {
             // Commit transaction
             connection.commit();
         } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Failed to save account", e);
-            throw new IllegalStateException("Failed to save account", e);
+            String errorMessage = String.format("Failed to save account with ID: %s", account.getAccountId());
+            LOGGER.log(Level.SEVERE, errorMessage, e);
+            throw new IllegalStateException(errorMessage, e);
         }
     }
 

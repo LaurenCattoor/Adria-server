@@ -92,7 +92,7 @@ public class SqlitePickupRepository implements PickupRepository {
 
             return pickups;
         } catch (SQLException e) {
-            String errorMessage = "Failed to retrieve all pickups";
+            String errorMessage = "Failed to retrieve all pickups.";
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
@@ -115,7 +115,7 @@ public class SqlitePickupRepository implements PickupRepository {
             pickups.sort(Comparator.comparing(Pickup::getPickupTime));
             return pickups;
         } catch (SQLException e) {
-            String errorMessage = String.format("Failed to retrieve pickups by account ID %s", accountId);
+            String errorMessage = String.format("Failed to retrieve pickups by account ID: %s", accountId);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
@@ -139,7 +139,7 @@ public class SqlitePickupRepository implements PickupRepository {
             pickups.sort(Comparator.comparing(Pickup::getPickupTime));
             return pickups;
         } catch (SQLException e) {
-            String errorMessage = String.format("Failed to retrieve pickups by account ID %s and status %s", accountId, status);
+            String errorMessage = String.format("Failed to retrieve pickups by account ID: %s and status: %s", accountId, status);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
@@ -160,7 +160,7 @@ public class SqlitePickupRepository implements PickupRepository {
 
             return Optional.empty();
         } catch (SQLException e) {
-            String errorMessage = String.format("Failed to retrieve pickup by ID %s", id);
+            String errorMessage = String.format("Failed to retrieve pickup by ID: %s", id);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
@@ -190,7 +190,7 @@ public class SqlitePickupRepository implements PickupRepository {
             // Commit transaction
             connection.commit();
         } catch (SQLException e) {
-            String errorMessage = "Failed to save a pickup";
+            String errorMessage = String.format("Failed to save a pickup: %s", pickup);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
