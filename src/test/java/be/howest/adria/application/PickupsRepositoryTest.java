@@ -1,5 +1,6 @@
 package be.howest.adria.application;
 
+import be.howest.adria.application.contracts.EventNotifier;
 import be.howest.adria.application.pickupdrones.*;
 import be.howest.adria.application.shared.*;
 import be.howest.adria.domain.*;
@@ -20,18 +21,21 @@ class PickupsRepositoryTest {
     private RequestPickup requestPickupUseCase;
     private GetPickupsByAccountId getPickupsByAccountIdUseCase;
     private CancelPickup cancelPickupUseCase;
+    private EventNotifier mockEventNotifier;
 
     @BeforeEach
     void setUp() {
         mockDroneRepository = new MockDroneRepository();
         mockAccountRepository = new MockAccountRepository();
         mockPickupRepository = new MockPickupRepository();
+        mockEventNotifier = new MockPushServer();
 
         requestPickupUseCase = new RequestPickup(
                 mockAccountRepository,
                 mockPickupRepository,
                 mockDroneRepository,
-                new MockRequestPickupOutputPort()
+                new MockRequestPickupOutputPort(),
+                mockEventNotifier
         );
 
         getPickupsByAccountIdUseCase = new GetPickupsByAccountId(
