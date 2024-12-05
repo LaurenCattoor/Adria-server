@@ -2,6 +2,7 @@ package be.howest.adria.infrastructure.persistence.repositories;
 
 import be.howest.adria.application.contracts.repositories.AccountRepository;
 import be.howest.adria.domain.Account;
+import be.howest.adria.domain.Drone;
 import be.howest.adria.infrastructure.persistence.repositories.mappers.ResultSetMapper;
 import be.howest.adria.infrastructure.persistence.shared.utils.JdbcConnection;
 
@@ -82,10 +83,7 @@ public class SqliteAccountRepository implements AccountRepository {
             connection.setAutoCommit(false);
 
             // First delete the user
-            try (PreparedStatement deleteStatement = connection.prepareStatement(QRY_DELETE_ACCOUNT_BY_ID)) {
-                deleteStatement.setString(1, account.getAccountId().toString());
-                deleteStatement.executeUpdate();
-            }
+            removeAccountCascade(connection, account);
 
             // Then insert the user
             try (PreparedStatement insertStatement = connection.prepareStatement(QRY_INSERT_ACCOUNT)) {
@@ -99,6 +97,13 @@ public class SqliteAccountRepository implements AccountRepository {
         } catch (SQLException e) {
             LOGGER.log(Level.SEVERE, "Failed to save account", e);
             throw new IllegalStateException("Failed to save account", e);
+        }
+    }
+
+    private void removeAccountCascade(Connection connection, Account account) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement(QRY_DELETE_ACCOUNT_BY_ID)) {
+            statement.setString(1, account.getAccountId().toString());
+            statement.executeUpdate();
         }
     }
 }
