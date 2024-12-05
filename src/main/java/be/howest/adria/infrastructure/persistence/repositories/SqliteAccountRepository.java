@@ -29,14 +29,8 @@ public class SqliteAccountRepository implements AccountRepository {
             FROM accounts
             WHERE adria_id = ?;
             """;
-    private static final String QRY_UPDATE_ACCOUNT = """
-            UPDATE accounts SET account_name = ? WHERE adria_id = ?;
-            """;
     private static final String QRY_DELETE_ACCOUNT_BY_ID = """
             DELETE FROM accounts WHERE adria_id = ?;
-            """;
-    private static final String QRY_SELECT_ALL_ACCOUNTS = """
-            SELECT adria_id, account_name FROM accounts; 
             """;
 
     private SqliteAccountRepository(JdbcConnection jdbcConnection, ResultSetMapper<Account> accountMapper) {
