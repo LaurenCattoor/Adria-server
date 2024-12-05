@@ -89,12 +89,13 @@ public class SqlitePickupRepository implements PickupRepository {
                 if (pickup != null)
                     pickups.add(pickup);
             }
+
+            return pickups;
         } catch (SQLException e) {
             String errorMessage = "Failed to retrieve all pickups";
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
-        return pickups;
     }
 
     @Override
@@ -110,13 +111,14 @@ public class SqlitePickupRepository implements PickupRepository {
                 if (pickup != null)
                     pickups.add(pickup);
             }
+
+            pickups.sort(Comparator.comparing(Pickup::getPickupTime));
+            return pickups;
         } catch (SQLException e) {
             String errorMessage = String.format("Failed to retrieve pickups by account ID %s", accountId);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
-        pickups.sort(Comparator.comparing(Pickup::getPickupTime));
-        return pickups;
     }
 
     @Override
@@ -133,13 +135,14 @@ public class SqlitePickupRepository implements PickupRepository {
                 if (pickup != null)
                     pickups.add(pickup);
             }
+
+            pickups.sort(Comparator.comparing(Pickup::getPickupTime));
+            return pickups;
         } catch (SQLException e) {
             String errorMessage = String.format("Failed to retrieve pickups by account ID %s and status %s", accountId, status);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
-        pickups.sort(Comparator.comparing(Pickup::getPickupTime));
-        return pickups;
     }
 
     @Override
@@ -154,12 +157,13 @@ public class SqlitePickupRepository implements PickupRepository {
                     return Optional.ofNullable(pickup);
                 }
             }
+
+            return Optional.empty();
         } catch (SQLException e) {
             String errorMessage = String.format("Failed to retrieve pickup by ID %s", id);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
-        return Optional.empty();
     }
 
     @Override

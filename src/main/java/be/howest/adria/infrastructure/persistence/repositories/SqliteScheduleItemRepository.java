@@ -146,11 +146,12 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
                     return Optional.of(scheduleItem);
                 }
             }
+
+            return Optional.empty();
         } catch (SQLException e) {
             LOGGER.severe("Failed to retrieve schedule item by id: " + e.getMessage());
             throw new IllegalStateException("Failed to retrieve schedule item by id", e);
         }
-        return Optional.empty();
     }
 
     @Override
@@ -166,11 +167,12 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
                         scheduleItems.add(scheduleItem);
                 }
             }
+
+            return scheduleItems;
         } catch (SQLException e) {
             LOGGER.severe("Failed to retrieve schedule items by account id: " + e.getMessage());
             throw new IllegalStateException("Failed to retrieve schedule items by account id", e);
         }
-        return scheduleItems;
     }
 
     private void removeScheduleItemCascade(Connection connection, ScheduleItem scheduleItem) throws SQLException {
