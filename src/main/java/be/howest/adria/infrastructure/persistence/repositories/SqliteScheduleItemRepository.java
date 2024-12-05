@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class SqliteScheduleItemRepository implements ScheduleItemRepository {
@@ -47,11 +48,6 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
             VALUES (?, ?);
             """;
 
-    private static final String QRY_UPDATE_SCHEDULE_ITEM = """
-            UPDATE schedule_items SET last_scheduled_date = ?, disabled = ?
-            WHERE schedule_item_id = ?;
-            """;
-
     private static final String QRY_DELETE_SCHEDULE_ITEM = """
             UPDATE schedule_items SET disabled = 1 WHERE schedule_item_id = ?;
             """;
@@ -83,19 +79,15 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
 
     @Override
     public void save(ScheduleItem scheduleItem) {
-        boolean exists = byId(scheduleItem.getScheduleId()).isPresent();
-        String query = exists ? QRY_UPDATE_SCHEDULE_ITEM : QRY_INSERT_SCHEDULE_ITEM_INTO_SCHEDULE_ITEMS;
+        try (Connection connection = jdbcConnection.getConnection()) {
+            // Begin transaction
+            connection.setAutoCommit(false);
 
-        try (Connection connection = jdbcConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement(query)) {
+            // First delete the schedule item
+            removeScheduleItemCascade(connection, scheduleItem);
 
-            if (exists) {
-                // Update the existing schedule item
-                statement.setDate(1, new java.sql.Date(scheduleItem.getLastScheduleDate().getTime()));
-                statement.setBoolean(2, scheduleItem.isDisabled());
-                statement.setString(3, scheduleItem.getScheduleId().toString());
-            } else {
-                // Insert a new schedule item
+            // Then insert the schedule item
+            try (PreparedStatement statement = connection.prepareStatement(QRY_INSERT_SCHEDULE_ITEM_INTO_SCHEDULE_ITEMS)) {
                 statement.setString(1, scheduleItem.getScheduleId().toString());
                 statement.setString(2, scheduleItem.getTrashType().toString());
                 statement.setString(3, scheduleItem.getFrequency().toString());
@@ -103,13 +95,17 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
                 statement.setLong(5, scheduleItem.getScheduleDate().scheduleTime());
                 statement.setDate(6, new java.sql.Date(scheduleItem.getLastScheduleDate().getTime()));
                 statement.setBoolean(7, scheduleItem.isDisabled());
-                addScheduleItemToProfile(scheduleItem.getAccountId(), scheduleItem.getScheduleId());
+                statement.executeUpdate();
             }
 
-            statement.executeUpdate();
+            // Commit transaction
+            connection.commit();
+
+            addScheduleItemToProfile(scheduleItem.getAccountId(), scheduleItem.getScheduleId());
         } catch (SQLException e) {
-            LOGGER.severe("Failed to save schedule item: " + e.getMessage());
-            throw new IllegalStateException("Failed to save schedule item", e);
+            String errorMessage = String.format("Failed to save schedule item: %s", e);
+            LOGGER.log(Level.SEVERE, errorMessage, e);
+            throw new IllegalStateException(errorMessage, e);
         }
     }
 
@@ -127,10 +123,12 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
 
     @Override
     public void remove(ScheduleItem scheduleItem) {
-        try (Connection connection = jdbcConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement(QRY_DELETE_SCHEDULE_ITEM)) {
-            statement.setString(1, scheduleItem.getScheduleId().toString());
-            statement.executeUpdate();
+        try (Connection connection = jdbcConnection.getConnection()) {
+            connection.setAutoCommit(false);
+
+            removeScheduleItemCascade(connection, scheduleItem);
+
+            connection.commit();
         } catch (SQLException e) {
             LOGGER.severe("Failed to remove schedule item: " + e.getMessage());
             throw new IllegalStateException("Failed to remove schedule item", e);
@@ -173,5 +171,12 @@ public class SqliteScheduleItemRepository implements ScheduleItemRepository {
             throw new IllegalStateException("Failed to retrieve schedule items by account id", e);
         }
         return scheduleItems;
+    }
+
+    private void removeScheduleItemCascade(Connection connection, ScheduleItem scheduleItem) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement(QRY_DELETE_SCHEDULE_ITEM)) {
+            statement.setString(1, scheduleItem.getScheduleId().toString());
+            statement.executeUpdate();
+        }
     }
 }

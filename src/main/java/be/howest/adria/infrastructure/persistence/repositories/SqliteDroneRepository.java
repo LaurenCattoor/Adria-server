@@ -22,6 +22,7 @@ public class SqliteDroneRepository implements DroneRepository {
     private static final Logger LOGGER = Logger.getLogger(SqliteDroneRepository.class.getName());
     private static SqliteDroneRepository instance;
     private final ResultSetMapper<Drone> droneMapper;
+
     private static final String QRY_BY_ID = """
             SELECT `drone_id`, `amount_of_flights`, `max_capacity`, `condition`, `status`
             FROM `drones`

@@ -25,11 +25,13 @@ public class SqliteAccountRepository implements AccountRepository {
     private static final String QRY_INSERT_ACCOUNT = """ 
             INSERT INTO accounts (adria_id, account_name) VALUES (?, ?);
             """;
+
     private static final String QRY_SELECT_ACCOUNT_BY_ID = """
             SELECT adria_id, account_name
             FROM accounts
             WHERE adria_id = ?;
             """;
+
     private static final String QRY_DELETE_ACCOUNT_BY_ID = """
             DELETE FROM accounts WHERE adria_id = ?;
             """;
