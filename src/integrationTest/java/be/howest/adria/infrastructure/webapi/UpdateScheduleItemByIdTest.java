@@ -5,6 +5,7 @@ import be.howest.adria.shared.TestModels;
 import be.howest.adria.shared.WebApiTestUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.net.http.HttpResponse;
@@ -24,6 +25,7 @@ class UpdateScheduleItemByIdTest {
     }
 
     @Test
+    @Disabled("Pipeline lacks push-notification credentials.")
     void updateScheduleItemById() {
         String scheduleItemBody = TestModels.createScheduleItemBody(ACCOUNT_ID);
         HttpResponse<String> createResponse = TestExampleRequests.createScheduleItem(ACCOUNT_ID, scheduleItemBody);
@@ -35,6 +37,7 @@ class UpdateScheduleItemByIdTest {
     }
 
     @Test
+    @Disabled("Pipeline lacks push-notification credentials.")
     void updateScheduleItemByIdNoAccount() {
         String wrongId = UUID.randomUUID().toString();
         String scheduleItemBody = TestModels.createScheduleItemBody(wrongId);
