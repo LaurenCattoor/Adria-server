@@ -20,6 +20,6 @@ public class ScheduleItemsByAccountIdController implements Controller<Request> {
     }
 
     private ScheduleItemsByAccountIdInput convertToUseCaseInput(Request request) {
-        return new ScheduleItemsByAccountIdInput(UUID.fromString(request.pathParam("adria_id")));
+        return new ScheduleItemsByAccountIdInput(UUID.fromString(request.pathParam("adriaId")));
     }
 }

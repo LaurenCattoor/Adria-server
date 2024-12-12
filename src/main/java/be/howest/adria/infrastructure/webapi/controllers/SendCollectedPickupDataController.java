@@ -23,7 +23,7 @@ public class SendCollectedPickupDataController implements Controller<Request> {
     }
 
     private SendCollectedPickupDataInput convertToUseCaseInput(Request request) {
-        UUID droneId = UUID.fromString(request.pathParam("drone_id"));
+        UUID droneId = UUID.fromString(request.pathParam("droneId"));
         float weight = request.body().getFloat("weight");
         DroneStatus droneStatus = DroneStatus.fromString(request.body().getString("status"));
         JsonObject locationObject = request.body().getJsonObject("location");

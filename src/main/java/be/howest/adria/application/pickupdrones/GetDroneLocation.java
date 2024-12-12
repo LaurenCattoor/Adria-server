@@ -21,6 +21,9 @@ public class GetDroneLocation implements UseCase<GetDroneLocationInput> {
         Drone drone = droneRepository.byId(input.droneId)
                 .orElseThrow(() -> new IllegalArgumentException("Drone not found"));
 
+        if (drone.getCurrentLocation() == null)
+            throw new IllegalStateException("Current drone's location is not available at the moment.");
+
         outputPort.present(new GetDroneLocationOutput(drone.getCurrentLocation()));
     }
 }

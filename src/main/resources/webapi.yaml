@@ -70,8 +70,7 @@ paths:
 
   # Make sure to create schema components for the response and request body
 
-
-  /api/drones/{drone_id}/state:
+  /api/drones/{droneId}/state:
     post:
       summary: Drone sends its current state
       description: Every couple of seconds (predefined), a drone sends its state to the server, where it is updated.
@@ -79,7 +78,7 @@ paths:
       tags:
         - Drone state
       parameters:
-        - name: drone_id
+        - name: droneId
           in: path
           required: true
           schema:
@@ -97,22 +96,30 @@ paths:
                     latitude:
                       type: number
                       format: double
-                      example: "52.6963"
+                      description: Latitude coordinate
+                      example: 79.1960
                     longitude:
                       type: number
                       format: double
+                      description: Longitude coordinate
+                      example: 32.1537
                     height:
                       type: number
                       format: double
+                      description: Height coordinate
+                      example: 15.7
                 status:
                   type: string
                   description: Current status of the drone (arrived, busy, ...)
+                  example: "AVAILABLE"
 
       responses:
         "204":
           description: Status updated successfully
+        "404":
+          description: Invalid input
 
-  /api/drones/{drone_id}/pickup/completed:
+  /api/drones/{droneId}/pickup/completed:
     post:
       summary: Drone sends the data of the collected pickup
       description: When a drone completes a pickup, it sends data about its current state to the server.
@@ -120,7 +127,7 @@ paths:
       tags:
         - Pickup Data
       parameters:
-        - name: drone_id
+        - name: droneId
           in: path
           required: true
           schema:
@@ -164,10 +171,13 @@ paths:
       responses:
         "204":
           description: Pickup status updated successfully
+        "400":
+          description: Invalid input or missing required fields
+        "404":
+          description: Invalid input
 
 
-
-  /api/users/{adria_id}/schedules/create:
+  /api/users/{adriaId}/schedules/create:
     post:
       summary: Create a new schedule
       description: Creates a new schedule for the specified user
@@ -175,7 +185,7 @@ paths:
       tags:
         - Create Schedule
       parameters:
-        - name: adria_id
+        - name: adriaId
           in: path
           required: true
           schema:
@@ -212,7 +222,7 @@ paths:
                       type: number
                       format: int
                       description: Time when drone should pick up the trash in specific format (seconds since midnight)
-                      example: "16555"
+                      example: 16555
       responses:
         "201":
           description: Schedule created successfully
@@ -226,10 +236,12 @@ paths:
                     example: "Your schedule was created successfully!"
         "400":
           description: Invalid input or missing required fields
+        "404":
+          description: Invalid input
         "500":
           description: Internal server error
 
-  /api/users/{adria_id}/schedules/{schedule_id}/update:
+  /api/users/{adriaId}/schedules/{scheduleId}/update:
     post:
       summary: Update an existing schedule
       description: Updates an existing schedule for the specified user
@@ -237,12 +249,12 @@ paths:
       tags:
         - Update Schedule
       parameters:
-        - name: adria_id
+        - name: adriaId
           in: path
           required: true
           schema:
             type: string
-        - name: schedule_id
+        - name: scheduleId
           in: path
           required: true
           schema:
@@ -255,10 +267,6 @@ paths:
             schema:
               type: object
               properties:
-                adriaId:
-                  type: string
-                  description: Unique identifier for the user
-                  example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
                 disabled:
                   type: boolean
                   description: Disabled (e.g., true, false)
@@ -276,10 +284,12 @@ paths:
                     example: "Your schedule was updated successfully!"
         "400":
           description: Invalid input or missing required fields
+        "404":
+          description: Invalid input
         "500":
           description: Internal server error
 
-  /api/users/{adria_id}/schedules:
+  /api/users/{adriaId}/schedules:
     get:
       summary: Request a list of all schedules for a specified user
       description: Returns an array of objects representing a schedule.
@@ -287,7 +297,7 @@ paths:
       tags:
         - Get all schedules
       parameters:
-        - name: adria_id
+        - name: adriaId
           in: path
           required: true
           schema:
@@ -338,8 +348,10 @@ paths:
                           type: string
                           description: Month name
                           example: "april"
+        "404":
+          description: Invalid input
 
-  /api/{adria_id}/drones:
+  /api/{adriaId}/drones:
     get:
       summary: Request a list of all drones
       description: Returns an array of objects representing all drones.
@@ -347,7 +359,7 @@ paths:
       tags:
         - Get all drones
       parameters:
-        - name: adria_id
+        - name: adriaId
           in: path
           required: true
           schema:
@@ -399,7 +411,7 @@ paths:
                           description: Height of the drone's location
                           example: 40.7128
 
-  /api/users/{adria_id}/pickup/cancel:
+  /api/users/{adriaId}/pickup/cancel:
     post:
       summary: Cancel next pickup
       description: Cancels the next pickup.
@@ -407,7 +419,7 @@ paths:
       tags:
         - Cancel pickup
       parameters:
-        - name: adria_id
+        - name: adriaId
           in: path
           required: true
           schema:
@@ -425,9 +437,10 @@ paths:
                     example: "Your pickup was cancelled successfully!"
         "400":
           description: Invalid input or missing required fields
+        "404":
+          description: Invalid input
         "500":
           description: Internal server error
-
 
   /api/request-pickup:
     post:
@@ -485,10 +498,12 @@ paths:
                     example: "Your pickup was requested successfully!"
         "400":
           description: Invalid input or missing required fields
+        "404":
+          description: Invalid input
         "500":
           description: Internal server error
 
-  /api/users/{adria_id}/pickups:
+  /api/users/{adriaId}/pickups:
     get:
       summary: Request a list of all pickups for a specified user
       description: Returns an array of objects representing pickups.
@@ -496,7 +511,7 @@ paths:
       tags:
         - Get all pickups
       parameters:
-        - name: adria_id
+        - name: adriaId
           in: path
           required: true
           schema:
@@ -554,8 +569,10 @@ paths:
                       type: string
                       description: Type of trash collected at the pickup point
                       example: "HAZARDOUS"
+        "404":
+          description: Invalid input
 
-  /api/users/{adria_id}/pickup/locations:
+  /api/users/{adriaId}/pickup/locations:
     post:
       summary: Create a new pickup point
       description: Creates a new pickup point for the specified user
@@ -563,7 +580,7 @@ paths:
       tags:
         - Create Pickup Point
       parameters:
-        - name: adria_id
+        - name: adriaId
           in: path
           required: true
           schema:
@@ -613,10 +630,12 @@ paths:
                     example: "Your pickup point was created successfully!"
         "400":
           description: Invalid input or missing required fields
+        "404":
+          description: Invalid input
         "500":
           description: Internal server error
 
-  /api/drones/{drone_id}/location/{adria_id}:
+  /api/drones/{droneId}/location/{adriaId}:
     get:
       summary: Request the location of a drone
       description: Returns a object representing the current location of the drone.
@@ -624,12 +643,12 @@ paths:
       tags:
         - Get Drone Location
       parameters:
-        - name: drone_id
+        - name: droneId
           in: path
           required: true
           schema:
             type: string
-        - name: adria_id
+        - name: adriaId
           in: path
           required: true
           schema:

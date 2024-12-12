@@ -22,7 +22,7 @@ public class CreatePickupPointController implements Controller<Request> {
     }
 
     private CreatePickupPointInput convertToUseCaseInput(Request request) {
-        UUID adriaId = UUID.fromString(request.pathParam("adria_id"));
+        UUID adriaId = UUID.fromString(request.pathParam("adriaId"));
         String locationName = request.body().getString("locationName");
 
         JsonObject locationObject = request.body().getJsonObject("location");

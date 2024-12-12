@@ -14,15 +14,14 @@ public class UpdateScheduleItemByIdController implements Controller<Request> {
         this.updateScheduleItemByIdInputUseCase = updateScheduleItemByIdInputUseCase;
     }
 
-
     @Override
     public void handle(Request request) {
         updateScheduleItemByIdInputUseCase.execute(convertToUseCaseInput(request));
     }
 
     private UpdateScheduleItemByIdInput convertToUseCaseInput(Request request) {
-        UUID adriaId = UUID.fromString(request.pathParam("adria_id"));
-        UUID scheduleId = UUID.fromString(request.pathParam("schedule_id"));
+        UUID adriaId = UUID.fromString(request.pathParam("adriaId"));
+        UUID scheduleId = UUID.fromString(request.pathParam("scheduleId"));
         Boolean disabled = request.body().getBoolean("disabled");
         return new UpdateScheduleItemByIdInput(adriaId, scheduleId, disabled);
     }

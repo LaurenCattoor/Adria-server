@@ -20,7 +20,7 @@ public class CancelPickupController implements Controller<Request> {
     }
 
     private CancelPickupInput convertToUseCaseInput(Request request) {
-        UUID adriaId = UUID.fromString(request.pathParam("adria_id"));
+        UUID adriaId = UUID.fromString(request.pathParam("adriaId"));
 
         return new CancelPickupInput(adriaId);
     }

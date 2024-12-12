@@ -24,7 +24,7 @@ public class CreateScheduleItemController implements Controller<Request> {
     }
 
     private CreateScheduleItemInput convertToUseCaseInput(Request request) {
-        UUID adriaId = UUID.fromString(request.pathParam("adria_id"));
+        UUID adriaId = UUID.fromString(request.pathParam("adriaId"));
         TrashType trashType = TrashType.fromString(request.body().getString("trashType"));
         ScheduleFrequency frequency = ScheduleFrequency.fromString(request.body().getString("frequency"));
 

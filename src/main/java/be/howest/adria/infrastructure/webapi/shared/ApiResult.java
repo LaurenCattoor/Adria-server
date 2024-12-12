@@ -50,5 +50,4 @@ public class ApiResult {
 
     private ApiResult() {
     }
-
 }
