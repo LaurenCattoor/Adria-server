@@ -83,4 +83,22 @@ public class Pickup {
                 ", trashType=" + trashType +
                 '}';
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Pickup pickup = (Pickup) obj;
+        return pickupId.equals(pickup.pickupId);
+    }
+
+    @Override
+    public int hashCode() {
+        return pickupId.hashCode();
+    }
 }

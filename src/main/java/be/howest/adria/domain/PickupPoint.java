@@ -21,4 +21,22 @@ public record PickupPoint(UUID pickupPointId, UUID accountId, String name, Locat
                 ", location=" + location +
                 '}';
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        PickupPoint pickupPoint = (PickupPoint) obj;
+        return pickupPointId.equals(pickupPoint.pickupPointId);
+    }
+
+    @Override
+    public int hashCode() {
+        return pickupPointId.hashCode();
+    }
 }

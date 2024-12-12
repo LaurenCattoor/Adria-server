@@ -1,5 +1,6 @@
 package be.howest.adria.domain;
 
+import java.util.Objects;
 import java.util.UUID;
 
 public class Drone {
@@ -96,5 +97,24 @@ public class Drone {
                 ", status=" + status +
                 ", condition=" + condition +
                 '}';
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Drone drone = (Drone) obj;
+        return Float.compare(drone.maxCapacity, maxCapacity) == 0 &&
+                Float.compare(drone.currentWeight, currentWeight) == 0 &&
+                Float.compare(drone.condition, condition) == 0 &&
+                droneId.equals(drone.droneId) &&
+                amountOfFlights == drone.amountOfFlights &&
+                Objects.equals(currentLocation, drone.currentLocation) &&
+                status == drone.status;
+    }
+
+    @Override
+    public int hashCode() {
+        return droneId.hashCode();
     }
 }

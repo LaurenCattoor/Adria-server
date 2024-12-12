@@ -93,4 +93,22 @@ public class ScheduleItem {
                 ", disabled=" + disabled +
                 '}';
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        ScheduleItem scheduleItem = (ScheduleItem) obj;
+        return scheduleId.equals(scheduleItem.scheduleId);
+    }
+
+    @Override
+    public int hashCode() {
+        return scheduleId.hashCode();
+    }
 }
