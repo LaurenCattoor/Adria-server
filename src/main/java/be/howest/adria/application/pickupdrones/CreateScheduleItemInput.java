@@ -17,7 +17,7 @@ public class CreateScheduleItemInput {
     public final boolean disabled;
 
     public CreateScheduleItemInput(UUID adriaId, TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate) {
-        this(UUID.randomUUID(), adriaId, trashType, frequency, scheduleDate, new Date(), false);
+        this(UUID.randomUUID(), adriaId, trashType, frequency, scheduleDate, new Date(scheduleDate.scheduleTime()), false);
     }
 
     public CreateScheduleItemInput(UUID scheduleId,UUID adriaId, TrashType trashType, ScheduleFrequency frequency, ScheduleDate scheduleDate, Date lastScheduleDate, boolean disabled) {

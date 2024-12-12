@@ -1,8 +1,10 @@
 package be.howest.adria.main.factories;
 
+import be.howest.adria.application.contracts.EventNotifier;
 import be.howest.adria.application.contracts.repositories.*;
 import be.howest.adria.application.pickupdrones.*;
 import be.howest.adria.infrastructure.persistence.repositories.*;
+import be.howest.adria.infrastructure.pushnotifications.server.PushServer;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.controllers.*;
 import be.howest.adria.infrastructure.webapi.presenters.*;
@@ -17,6 +19,7 @@ public class WebApiControllerFactory {
     private final PickupRepository pickupRepository = SqlitePickupRepository.instance();
     private final AccountRepository accountRepository = SqliteAccountRepository.instance();
     private final PickupPointRepository pickupPointRepository = SqlitePickupPointRepository.instance();
+    private final EventNotifier eventNotifier = PushServer.instance();
 
     public static WebApiControllerFactory instance() {
         return instance;
@@ -104,7 +107,7 @@ public class WebApiControllerFactory {
     private RequestPickupController createRequestPickupController(RoutingContext ctx) {
         RequestPickupResponseHandler responseHandler = new RequestPickupResponseHandler(ctx);
         RequestPickupPresenter presenter = new RequestPickupPresenter(responseHandler);
-        RequestPickup useCase = new RequestPickup(accountRepository, pickupRepository, droneRepository, presenter);
+        RequestPickup useCase = new RequestPickup(accountRepository, pickupRepository, droneRepository, presenter, eventNotifier);
 
         return new RequestPickupController(useCase);
     }
