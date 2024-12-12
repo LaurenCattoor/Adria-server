@@ -44,7 +44,7 @@ public class WebApiControllerFactory {
             case "getDroneLocation":
                 return createGetDroneLocationController(ctx);
             case "createPickupPoint":
-                return createCreatePickupPointController();
+                return createCreatePickupPointController(ctx);
             case "getPickups":
                 return createGetPickupsByAccountIdController(ctx);
             case "cancelPickup":
@@ -109,8 +109,11 @@ public class WebApiControllerFactory {
         return new RequestPickupController(useCase);
     }
 
-    private CreatePickupPointController createCreatePickupPointController() {
-        CreatePickupPoint useCase = new CreatePickupPoint(pickupPointRepository);
+    private CreatePickupPointController createCreatePickupPointController(RoutingContext ctx) {
+        CreatePickupPointResponseHandler responseHandler = new CreatePickupPointResponseHandler(ctx);
+        CreatePickupPointPresenter presenter = new CreatePickupPointPresenter(responseHandler);
+        CreatePickupPoint useCase = new CreatePickupPoint(pickupPointRepository, presenter);
+
         return new CreatePickupPointController(useCase);
     }
 
