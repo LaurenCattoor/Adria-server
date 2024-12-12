@@ -11,4 +11,12 @@ public record ScheduleDate(DayOfTheWeek scheduleDay, long scheduleTime) {
                 json.getLong("scheduleTime")
         );
     }
+
+    @Override
+    public String toString() {
+        return "ScheduleDate{" +
+                "scheduleDay=" + scheduleDay +
+                ", scheduleTime=" + scheduleTime +
+                '}';
+    }
 }

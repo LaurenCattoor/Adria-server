@@ -243,9 +243,7 @@ class PickupManagementTests {
         CancelPickupInput input = new CancelPickupInput(account.getAccountId());
 
         // Assert
-        assertThrows(NoSuchElementException.class, () -> {
-            cancelPickupUseCase.execute(input);
-        });
+        assertThrows(NoSuchElementException.class, () -> cancelPickupUseCase.execute(input));
     }
 
     @Test

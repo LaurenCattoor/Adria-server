@@ -28,4 +28,11 @@ public class Account {
         return name;
     }
 
+    @Override
+    public String toString() {
+        return "Account{" +
+                "accountId=" + accountId +
+                ", name='" + name + '\'' +
+                '}';
+    }
 }

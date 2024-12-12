@@ -20,4 +20,13 @@ public record Location(double latitude, double longitude, double height) {
                 json.getDouble("height")
         );
     }
+
+    @Override
+    public String toString() {
+        return "Location{" +
+                "latitude=" + latitude +
+                ", longitude=" + longitude +
+                ", height=" + height +
+                '}';
+    }
 }

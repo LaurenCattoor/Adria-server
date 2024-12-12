@@ -80,4 +80,17 @@ public class ScheduleItem {
     public void setDisabled(boolean disabled) {
         this.disabled = disabled;
     }
+
+    @Override
+    public String toString() {
+        return "ScheduleItem{" +
+                "scheduleId=" + scheduleId +
+                ", accountId=" + accountId +
+                ", trashType=" + trashType +
+                ", frequency=" + frequency +
+                ", scheduleDate=" + scheduleDate +
+                ", lastScheduleDate=" + lastScheduleDate +
+                ", disabled=" + disabled +
+                '}';
+    }
 }

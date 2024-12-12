@@ -70,4 +70,17 @@ public class Pickup {
     public void setPickupTime(Date pickupTime){
         this.pickupTime = pickupTime;
     }
+
+    @Override
+    public String toString() {
+        return "Pickup{" +
+                "pickupId=" + pickupId +
+                ", accountId=" + accountId +
+                ", droneId=" + droneId +
+                ", pickupTime=" + pickupTime +
+                ", pickupLocation=" + pickupLocation +
+                ", pickupStatus=" + pickupStatus +
+                ", trashType=" + trashType +
+                '}';
+    }
 }

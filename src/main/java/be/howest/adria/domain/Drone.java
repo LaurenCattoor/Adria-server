@@ -84,4 +84,17 @@ public class Drone {
     public boolean isAvailable() {
         return status.equals(DroneStatus.AVAILABLE);
     }
+
+    @Override
+    public String toString() {
+        return "Drone{" +
+                "droneId=" + droneId +
+                ", amountOfFlights=" + amountOfFlights +
+                ", maxCapacity=" + maxCapacity +
+                ", currentWeight=" + currentWeight +
+                ", currentLocation=" + currentLocation +
+                ", status=" + status +
+                ", condition=" + condition +
+                '}';
+    }
 }
