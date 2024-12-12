@@ -1,11 +1,11 @@
 package be.howest.adria.application;
 
 import be.howest.adria.application.pickupdrones.*;
-import be.howest.adria.application.shared.MockDroneRepository;
-import be.howest.adria.application.shared.MockGetDroneLocationOutputPort;
 import be.howest.adria.domain.Drone;
 import be.howest.adria.domain.DroneStatus;
 import be.howest.adria.domain.Location;
+import be.howest.adria.shared.MockDroneRepository;
+import be.howest.adria.shared.outputs.MockGetDroneLocationOutputPort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -14,7 +14,7 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-class DroneUseCasesTest {
+class DroneOperationsTests {
     private MockDroneRepository mockDroneRepository;
     private UpdateDroneLocation updateDroneLocationUseCase;
     private GetDroneLocation getDroneLocationUseCase;

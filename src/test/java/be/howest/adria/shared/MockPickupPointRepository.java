@@ -1,4 +1,4 @@
-package be.howest.adria.application.shared;
+package be.howest.adria.shared;
 
 import be.howest.adria.application.contracts.repositories.PickupPointRepository;
 import be.howest.adria.domain.PickupPoint;

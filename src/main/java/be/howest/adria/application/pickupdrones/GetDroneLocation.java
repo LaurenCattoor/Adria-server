@@ -5,8 +5,6 @@ import be.howest.adria.application.contracts.usecases.OutputPort;
 import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.domain.Drone;
 
-import java.util.Optional;
-
 public class GetDroneLocation implements UseCase<GetDroneLocationInput> {
     private final DroneRepository droneRepository;
     private final OutputPort<GetDroneLocationOutput> outputPort;

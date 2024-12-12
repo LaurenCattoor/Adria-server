@@ -1,7 +1,5 @@
 package be.howest.adria.infrastructure.pushnotifications;
 
-import java.security.KeyPair;
-
 import be.howest.adria.infrastructure.pushnotifications.database.SubscriptionDb;
 import be.howest.adria.infrastructure.pushnotifications.database.SubscriptionDbImpl;
 import be.howest.adria.infrastructure.pushnotifications.server.PushServer;
@@ -10,7 +8,7 @@ import be.howest.adria.infrastructure.shared.utils.Config;
 import nl.martijndwars.webpush.PushService;
 
 import java.io.IOException;
-import java.nio.file.*;
+import java.security.KeyPair;
 
 public class PushNotificationModule {
 
@@ -22,11 +20,12 @@ public class PushNotificationModule {
                 .setPublicKey(vapidKeys.getPublic())
                 .setPrivateKey(vapidKeys.getPrivate());
 
-        SubscriptionDb subscriptionDb = 
-            new SubscriptionDbImpl(config.readSetting("pushnotifications.subscriptions.db.path"));
+        SubscriptionDb subscriptionDb =
+                new SubscriptionDbImpl(config.readSetting("pushnotifications.subscriptions.db.path"));
 
         PushServer.initialize(pushService, subscriptionDb);
     }
 
-    private PushNotificationModule() {}
+    private PushNotificationModule() {
+    }
 }

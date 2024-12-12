@@ -15,12 +15,12 @@ import static be.howest.adria.shared.TestConstants.API_URL_HEALTH_CHECK;
 
 class CreateScheduleItemTest {
     @BeforeEach
-    void setUp(){
+    void setUp() {
         WebApiTestUtils.waitForServer(API_URL_HEALTH_CHECK);
     }
 
     @AfterEach
-    void tearDown(){
+    void tearDown() {
         WebApiTestUtils.tearDownWebApi();
     }
 
@@ -31,12 +31,11 @@ class CreateScheduleItemTest {
         WebApiTestUtils.assertNoContent(response);
     }
 
-   @Test
-   void createScheduleItemNoAccount(){
+    @Test
+    void createScheduleItemNoAccount() {
         String wrongId = UUID.randomUUID().toString();
         String scheduleItemBody = TestModels.createScheduleItemBody(wrongId);
         HttpResponse<String> response = TestExampleRequests.createScheduleItem(wrongId, scheduleItemBody);
         WebApiTestUtils.assertNotFound(response);
-   }
-
+    }
 }

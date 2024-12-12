@@ -3,7 +3,6 @@ package be.howest.adria.application.pickupdrones;
 import be.howest.adria.application.contracts.repositories.DroneRepository;
 import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.domain.Drone;
-import be.howest.adria.domain.Location;
 
 import java.util.NoSuchElementException;
 

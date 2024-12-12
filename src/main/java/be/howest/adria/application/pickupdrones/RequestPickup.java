@@ -12,7 +12,6 @@ import be.howest.adria.domain.PickupStatus;
 
 import java.security.SecureRandom;
 import java.util.NoSuchElementException;
-import java.util.Optional;
 import java.util.Random;
 import java.util.UUID;
 

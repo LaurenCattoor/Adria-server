@@ -1,8 +1,13 @@
 package be.howest.adria.application;
 
 import be.howest.adria.application.pickupdrones.*;
-import be.howest.adria.application.shared.*;
 import be.howest.adria.domain.*;
+import be.howest.adria.shared.MockAccountRepository;
+import be.howest.adria.shared.MockDroneRepository;
+import be.howest.adria.shared.MockPickupRepository;
+import be.howest.adria.shared.outputs.MockCancelPickupOutputPort;
+import be.howest.adria.shared.outputs.MockGetPickupsByAccountIdOutputPort;
+import be.howest.adria.shared.outputs.MockRequestPickupOutputPort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -12,20 +17,20 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-class PickupsRepositoryTest {
-    private MockDroneRepository mockDroneRepository;
+class PickupManagementTests {
     private MockAccountRepository mockAccountRepository;
     private MockPickupRepository mockPickupRepository;
+    private MockDroneRepository mockDroneRepository;
 
     private RequestPickup requestPickupUseCase;
-    private GetPickupsByAccountId getPickupsByAccountIdUseCase;
     private CancelPickup cancelPickupUseCase;
+    private GetPickupsByAccountId getPickupsByAccountIdUseCase;
 
     @BeforeEach
     void setUp() {
-        mockDroneRepository = new MockDroneRepository();
         mockAccountRepository = new MockAccountRepository();
         mockPickupRepository = new MockPickupRepository();
+        mockDroneRepository = new MockDroneRepository();
 
         requestPickupUseCase = new RequestPickup(
                 mockAccountRepository,
@@ -33,22 +38,20 @@ class PickupsRepositoryTest {
                 mockDroneRepository,
                 new MockRequestPickupOutputPort()
         );
-
-        getPickupsByAccountIdUseCase = new GetPickupsByAccountId(
-                mockAccountRepository,
-                mockPickupRepository,
-                new MockGetPickupsByAccountIdOutputPort()
-        );
-
         cancelPickupUseCase = new CancelPickup(
                 mockAccountRepository,
                 mockPickupRepository,
                 new MockCancelPickupOutputPort()
         );
+        getPickupsByAccountIdUseCase = new GetPickupsByAccountId(
+                mockAccountRepository,
+                mockPickupRepository,
+                new MockGetPickupsByAccountIdOutputPort()
+        );
     }
 
     @Test
-    void testRequestPickup() {
+    void testRequestPickup_success() {
         // Arrange
         UUID accountId1 = UUID.randomUUID();
         UUID accountId2 = UUID.randomUUID();
@@ -130,7 +133,7 @@ class PickupsRepositoryTest {
 
 
     @Test
-    void testGetPickupsByAccountId() {
+    void testGetPickupsByAccountId_success() {
         // Arrange
         UUID accountId = UUID.randomUUID();
         Account account = Account.create(accountId, "Jurre");

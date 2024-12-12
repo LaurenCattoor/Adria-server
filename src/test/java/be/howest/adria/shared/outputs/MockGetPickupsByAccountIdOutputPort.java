@@ -1,4 +1,4 @@
-package be.howest.adria.application.shared;
+package be.howest.adria.shared.outputs;
 
 import be.howest.adria.application.contracts.usecases.OutputPort;
 import be.howest.adria.application.pickupdrones.GetPickupsByAccountIdOutput;

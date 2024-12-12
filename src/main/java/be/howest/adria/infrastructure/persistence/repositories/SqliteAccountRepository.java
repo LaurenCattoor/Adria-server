@@ -2,7 +2,6 @@ package be.howest.adria.infrastructure.persistence.repositories;
 
 import be.howest.adria.application.contracts.repositories.AccountRepository;
 import be.howest.adria.domain.Account;
-import be.howest.adria.domain.Drone;
 import be.howest.adria.infrastructure.persistence.repositories.mappers.ResultSetMapper;
 import be.howest.adria.infrastructure.persistence.shared.utils.JdbcConnection;
 
@@ -14,7 +13,6 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-
 
 public class SqliteAccountRepository implements AccountRepository {
     private static final Logger LOGGER = Logger.getLogger(SqliteAccountRepository.class.getName());
