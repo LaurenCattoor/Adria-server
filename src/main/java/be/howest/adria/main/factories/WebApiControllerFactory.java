@@ -34,7 +34,7 @@ public class WebApiControllerFactory {
             case "createSchedule":
                 return createCreateScheduleItemController(ctx);
             case "updateSchedule":
-                return createUpdateScheduleItemByIdInputController();
+                return createUpdateScheduleItemByIdInputController(ctx);
             case "requestPickup":
                 return createRequestPickupController(ctx);
             case "sendState":
@@ -85,8 +85,11 @@ public class WebApiControllerFactory {
         return new GetAllAssignedToPickUpDronesController(useCase);
     }
 
-    private UpdateScheduleItemByIdController createUpdateScheduleItemByIdInputController() {
-        UpdateScheduleItemById useCase = new UpdateScheduleItemById(scheduleItemRepository, accountRepository);
+    private UpdateScheduleItemByIdController createUpdateScheduleItemByIdInputController(RoutingContext ctx) {
+        UpdateScheduleItemByIdResponseHandler responseHandler = new UpdateScheduleItemByIdResponseHandler(ctx);
+        UpdateScheduleItemByIdPresenter outPort = new UpdateScheduleItemByIdPresenter(responseHandler);
+        UpdateScheduleItemById useCase = new UpdateScheduleItemById(scheduleItemRepository, accountRepository, outPort);
+
         return new UpdateScheduleItemByIdController(useCase);
     }
 
