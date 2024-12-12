@@ -198,10 +198,6 @@ paths:
             schema:
               type: object
               properties:
-                adriaId:
-                  type: string
-                  description: Unique identifier for the user
-                  example: "4c7d7849-d8f2-4669-b785-58d53f869ddf"
                 trashType:
                   type: string
                   description: Type of trash to be collected (e.g., RECYCLABLE, HAZARDOUS, etc.)

@@ -32,7 +32,7 @@ public class WebApiControllerFactory {
             case "scheduleItemsByUserId":
                 return createScheduleItemsByUserIdController(ctx);
             case "createSchedule":
-                return createCreateScheduleItemController();
+                return createCreateScheduleItemController(ctx);
             case "updateSchedule":
                 return createUpdateScheduleItemByIdInputController();
             case "requestPickup":
@@ -69,8 +69,11 @@ public class WebApiControllerFactory {
         return new ScheduleItemsByAccountIdController(useCase);
     }
 
-    private CreateScheduleItemController createCreateScheduleItemController() {
-        CreateScheduleItem useCase = new CreateScheduleItem(scheduleItemRepository, accountRepository);
+    private CreateScheduleItemController createCreateScheduleItemController(RoutingContext ctx) {
+        CreateScheduleItemResponseHandler responseHandler = new CreateScheduleItemResponseHandler(ctx);
+        CreateScheduleItemPresenter outPort = new CreateScheduleItemPresenter(responseHandler);
+        CreateScheduleItem useCase = new CreateScheduleItem(scheduleItemRepository, accountRepository, outPort);
+
         return new CreateScheduleItemController(useCase);
     }
 
