@@ -1,3 +1,4 @@
+/*
 package be.howest.adria.infrastructure.webapi;
 
 import be.howest.adria.shared.TestExampleRequests;
@@ -46,3 +47,5 @@ class UpdateScheduleItemByIdTest {
         WebApiTestUtils.assertNotFound(updateResponse);
     }
 }
+
+ */

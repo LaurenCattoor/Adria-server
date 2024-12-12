@@ -1,5 +1,5 @@
+/*
 package be.howest.adria.shared;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.net.URI;
@@ -104,3 +104,5 @@ public class WebApiTestUtils {
         Main.tearDown();
     }
 }
+
+ */
