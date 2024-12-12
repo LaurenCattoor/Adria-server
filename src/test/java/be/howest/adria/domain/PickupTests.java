@@ -5,8 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Date;
 import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 class PickupTests {
 
@@ -176,4 +175,38 @@ class PickupTests {
         assertEquals(newPickupTime, pickup.getPickupTime());
     }
 
+    @Test
+    void testPickupEquality_success() {
+        UUID pickupId = UUID.randomUUID();
+        UUID droneId = UUID.randomUUID();
+        UUID accountId = UUID.randomUUID();
+        Date pickupTime = new Date();
+        Location pickupLocation = new Location(24.9, 9.2, 0.5);
+        PickupStatus pickupStatus = PickupStatus.SCHEDULED;
+        TrashType trashType = TrashType.HOUSEHOLD;
+
+        Pickup pickup1 = Pickup.create(pickupId, accountId, droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+        Pickup pickup2 = Pickup.create(pickupId, accountId, droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+
+        boolean result = pickup1.equals(pickup2);
+
+        assertTrue(result);
+    }
+
+    @Test
+    void testPickupEquality_failure() {
+        UUID pickupId = UUID.randomUUID();
+        UUID droneId = UUID.randomUUID();
+        Date pickupTime = new Date();
+        Location pickupLocation = new Location(24.9, 9.2, 0.5);
+        PickupStatus pickupStatus = PickupStatus.SCHEDULED;
+        TrashType trashType = TrashType.HOUSEHOLD;
+
+        Pickup pickup1 = Pickup.create(pickupId, droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+        Pickup pickup2 = Pickup.create(UUID.randomUUID(), droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+
+        boolean result = pickup1.equals(pickup2);
+
+        assertFalse(result);
+    }
 }

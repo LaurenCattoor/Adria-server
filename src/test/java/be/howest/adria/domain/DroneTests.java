@@ -121,4 +121,22 @@ class DroneTests {
 
         assertEquals(56.16f, drone.getCondition());
     }
+
+    @Test
+    void testDroneEquality_success(){
+        UUID droneId = UUID.randomUUID();
+        Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+        Drone drone1 = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+
+        assertEquals(drone, drone1);
+    }
+
+    @Test
+    void testDroneEquality_failure(){
+        UUID droneId = UUID.randomUUID();
+        Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+        Drone drone1 = Drone.create(100, DroneStatus.AVAILABLE);
+
+        assertNotEquals(drone, drone1);
+    }
 }

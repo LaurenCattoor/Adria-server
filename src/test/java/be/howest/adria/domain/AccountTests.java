@@ -4,8 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 class AccountTests {
 
@@ -36,5 +35,25 @@ class AccountTests {
         Account account = Account.create(accountId, "Adria");
 
         assertEquals("Adria", account.getName());
+    }
+
+    @Test
+    void testAccountEquality_success(){
+        UUID accountId = UUID.randomUUID();
+
+        Account account = Account.create(accountId, "Adria");
+        Account account1 = Account.create(accountId, "Adria");
+
+        assertEquals(account, account1);
+    }
+
+    @Test
+    void testAccountEquality_failure(){
+        UUID accountId = UUID.randomUUID();
+
+        Account account = Account.create(accountId, "Adria");
+        Account account1 = Account.create("Adria");
+
+        assertNotEquals(account, account1);
     }
 }

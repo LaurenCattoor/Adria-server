@@ -42,4 +42,35 @@ class PickupPointTests {
         assertEquals(pickupPointId, pickupPoint.pickupPointId());
         assertEquals(new Location(24.9, 9.2, 0.5), location);
     }
+
+    @Test
+    void testPickupPointEquality_success() {
+        // Arrange
+        UUID pickupPointId = UUID.randomUUID();
+        UUID accountId = UUID.randomUUID();
+        Location location = new Location(24.9, 9.2, 0.5);
+        PickupPoint pickupPoint1 = PickupPoint.create(pickupPointId, accountId, "home", location);
+        PickupPoint pickupPoint2 = PickupPoint.create(pickupPointId, accountId, "home", location);
+
+        // Act
+        boolean result = pickupPoint1.equals(pickupPoint2);
+
+        // Assert
+        assertTrue(result);
+    }
+
+    @Test
+    void testPickupPointEquality_failure() {
+        // Arrange
+        UUID pickupPointId = UUID.randomUUID();
+        Location location = new Location(24.9, 9.2, 0.5);
+        PickupPoint pickupPoint1 = PickupPoint.create(pickupPointId, "home", location);
+        PickupPoint pickupPoint2 = PickupPoint.create(UUID.randomUUID(), "home", location);
+
+        // Act
+        boolean result = pickupPoint1.equals(pickupPoint2);
+
+        // Assert
+        assertFalse(result);
+    }
 }

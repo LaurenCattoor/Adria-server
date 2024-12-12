@@ -3,8 +3,7 @@ package be.howest.adria.domain;
 import io.vertx.core.json.JsonObject;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 class LocationTests {
     @Test
@@ -65,5 +64,21 @@ class LocationTests {
         assertEquals(24.9, location.latitude());
         assertEquals(9.2, location.longitude());
         assertEquals(0.5, location.height());
+    }
+
+    @Test
+    void testLocationEquality_success(){
+        Location location = new Location(24.9, 9.2, 0.5);
+        Location location1 = new Location(24.9, 9.2, 0.5);
+
+        assertEquals(location, location1);
+    }
+
+    @Test
+    void testLocationEquality_failure(){
+        Location location = new Location(24.9, 9.2, 0.5);
+        Location location1 = new Location(24.9, 9.2, 0.6);
+
+        assertNotEquals(location, location1);
     }
 }
