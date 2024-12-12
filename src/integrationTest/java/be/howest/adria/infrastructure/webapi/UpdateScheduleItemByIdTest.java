@@ -27,11 +27,11 @@ class UpdateScheduleItemByIdTest {
     void updateScheduleItemById() {
         String scheduleItemBody = TestModels.createScheduleItemBody(ACCOUNT_ID);
         HttpResponse<String> createResponse = TestExampleRequests.createScheduleItem(ACCOUNT_ID, scheduleItemBody);
-        WebApiTestUtils.assertNoContent(createResponse);
+        WebApiTestUtils.assertCreated(createResponse);
 
         String updatedScheduleItemBody = TestModels.createUpdatedScheduleItemBody(ACCOUNT_ID);
         HttpResponse<String> updateResponse = TestExampleRequests.updateScheduleItemById(ACCOUNT_ID, SCHEDULE_ID, updatedScheduleItemBody);
-        WebApiTestUtils.assertNoContent(updateResponse);
+        WebApiTestUtils.assertOk(updateResponse);
     }
 
     @Test

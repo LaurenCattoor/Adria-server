@@ -15,6 +15,6 @@ public class CreateScheduleItemResponseHandler implements ResponseHandler<Create
 
     @Override
     public void handle(CreateScheduleItemOutput response) {
-        ApiResult.ok(ctx, GsonConverter.toJson(response));
+        ApiResult.created(ctx, GsonConverter.toJson(response));
     }
 }

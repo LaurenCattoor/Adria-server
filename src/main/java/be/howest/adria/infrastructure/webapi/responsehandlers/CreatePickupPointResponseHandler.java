@@ -15,6 +15,6 @@ public class CreatePickupPointResponseHandler implements ResponseHandler<CreateP
 
     @Override
     public void handle(CreatePickupPointOutput response) {
-        ApiResult.ok(ctx, GsonConverter.toJson(response));
+        ApiResult.created(ctx, GsonConverter.toJson(response));
     }
 }

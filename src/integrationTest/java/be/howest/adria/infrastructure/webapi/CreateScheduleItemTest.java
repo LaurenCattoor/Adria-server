@@ -28,7 +28,7 @@ class CreateScheduleItemTest {
     void createScheduleItem() {
         String scheduleItemBody = TestModels.createScheduleItemBody(ACCOUNT_ID);
         HttpResponse<String> response = TestExampleRequests.createScheduleItem(ACCOUNT_ID, scheduleItemBody);
-        WebApiTestUtils.assertNoContent(response);
+        WebApiTestUtils.assertCreated(response);
     }
 
     @Test

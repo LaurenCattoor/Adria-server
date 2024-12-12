@@ -5,7 +5,10 @@ import be.howest.adria.domain.*;
 import be.howest.adria.shared.MockAccountRepository;
 import be.howest.adria.shared.MockPickupPointRepository;
 import be.howest.adria.shared.MockScheduleItemRepository;
+import be.howest.adria.shared.outputs.MockCreatePickupPointOutputPort;
+import be.howest.adria.shared.outputs.MockCreateScheduleItemOutputPort;
 import be.howest.adria.shared.outputs.MockScheduleItemsByAccountIdOutputPort;
+import be.howest.adria.shared.outputs.MockUpdateScheduleItemByIdOutputPort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -26,6 +29,9 @@ class PickupPointAndScheduleManagementTests {
     private ScheduleItemsByAccountId scheduleItemsByAccountIdUseCase;
 
     private final MockScheduleItemsByAccountIdOutputPort scheduleItemsByAccountIdOutputPort = new MockScheduleItemsByAccountIdOutputPort();
+    private final MockCreatePickupPointOutputPort createPickupPointOutputPort = new MockCreatePickupPointOutputPort();
+    private final MockCreateScheduleItemOutputPort createScheduleItemOutputPort = new MockCreateScheduleItemOutputPort();
+    private final MockUpdateScheduleItemByIdOutputPort updateScheduleItemByIdOutputPort = new MockUpdateScheduleItemByIdOutputPort();
 
     @BeforeEach
     void setUp() {
@@ -33,14 +39,16 @@ class PickupPointAndScheduleManagementTests {
         mockPickupPointRepository = new MockPickupPointRepository();
         mockScheduleItemRepository = new MockScheduleItemRepository();
 
-        createPickupPointUseCase = new CreatePickupPoint(mockPickupPointRepository);
+        createPickupPointUseCase = new CreatePickupPoint(mockPickupPointRepository, createPickupPointOutputPort);
         createScheduleItemUseCase = new CreateScheduleItem(
                 mockScheduleItemRepository,
-                mockAccountRepository
+                mockAccountRepository,
+                createScheduleItemOutputPort
         );
         updateScheduleItemByIdUseCase = new UpdateScheduleItemById(
                 mockScheduleItemRepository,
-                mockAccountRepository
+                mockAccountRepository,
+                updateScheduleItemByIdOutputPort
         );
         scheduleItemsByAccountIdUseCase = new ScheduleItemsByAccountId(
                 mockScheduleItemRepository,
