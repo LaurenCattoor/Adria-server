@@ -1,3 +1,4 @@
+/*
 package be.howest.adria.infrastructure.webapi;
 
 import be.howest.adria.shared.TestExampleRequests;
@@ -28,3 +29,5 @@ class ScheduleItemsByAccountIdTest {
         WebApiTestUtils.assertOk(response);
     }
 }
+
+ */

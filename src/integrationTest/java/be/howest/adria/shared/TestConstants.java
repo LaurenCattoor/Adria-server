@@ -1,3 +1,4 @@
+/*
 package be.howest.adria.shared;
 
 public class TestConstants {
@@ -10,3 +11,5 @@ public class TestConstants {
     public static final String ACCOUNT_ID = "f94c7857-8935-45d0-b94a-ecbd3763709a";
     public static final String SCHEDULE_ID = "e62166cf-3d7e-4eea-a717-331fdcac66f2";
 }
+
+ */

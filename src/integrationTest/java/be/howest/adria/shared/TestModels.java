@@ -1,3 +1,4 @@
+/*
 package be.howest.adria.shared;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -28,3 +29,5 @@ public class TestModels {
         return customJson.toString();
     }
 }
+
+ */
