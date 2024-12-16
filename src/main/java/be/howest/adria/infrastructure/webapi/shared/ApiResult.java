@@ -1,5 +1,6 @@
 package be.howest.adria.infrastructure.webapi.shared;
 
+import be.howest.adria.application.serialization.ExplicitExclusionStrategy;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import io.netty.handler.codec.http.HttpResponseStatus;
@@ -10,6 +11,7 @@ import java.time.LocalDateTime;
 
 public class ApiResult {
     private static final Gson gson = new GsonBuilder()
+            .setExclusionStrategies(new ExplicitExclusionStrategy())
             .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
             .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeAdapter())
             .create();
