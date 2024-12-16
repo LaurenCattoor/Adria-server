@@ -1,6 +1,7 @@
 package be.howest.adria.domain;
 
 public enum ScheduleFrequency {
+    ONCE,
     WEEKLY,
     BI_WEEKLY,
     TRI_WEEKLY,

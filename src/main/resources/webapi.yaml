@@ -218,7 +218,7 @@ paths:
                       type: number
                       format: int
                       description: Time when drone should pick up the trash in specific format (seconds since midnight)
-                      example: 16555
+                      example: 3624528455000
       responses:
         "201":
           description: Schedule created successfully
