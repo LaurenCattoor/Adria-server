@@ -1,7 +1,6 @@
 package be.howest.adria.infrastructure.webapi.responsehandlers;
 
 import be.howest.adria.domain.ScheduleItem;
-import be.howest.adria.infrastructure.shared.utils.GsonConverter;
 import be.howest.adria.infrastructure.webapi.shared.ApiResult;
 import be.howest.adria.infrastructure.webapi.shared.ResponseHandler;
 import io.vertx.ext.web.RoutingContext;
@@ -17,6 +16,6 @@ public class ScheduleItemsByAccountIdResponseHandler implements ResponseHandler<
 
     @Override
     public void handle(List<ScheduleItem> response) {
-        ApiResult.ok(ctx, GsonConverter.toJson(response));
+        ApiResult.ok(ctx, response);
     }
 }

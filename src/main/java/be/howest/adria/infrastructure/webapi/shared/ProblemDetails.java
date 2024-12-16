@@ -1,13 +1,9 @@
 package be.howest.adria.infrastructure.webapi.shared;
 
-import com.google.gson.annotations.Expose;
-
 public final class ProblemDetails {
     private final String type;
     private final String title;
-    @Expose
     private final int status;
-    @Expose
     private final String detail;
     private final String instance;
 

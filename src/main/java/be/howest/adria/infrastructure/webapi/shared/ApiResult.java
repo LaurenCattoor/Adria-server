@@ -10,7 +10,6 @@ import java.time.LocalDateTime;
 
 public class ApiResult {
     private static final Gson gson = new GsonBuilder()
-            .excludeFieldsWithoutExposeAnnotation()
             .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
             .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeAdapter())
             .create();
