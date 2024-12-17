@@ -88,6 +88,22 @@ class DroneOperationsTests {
     }
 
     @Test
+    void TestGetDroneLocation_currentLocationIsNull() {
+        // Arrange
+        UUID droneId = UUID.randomUUID();
+        Drone drone = Drone.create(droneId, 71, 50f, 100, DroneStatus.BUSY, 12.81f);
+        mockDroneRepository.save(drone);
+
+        GetDroneLocationInput input = new GetDroneLocationInput(
+                drone.getDroneId(),
+                UUID.randomUUID()
+        );
+
+        // Act & Assert
+        assertThrows(IllegalStateException.class, () -> getDroneLocationUseCase.execute(input));
+    }
+
+    @Test
     void testSendCollectedPickupData_success() {
         // Arrange
         UUID droneId = UUID.randomUUID();
