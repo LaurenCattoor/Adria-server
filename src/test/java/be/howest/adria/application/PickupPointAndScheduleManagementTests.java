@@ -2,6 +2,9 @@ package be.howest.adria.application;
 
 import be.howest.adria.application.pickupdrones.*;
 import be.howest.adria.domain.*;
+import be.howest.adria.domain.enums.DayOfTheWeek;
+import be.howest.adria.domain.enums.ScheduleFrequency;
+import be.howest.adria.domain.enums.TrashType;
 import be.howest.adria.shared.MockAccountRepository;
 import be.howest.adria.shared.MockPickupPointRepository;
 import be.howest.adria.shared.MockScheduleItemRepository;

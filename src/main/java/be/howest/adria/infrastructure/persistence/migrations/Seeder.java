@@ -2,6 +2,7 @@ package be.howest.adria.infrastructure.persistence.migrations;
 
 import be.howest.adria.application.contracts.repositories.*;
 import be.howest.adria.domain.*;
+import be.howest.adria.domain.enums.*;
 
 import java.security.SecureRandom;
 import java.util.Calendar;

@@ -1,4 +1,4 @@
-package be.howest.adria.domain;
+package be.howest.adria.domain.enums;
 
 public enum PickupStatus {
     SCHEDULED,

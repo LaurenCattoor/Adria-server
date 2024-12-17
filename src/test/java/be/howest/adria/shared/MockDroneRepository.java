@@ -2,7 +2,7 @@ package be.howest.adria.shared;
 
 import be.howest.adria.application.contracts.repositories.DroneRepository;
 import be.howest.adria.domain.Drone;
-import be.howest.adria.domain.DroneStatus;
+import be.howest.adria.domain.enums.DroneStatus;
 
 import java.util.ArrayList;
 import java.util.List;

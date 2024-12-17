@@ -1,5 +1,8 @@
 package be.howest.adria.domain;
 
+import be.howest.adria.domain.enums.PickupStatus;
+import be.howest.adria.domain.enums.TrashType;
+
 import java.util.Date;
 import java.util.UUID;
 

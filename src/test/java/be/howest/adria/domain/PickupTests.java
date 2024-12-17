@@ -1,5 +1,7 @@
 package be.howest.adria.domain;
 
+import be.howest.adria.domain.enums.PickupStatus;
+import be.howest.adria.domain.enums.TrashType;
 import org.junit.jupiter.api.Test;
 
 import java.util.Date;

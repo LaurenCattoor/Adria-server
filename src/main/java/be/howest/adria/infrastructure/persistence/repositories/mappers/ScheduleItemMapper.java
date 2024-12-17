@@ -1,6 +1,9 @@
 package be.howest.adria.infrastructure.persistence.repositories.mappers;
 
 import be.howest.adria.domain.*;
+import be.howest.adria.domain.enums.DayOfTheWeek;
+import be.howest.adria.domain.enums.ScheduleFrequency;
+import be.howest.adria.domain.enums.TrashType;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

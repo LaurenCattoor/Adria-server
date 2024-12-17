@@ -1,5 +1,8 @@
 package be.howest.adria.domain;
 
+import be.howest.adria.domain.enums.DayOfTheWeek;
+import be.howest.adria.domain.enums.ScheduleFrequency;
+import be.howest.adria.domain.enums.TrashType;
 import org.junit.jupiter.api.Test;
 
 import java.util.Date;

@@ -3,7 +3,7 @@ package be.howest.adria.infrastructure.persistence.repositories;
 import be.howest.adria.application.contracts.repositories.PickupRepository;
 import be.howest.adria.domain.Location;
 import be.howest.adria.domain.Pickup;
-import be.howest.adria.domain.PickupStatus;
+import be.howest.adria.domain.enums.PickupStatus;
 import be.howest.adria.infrastructure.persistence.repositories.mappers.ResultSetMapper;
 import be.howest.adria.infrastructure.persistence.shared.utils.JdbcConnection;
 

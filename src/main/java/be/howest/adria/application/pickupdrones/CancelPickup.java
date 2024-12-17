@@ -6,7 +6,7 @@ import be.howest.adria.application.contracts.usecases.OutputPort;
 import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.domain.Account;
 import be.howest.adria.domain.Pickup;
-import be.howest.adria.domain.PickupStatus;
+import be.howest.adria.domain.enums.PickupStatus;
 
 import java.util.List;
 import java.util.NoSuchElementException;

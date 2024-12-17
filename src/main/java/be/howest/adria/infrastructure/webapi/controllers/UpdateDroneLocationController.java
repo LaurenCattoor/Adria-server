@@ -2,7 +2,7 @@ package be.howest.adria.infrastructure.webapi.controllers;
 
 import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.application.pickupdrones.UpdateDroneLocationInput;
-import be.howest.adria.domain.DroneStatus;
+import be.howest.adria.domain.enums.DroneStatus;
 import be.howest.adria.domain.Location;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.shared.Request;

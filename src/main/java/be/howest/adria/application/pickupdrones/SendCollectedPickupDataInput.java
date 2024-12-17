@@ -1,6 +1,6 @@
 package be.howest.adria.application.pickupdrones;
 
-import be.howest.adria.domain.DroneStatus;
+import be.howest.adria.domain.enums.DroneStatus;
 import be.howest.adria.domain.Location;
 
 import java.util.UUID;

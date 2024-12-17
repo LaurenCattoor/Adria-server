@@ -9,7 +9,7 @@ import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.domain.Account;
 import be.howest.adria.domain.Drone;
 import be.howest.adria.domain.Pickup;
-import be.howest.adria.domain.PickupStatus;
+import be.howest.adria.domain.enums.PickupStatus;
 
 import java.security.SecureRandom;
 import java.util.NoSuchElementException;

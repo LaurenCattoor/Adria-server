@@ -1,5 +1,6 @@
 package be.howest.adria.domain;
 
+import be.howest.adria.domain.enums.DroneStatus;
 import org.junit.jupiter.api.Test;
 
 import java.util.UUID;

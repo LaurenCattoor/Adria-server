@@ -2,7 +2,7 @@ package be.howest.adria.shared;
 
 import be.howest.adria.application.contracts.repositories.PickupRepository;
 import be.howest.adria.domain.Pickup;
-import be.howest.adria.domain.PickupStatus;
+import be.howest.adria.domain.enums.PickupStatus;
 
 import java.util.*;
 

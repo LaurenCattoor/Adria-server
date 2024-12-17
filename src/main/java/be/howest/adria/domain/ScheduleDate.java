@@ -1,6 +1,7 @@
 package be.howest.adria.domain;
 
 
+import be.howest.adria.domain.enums.DayOfTheWeek;
 import io.vertx.core.json.JsonObject;
 
 public record ScheduleDate(DayOfTheWeek scheduleDay, long scheduleTime) {

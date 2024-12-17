@@ -2,7 +2,7 @@ package be.howest.adria.application;
 
 import be.howest.adria.application.pickupdrones.*;
 import be.howest.adria.domain.Drone;
-import be.howest.adria.domain.DroneStatus;
+import be.howest.adria.domain.enums.DroneStatus;
 import be.howest.adria.domain.Location;
 import be.howest.adria.shared.MockDroneRepository;
 import be.howest.adria.shared.outputs.MockGetDroneLocationOutputPort;

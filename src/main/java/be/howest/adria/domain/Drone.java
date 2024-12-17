@@ -1,5 +1,7 @@
 package be.howest.adria.domain;
 
+import be.howest.adria.domain.enums.DroneStatus;
+
 import java.util.Objects;
 import java.util.UUID;
 
