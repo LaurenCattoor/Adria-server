@@ -45,6 +45,7 @@ class AccountTests {
         Account account1 = Account.create(accountId, "Adria");
 
         assertEquals(account, account1);
+        assertEquals(account.hashCode(), account1.hashCode());
     }
 
     @Test
@@ -55,5 +56,49 @@ class AccountTests {
         Account account1 = Account.create("Adria");
 
         assertNotEquals(account, account1);
+        assertNotEquals(account.hashCode(), account1.hashCode());
+    }
+
+    @Test
+    void testEqualsWithSameObject() {
+        UUID accountId = UUID.randomUUID();
+        Account account = Account.create(accountId, "Adria");
+
+        assertEquals(account, account);
+    }
+
+    @Test
+    void testEqualsWithNull() {
+        UUID accountId = UUID.randomUUID();
+        Account account = Account.create(accountId, "Adria");
+
+        assertNotEquals(null, account);
+    }
+
+    @Test
+    void testHashCodeConsistency() {
+        UUID accountId = UUID.randomUUID();
+        Account account = Account.create(accountId, "Adria");
+
+        int initialHashCode = account.hashCode();
+        assertEquals(initialHashCode, account.hashCode());
+    }
+
+    @Test
+    void testAccountToString() {
+        UUID accountId = UUID.randomUUID();
+        Account account = Account.create(accountId, "Adria");
+
+        String expectedResult = String.format("Account{accountId=%s, name='Adria'}", accountId);
+        String result = account.toString();
+
+        assertEquals(expectedResult, result);
+    }
+
+    @Test
+    void testEqualsWithDifferentClass() {
+        Object differentObject = new Object();
+        Account account = Account.create(UUID.randomUUID(), "Adria");
+        assertNotEquals(account, differentObject);
     }
 }
