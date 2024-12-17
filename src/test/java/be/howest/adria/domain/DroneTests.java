@@ -159,7 +159,8 @@ class DroneTests {
         Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
         Drone drone1 = Drone.create(100, DroneStatus.AVAILABLE);
 
-        assertNotEquals(drone, drone1);
+        boolean equals = drone.equals(drone1);
+        assertFalse(equals);
     }
 
     @Test
@@ -167,7 +168,8 @@ class DroneTests {
         UUID droneId = UUID.randomUUID();
         Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
 
-        assertEquals(drone, drone);
+        boolean equals = drone.equals(drone);
+        assertTrue(equals);
     }
 
     @Test
@@ -175,7 +177,8 @@ class DroneTests {
         UUID droneId = UUID.randomUUID();
         Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
 
-        assertNotEquals(null, drone);
+        boolean equals = drone.equals(null);
+        assertFalse(equals);
     }
 
     @Test
@@ -184,7 +187,8 @@ class DroneTests {
         UUID droneId = UUID.randomUUID();
         Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
 
-        assertNotEquals(drone, differentObject);
+        boolean equals = drone.equals(differentObject);
+        assertFalse(equals);
     }
 
     @Test
