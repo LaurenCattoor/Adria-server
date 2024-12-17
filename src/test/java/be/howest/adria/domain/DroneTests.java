@@ -124,6 +124,27 @@ class DroneTests {
     }
 
     @Test
+    void testSetCondition() {
+        UUID droneId = UUID.randomUUID();
+        Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+
+        drone.setCondition(75.5f);
+        assertEquals(75.5f, drone.getCondition());
+    }
+
+    @Test
+    void testAddWeight() {
+        UUID droneId = UUID.randomUUID();
+        Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+
+        drone.addWeight(10.5f);
+        assertEquals(10.5f, drone.getCurrentWeight());
+
+        drone.addWeight(5.0f);
+        assertEquals(15.5f, drone.getCurrentWeight());
+    }
+
+    @Test
     void testDroneEquality_success(){
         UUID droneId = UUID.randomUUID();
         Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
@@ -139,5 +160,118 @@ class DroneTests {
         Drone drone1 = Drone.create(100, DroneStatus.AVAILABLE);
 
         assertNotEquals(drone, drone1);
+    }
+
+    @Test
+    void testEqualsWithSameObject() {
+        UUID droneId = UUID.randomUUID();
+        Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+
+        assertEquals(drone, drone);
+    }
+
+    @Test
+    void testEqualsWithNull() {
+        UUID droneId = UUID.randomUUID();
+        Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+
+        assertNotEquals(null, drone);
+    }
+
+    @Test
+    void testEqualsWithDifferentClass() {
+        Object differentObject = new Object();
+        UUID droneId = UUID.randomUUID();
+        Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+
+        assertNotEquals(drone, differentObject);
+    }
+
+    @Test
+    void testEqualsWithDifferentMaxCapacity() {
+        UUID droneId = UUID.randomUUID();
+        Drone drone1 = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+        Drone drone2 = Drone.create(droneId, 0, 101, 100, DroneStatus.AVAILABLE, 0f);
+
+        assertNotEquals(drone1, drone2);
+    }
+
+    @Test
+    void testEqualsWithDifferentCurrentWeight() {
+        UUID droneId = UUID.randomUUID();
+        Drone drone1 = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+        Drone drone2 = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 1f);
+
+        assertNotEquals(drone1, drone2);
+    }
+
+    @Test
+    void testEqualsWithDifferentCondition() {
+        UUID droneId = UUID.randomUUID();
+        Drone drone1 = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+        Drone drone2 = Drone.create(droneId, 0, 100, 99, DroneStatus.AVAILABLE, 0f);
+
+        assertNotEquals(drone1, drone2);
+    }
+
+    @Test
+    void testEqualsWithDifferentDroneId() {
+        UUID droneId1 = UUID.randomUUID();
+        UUID droneId2 = UUID.randomUUID();
+        Drone drone1 = Drone.create(droneId1, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+        Drone drone2 = Drone.create(droneId2, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+
+        assertNotEquals(drone1, drone2);
+    }
+
+    @Test
+    void testEqualsWithDifferentAmountOfFlights() {
+        UUID droneId = UUID.randomUUID();
+        Drone drone1 = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+        Drone drone2 = Drone.create(droneId, 1, 100, 100, DroneStatus.AVAILABLE, 0f);
+
+        assertNotEquals(drone1, drone2);
+    }
+
+    @Test
+    void testEqualsWithDifferentCurrentLocation() {
+        UUID droneId = UUID.randomUUID();
+        Location location1 = new Location(24.9, 9.2, 0.5);
+        Location location2 = new Location(25.0, 9.2, 0.5);
+        Drone drone1 = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+        drone1.setCurrentLocation(location1);
+        Drone drone2 = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+        drone2.setCurrentLocation(location2);
+
+        assertNotEquals(drone1, drone2);
+    }
+
+    @Test
+    void testEqualsWithDifferentStatus() {
+        UUID droneId = UUID.randomUUID();
+        Drone drone1 = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+        Drone drone2 = Drone.create(droneId, 0, 100, 100, DroneStatus.MAINTENANCE, 0f);
+
+        assertNotEquals(drone1, drone2);
+    }
+
+    @Test
+    void testHashCodeConsistency() {
+        UUID droneId = UUID.randomUUID();
+        Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+
+        int initialHashCode = drone.hashCode();
+        assertEquals(initialHashCode, drone.hashCode());
+    }
+
+    @Test
+    void testDroneToString() {
+        UUID droneId = UUID.randomUUID();
+        Drone drone = Drone.create(droneId, 0, 100, 100, DroneStatus.AVAILABLE, 0f);
+
+        String expectedResult = String.format("Drone{droneId=%s, amountOfFlights=0, maxCapacity=100.0, currentWeight=0.0, currentLocation=null, status=AVAILABLE, condition=100.0}", droneId);
+        String result = drone.toString();
+
+        assertEquals(expectedResult, result);
     }
 }
