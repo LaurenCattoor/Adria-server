@@ -211,4 +211,109 @@ class PickupTests {
 
         assertFalse(result);
     }
+
+    @Test
+    void testEqualsWithSameClassDifferentInstance() {
+        UUID pickupId1 = UUID.randomUUID();
+        UUID pickupId2 = UUID.randomUUID();
+        UUID droneId = UUID.randomUUID();
+        Date pickupTime = new Date();
+        Location pickupLocation = new Location(24.9, 9.2, 0.5);
+        PickupStatus pickupStatus = PickupStatus.SCHEDULED;
+        TrashType trashType = TrashType.HOUSEHOLD;
+
+        Pickup pickup1 = Pickup.create(pickupId1, UUID.randomUUID(), droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+        Pickup pickup2 = Pickup.create(pickupId2, UUID.randomUUID(), droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+
+        assertNotEquals(pickup1, pickup2);
+    }
+
+    @Test
+    void testEqualsWithSameObject() {
+        UUID pickupId = UUID.randomUUID();
+        UUID droneId = UUID.randomUUID();
+        Date pickupTime = new Date();
+        Location pickupLocation = new Location(24.9, 9.2, 0.5);
+        PickupStatus pickupStatus = PickupStatus.SCHEDULED;
+        TrashType trashType = TrashType.HOUSEHOLD;
+
+        Pickup pickup = Pickup.create(pickupId, droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+
+        assertEquals(pickup, pickup);
+    }
+
+    @Test
+    void testEqualsWithNull() {
+        // Provide null to Pickup
+        UUID pickupId = UUID.randomUUID();
+        UUID droneId = UUID.randomUUID();
+        Date pickupTime = new Date();
+        Location pickupLocation = new Location(24.9, 9.2, 0.5);
+        PickupStatus pickupStatus = PickupStatus.SCHEDULED;
+        TrashType trashType = TrashType.HOUSEHOLD;
+
+        Pickup pickup = Pickup.create(pickupId, droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+
+        boolean equals = pickup.equals(null);
+        assertFalse(equals);
+    }
+
+    @Test
+    void testEqualsWithDifferentClass() {
+        UUID pickupId = UUID.randomUUID();
+        UUID droneId = UUID.randomUUID();
+        Date pickupTime = new Date();
+        Location pickupLocation = new Location(24.9, 9.2, 0.5);
+        PickupStatus pickupStatus = PickupStatus.SCHEDULED;
+        TrashType trashType = TrashType.HOUSEHOLD;
+
+        Pickup pickup = Pickup.create(pickupId, droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+
+        boolean equals = pickup.equals(new Object());
+        assertFalse(equals);
+    }
+
+    @Test
+    void testHashCodeConsistency() {
+        UUID pickupId = UUID.randomUUID();
+        UUID droneId = UUID.randomUUID();
+        Date pickupTime = new Date();
+        Location pickupLocation = new Location(24.9, 9.2, 0.5);
+        PickupStatus pickupStatus = PickupStatus.SCHEDULED;
+        TrashType trashType = TrashType.HOUSEHOLD;
+
+        Pickup pickup = Pickup.create(pickupId, droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+
+        int initialHashCode = pickup.hashCode();
+        assertEquals(initialHashCode, pickup.hashCode());
+    }
+
+    @Test
+    void testPickupToString() {
+        // Arrange
+        UUID pickupId = UUID.randomUUID();
+        UUID accountId = UUID.randomUUID();
+        UUID droneId = UUID.randomUUID();
+        Date pickupTime = new Date();
+        Location pickupLocation = new Location(51.2194475, 3.2246997, 41.231);
+        PickupStatus pickupStatus = PickupStatus.SCHEDULED;
+        TrashType trashType = TrashType.HOUSEHOLD;
+
+        Pickup pickup = Pickup.create(pickupId, accountId, droneId, pickupTime, pickupLocation, pickupStatus, trashType);
+
+        // Act
+        String result = pickup.toString();
+
+        // Assert
+        String expected = "Pickup{" +
+                "pickupId=" + pickupId +
+                ", accountId=" + accountId +
+                ", droneId=" + droneId +
+                ", pickupTime=" + pickupTime +
+                ", pickupLocation=" + pickupLocation +
+                ", pickupStatus=" + pickupStatus +
+                ", trashType=" + trashType +
+                '}';
+        assertEquals(expected, result);
+    }
 }
