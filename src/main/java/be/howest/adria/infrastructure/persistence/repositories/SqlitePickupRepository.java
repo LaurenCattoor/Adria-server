@@ -1,9 +1,9 @@
 package be.howest.adria.infrastructure.persistence.repositories;
 
 import be.howest.adria.application.contracts.repositories.PickupRepository;
-import be.howest.adria.domain.Location;
 import be.howest.adria.domain.Pickup;
 import be.howest.adria.domain.PickupStatus;
+import be.howest.adria.infrastructure.persistence.repositories.mappers.LocationMapper;
 import be.howest.adria.infrastructure.persistence.repositories.mappers.ResultSetMapper;
 import be.howest.adria.infrastructure.persistence.shared.utils.JdbcConnection;
 
@@ -180,7 +180,7 @@ public class SqlitePickupRepository implements PickupRepository {
                 statement.setString(1, pickup.getPickupId().toString());
                 statement.setString(2, pickup.getAccountId().toString());
                 statement.setString(3, pickup.getDroneId().toString());
-                statement.setString(4, Location.toJson(pickup.getPickupLocation()));
+                statement.setString(4, LocationMapper.toJson(pickup.getPickupLocation()));
                 statement.setTimestamp(5, new java.sql.Timestamp(pickup.getPickupTime().getTime()));
                 statement.setString(6, pickup.getTrashType().toString());
                 statement.setString(7, pickup.getStatus().toString());
