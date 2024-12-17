@@ -78,6 +78,38 @@ class PickupPointAndScheduleManagementTests {
     }
 
     @Test
+    void testCreatePickupPoint_AlreadyExists() {
+        // Arrange
+        UUID accountId = UUID.randomUUID();
+        CreatePickupPointInput input = new CreatePickupPointInput(
+                accountId,
+                "home",
+                new Location(24.9, 9.2, 0.5)
+        );
+
+        // Act
+        createPickupPointUseCase.execute(input);
+
+        // Assert
+        assertFalse(mockPickupPointRepository.byAccountId(accountId).isEmpty());
+        assertThrows(IllegalStateException.class, () -> createPickupPointUseCase.execute(input));
+    }
+
+    @Test
+    void testCreatePickupPoint_emptyName() {
+        // Arrange
+        UUID accountId = UUID.randomUUID();
+        CreatePickupPointInput input = new CreatePickupPointInput(
+                accountId,
+                "",
+                new Location(24.9, 9.2, 0.5)
+        );
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> createPickupPointUseCase.execute(input));
+    }
+
+    @Test
     void testCreatePickupPoint_WithInvalidInput_ShouldThrowException() {
         // Arrange
         UUID pickupPointId = UUID.randomUUID();
