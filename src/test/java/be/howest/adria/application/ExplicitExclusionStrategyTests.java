@@ -10,7 +10,7 @@ import java.lang.reflect.Field;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class ExplicitExclusionStrategyTest {
+class ExplicitExclusionStrategyTests {
 
     static class TestClass {
         @ExplicitExclude

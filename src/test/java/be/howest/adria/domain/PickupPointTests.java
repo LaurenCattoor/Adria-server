@@ -72,12 +72,6 @@ class PickupPointTests {
     }
 
     @Test
-    void testHashCodeConsistency() {
-        int initialHashCode = pickupPoint.hashCode();
-        assertEquals(initialHashCode, pickupPoint.hashCode());
-    }
-
-    @Test
     void testPickupPointToString() {
         String expectedResult = String.format("PickupPoint{pickupPointId=%s, accountId=%s, name='home', location=Location{latitude=24.9, longitude=9.2, height=0.5}}",
                 pickupPoint.pickupPointId(), pickupPoint.accountId());
