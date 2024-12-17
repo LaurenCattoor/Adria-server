@@ -11,6 +11,7 @@ import be.howest.adria.shared.MockDroneRepository;
 import be.howest.adria.shared.MockPickupRepository;
 import be.howest.adria.shared.MockPushServer;
 import be.howest.adria.shared.outputs.MockCancelPickupOutputPort;
+import be.howest.adria.shared.outputs.MockGetAllAssignedToPickUpDronesOutputPort;
 import be.howest.adria.shared.outputs.MockGetPickupsByAccountIdOutputPort;
 import be.howest.adria.shared.outputs.MockRequestPickupOutputPort;
 import org.junit.jupiter.api.BeforeEach;
@@ -31,6 +32,9 @@ class PickupManagementTests {
     private CancelPickup cancelPickupUseCase;
     private EventNotifier mockEventNotifier;
     private GetPickupsByAccountId getPickupsByAccountIdUseCase;
+    private GetAllAssignedToPickUpDrones getAllAssignedToPickUpDronesUseCase;
+
+    private MockGetAllAssignedToPickUpDronesOutputPort getAllAssignedToPickUpDronesOutputPort = new MockGetAllAssignedToPickUpDronesOutputPort();
 
     @BeforeEach
     void setUp() {
@@ -55,6 +59,11 @@ class PickupManagementTests {
                 mockAccountRepository,
                 mockPickupRepository,
                 new MockGetPickupsByAccountIdOutputPort()
+        );
+        getAllAssignedToPickUpDronesUseCase = new GetAllAssignedToPickUpDrones(
+                mockPickupRepository,
+                mockDroneRepository,
+                getAllAssignedToPickUpDronesOutputPort
         );
     }
 
@@ -280,5 +289,63 @@ class PickupManagementTests {
 
         // Assert
         assertThrows(NoSuchElementException.class, () -> cancelPickupUseCase.execute(input));
+    }
+
+    @Test
+    void testGetAllAssignedToPickUpDrones_success() {
+        // Arrange
+        UUID accountId = UUID.randomUUID();
+        Account account = Account.create(accountId, "Jurre");
+        mockAccountRepository.save(account);
+
+        Drone drone1 = Drone.create(75, DroneStatus.AVAILABLE);
+        Drone drone2 = Drone.create(100, DroneStatus.BUSY);
+        mockDroneRepository.save(drone1);
+        mockDroneRepository.save(drone2);
+
+        requestPickupUseCase.execute(
+                new RequestPickupInput(
+                        accountId,
+                        new Location(15, 12, 51),
+                        TrashType.BULK
+                )
+        );
+
+        // Act
+        getAllAssignedToPickUpDronesUseCase.execute(
+                new GetAllAssignedToPickUpDronesInput(accountId)
+        );
+
+        // Assert
+        assertEquals(1, mockPickupRepository.byAccountId(accountId).size());
+    }
+
+    @Test
+    void testGetAllAssignedToPickUpDrones_incorrectAccountId() {
+        // Arrange
+        Account account = Account.create("Jurre");
+        mockAccountRepository.save(account);
+
+        // Act
+        UUID randomAccountId = UUID.randomUUID();
+        GetAllAssignedToPickUpDronesInput input = new GetAllAssignedToPickUpDronesInput(randomAccountId);
+        getAllAssignedToPickUpDronesUseCase.execute(input);
+        // Assert
+        assertEquals(0, getAllAssignedToPickUpDronesOutputPort.output.drones.size());
+    }
+
+    @Test
+    void testGetAllAssignedToPickUpDrones_noPickups() {
+        // Arrange
+        Account account = Account.create("Jurre");
+        mockAccountRepository.save(account);
+
+        // Act
+        getAllAssignedToPickUpDronesUseCase.execute(
+                new GetAllAssignedToPickUpDronesInput(account.getAccountId())
+        );
+
+        // Assert
+        assertEquals(0, mockPickupRepository.byAccountId(account.getAccountId()).size());
     }
 }
