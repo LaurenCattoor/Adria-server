@@ -2,7 +2,10 @@ package be.howest.adria.application;
 
 import be.howest.adria.application.contracts.EventNotifier;
 import be.howest.adria.application.pickupdrones.*;
-import be.howest.adria.domain.*;
+import be.howest.adria.domain.Account;
+import be.howest.adria.domain.Drone;
+import be.howest.adria.domain.Location;
+import be.howest.adria.domain.Pickup;
 import be.howest.adria.domain.enums.DroneStatus;
 import be.howest.adria.domain.enums.PickupStatus;
 import be.howest.adria.domain.enums.TrashType;
@@ -17,11 +20,11 @@ import be.howest.adria.shared.outputs.MockRequestPickupOutputPort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 class PickupManagementTests {
     private MockAccountRepository mockAccountRepository;
@@ -234,6 +237,61 @@ class PickupManagementTests {
 
         // Assert
         assertEquals(PickupStatus.CANCELED, pickup.getStatus());
+    }
+
+    @Test
+    void testCancelPickup_bothAreSuccessfullyCanceled_after() {
+        UUID accountId = UUID.randomUUID();
+        Account account = Account.create(accountId, "Jurre");
+        mockAccountRepository.save(account);
+
+        Drone drone = Drone.create(75, DroneStatus.AVAILABLE);
+        mockDroneRepository.save(drone);
+
+        requestPickupUseCase.execute(
+                new RequestPickupInput(
+                        accountId,
+                        new Location(15, 12, 51),
+                        TrashType.BULK
+                )
+        );
+        requestPickupUseCase.execute(
+                new RequestPickupInput(
+                        accountId,
+                        new Location(15, 12, 51),
+                        TrashType.BULK
+                )
+        );
+
+        Pickup pickupToChange = mockPickupRepository.byAccountId(accountId).get(0);
+        pickupToChange.setPickupStatus(PickupStatus.SCHEDULED);
+        mockPickupRepository.save(pickupToChange);
+
+        // --- Ensure that the pickups are not already canceled ---
+        List<Pickup> pickupsBefore = mockPickupRepository.byAccountId(accountId);
+        Pickup pickupBefore1 = pickupsBefore.get(0);
+        Pickup pickupBefore2 = pickupsBefore.get(1);
+
+        assertNotEquals(PickupStatus.CANCELED, pickupBefore1.getStatus());
+        assertNotEquals(PickupStatus.CANCELED, pickupBefore2.getStatus());
+        // --------------------------------
+
+        // Act
+        cancelPickupUseCase.execute(
+                new CancelPickupInput(accountId)
+        );
+
+        cancelPickupUseCase.execute(
+                new CancelPickupInput(accountId)
+        );
+
+        List<Pickup> pickupsAfter = mockPickupRepository.byAccountId(accountId);
+        Pickup pickupAfter1 = pickupsAfter.get(0);
+        Pickup pickupAfter2 = pickupsAfter.get(1);
+
+        // Assert
+        assertEquals(PickupStatus.CANCELED, pickupAfter1.getStatus());
+        assertEquals(PickupStatus.CANCELED, pickupAfter2.getStatus());
     }
 
     @Test

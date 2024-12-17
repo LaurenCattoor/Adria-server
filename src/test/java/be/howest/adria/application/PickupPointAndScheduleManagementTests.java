@@ -1,7 +1,10 @@
 package be.howest.adria.application;
 
 import be.howest.adria.application.pickupdrones.*;
-import be.howest.adria.domain.*;
+import be.howest.adria.domain.Account;
+import be.howest.adria.domain.Location;
+import be.howest.adria.domain.ScheduleDate;
+import be.howest.adria.domain.ScheduleItem;
 import be.howest.adria.domain.enums.DayOfTheWeek;
 import be.howest.adria.domain.enums.ScheduleFrequency;
 import be.howest.adria.domain.enums.TrashType;
