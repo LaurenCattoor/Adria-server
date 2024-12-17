@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class ScheduleDateTest {
+class ScheduleDateTests {
 
     @Test
     void testEquals() {
@@ -47,6 +47,47 @@ class ScheduleDateTest {
     void testScheduleTime() {
         ScheduleDate date = new ScheduleDate(DayOfTheWeek.FRIDAY, 1234L);
         assertEquals(1234L, date.scheduleTime());
+    }
+
+    @Test
+    void testEqualsWithSameInstance() {
+        ScheduleDate scheduleDate = new ScheduleDate(DayOfTheWeek.MONDAY, 8);
+        boolean equals = scheduleDate.equals(scheduleDate);
+        assertTrue(equals);
+    }
+
+    @Test
+    void testEqualsWithNullObject() {
+        ScheduleDate scheduleDate = new ScheduleDate(DayOfTheWeek.MONDAY, 8);
+
+        boolean equals = scheduleDate.equals(null);
+        assertFalse(equals);
+    }
+
+    @Test
+    void testEqualsWithDifferentClass() {
+        ScheduleDate scheduleDate = new ScheduleDate(DayOfTheWeek.MONDAY, 8);
+
+        boolean equals = scheduleDate.equals(new Object());
+        assertFalse(equals);
+    }
+
+    @Test
+    void testEqualsWithEqualObjects() {
+        ScheduleDate scheduleDate1 = new ScheduleDate(DayOfTheWeek.MONDAY, 8);
+        ScheduleDate scheduleDate2 = new ScheduleDate(DayOfTheWeek.MONDAY, 8);
+
+        boolean equals = scheduleDate1.equals(scheduleDate2);
+        assertTrue(equals);
+    }
+
+    @Test
+    void testEqualsWithDifferentScheduleDay() {
+        ScheduleDate scheduleDate1 = new ScheduleDate(DayOfTheWeek.MONDAY, 8);
+        ScheduleDate scheduleDate2 = new ScheduleDate(DayOfTheWeek.TUESDAY, 8);
+
+        boolean equals = scheduleDate1.equals(scheduleDate2);
+        assertFalse(equals);
     }
 
     @Test

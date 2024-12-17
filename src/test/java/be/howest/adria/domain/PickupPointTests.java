@@ -63,12 +63,14 @@ class PickupPointTests {
 
     @Test
     void testEqualsWithSameObject() {
-        assertEquals(pickupPoint, pickupPoint);
+        boolean equals = pickupPoint.equals(pickupPoint);
+        assertTrue(equals);
     }
 
     @Test
     void testEqualsWithNull() {
-        assertNotEquals(null, pickupPoint);
+        boolean equals = pickupPoint.equals(null);
+        assertFalse(equals);
     }
 
     @Test
@@ -83,6 +85,7 @@ class PickupPointTests {
     @Test
     void testEqualsWithDifferentClass() {
         Object differentObject = new Object();
-        assertNotEquals(pickupPoint, differentObject);
+        boolean equals = pickupPoint.equals(differentObject);
+        assertFalse(equals);
     }
 }

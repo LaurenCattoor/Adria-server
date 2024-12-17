@@ -64,7 +64,8 @@ class AccountTests {
         UUID accountId = UUID.randomUUID();
         Account account = Account.create(accountId, "Adria");
 
-        assertEquals(account, account);
+        boolean equals = account.equals(account);
+        assertTrue(equals);
     }
 
     @Test
@@ -72,7 +73,8 @@ class AccountTests {
         UUID accountId = UUID.randomUUID();
         Account account = Account.create(accountId, "Adria");
 
-        assertNotEquals(null, account);
+        boolean equals = account.equals(null);
+        assertFalse(equals);
     }
 
     @Test
@@ -99,6 +101,7 @@ class AccountTests {
     void testEqualsWithDifferentClass() {
         Object differentObject = new Object();
         Account account = Account.create(UUID.randomUUID(), "Adria");
-        assertNotEquals(account, differentObject);
+        boolean equals = account.equals(differentObject);
+        assertFalse(equals);
     }
 }

@@ -76,20 +76,23 @@ class LocationTests {
     @Test
     void testEqualsWithSameObject() {
         Location location = new Location(24.9, 9.2, 0.5);
-        assertEquals(location, location);
+        boolean equals = location.equals(location);
+        assertTrue(equals);
     }
 
     @Test
     void testEqualsWithNull() {
         Location location = new Location(24.9, 9.2, 0.5);
-        assertNotEquals(null, location);
+        boolean equals = location.equals(null);
+        assertFalse(equals);
     }
 
     @Test
     void testEqualsWithDifferentClass() {
         Object differentObject = new Object();
         Location location = new Location(24.9, 9.2, 0.5);
-        assertNotEquals(location, differentObject);
+        boolean equals = location.equals(differentObject);
+        assertFalse(equals);
     }
 
     @Test
