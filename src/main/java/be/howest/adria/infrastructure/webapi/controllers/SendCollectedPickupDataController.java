@@ -3,7 +3,7 @@ package be.howest.adria.infrastructure.webapi.controllers;
 import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.application.pickupdrones.SendCollectedPickupDataInput;
 import be.howest.adria.domain.enums.DroneStatus;
-import be.howest.adria.domain.Location;
+import be.howest.adria.infrastructure.persistence.repositories.mappers.LocationMapper;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.shared.Request;
 import io.vertx.core.json.JsonObject;
@@ -32,7 +32,7 @@ public class SendCollectedPickupDataController implements Controller<Request> {
                 droneId,
                 weight,
                 droneStatus,
-                Location.fromJsonObj(locationObject)
+                LocationMapper.fromJsonObj(locationObject)
         );
     }
 }

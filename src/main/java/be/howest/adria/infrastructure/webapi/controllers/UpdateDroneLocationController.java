@@ -3,7 +3,7 @@ package be.howest.adria.infrastructure.webapi.controllers;
 import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.application.pickupdrones.UpdateDroneLocationInput;
 import be.howest.adria.domain.enums.DroneStatus;
-import be.howest.adria.domain.Location;
+import be.howest.adria.infrastructure.persistence.repositories.mappers.LocationMapper;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.shared.Request;
 import io.vertx.core.json.JsonObject;
@@ -24,7 +24,7 @@ public class UpdateDroneLocationController implements Controller<Request> {
         DroneStatus status = DroneStatus.fromString(request.body().getString("status"));
 
         updateDroneLocationUseCase.execute(
-                new UpdateDroneLocationInput(droneId, Location.fromJsonObj(locationObject), status)
+                new UpdateDroneLocationInput(droneId, LocationMapper.fromJsonObj(locationObject), status)
         );
     }
 }

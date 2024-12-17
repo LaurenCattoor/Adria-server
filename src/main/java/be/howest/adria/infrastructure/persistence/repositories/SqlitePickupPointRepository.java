@@ -1,8 +1,8 @@
 package be.howest.adria.infrastructure.persistence.repositories;
 
 import be.howest.adria.application.contracts.repositories.PickupPointRepository;
-import be.howest.adria.domain.Location;
 import be.howest.adria.domain.PickupPoint;
+import be.howest.adria.infrastructure.persistence.repositories.mappers.LocationMapper;
 import be.howest.adria.infrastructure.persistence.repositories.mappers.PickupPointMapper;
 import be.howest.adria.infrastructure.persistence.repositories.mappers.ResultSetMapper;
 import be.howest.adria.infrastructure.persistence.shared.utils.JdbcConnection;
@@ -119,7 +119,7 @@ public class SqlitePickupPointRepository implements PickupPointRepository {
             statement.setString(1, pickupPoint.pickupPointId().toString());
             statement.setString(2, pickupPoint.accountId().toString());
             statement.setString(3, pickupPoint.name());
-            statement.setString(4, Location.toJson(pickupPoint.location()));
+            statement.setString(4, LocationMapper.toJson(pickupPoint.location()));
             statement.executeUpdate();
         } catch (SQLException e) {
             String errorMessage = String.format("Failed to save pickup point: %s", pickupPoint);

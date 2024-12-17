@@ -1,5 +1,6 @@
 package be.howest.adria.domain;
 
+import be.howest.adria.infrastructure.persistence.repositories.mappers.LocationMapper;
 import io.vertx.core.json.JsonObject;
 import org.junit.jupiter.api.Test;
 
@@ -38,7 +39,7 @@ class LocationTests {
     void testToJson() {
         Location location = new Location(24.9, 9.2, 0.5);
 
-        String json = Location.toJson(location);
+        String json = LocationMapper.toJson(location);
 
         assertEquals("{\"latitude\":24.9,\"longitude\":9.2,\"height\":0.5}", json);
     }
@@ -47,7 +48,7 @@ class LocationTests {
     void testFromJsonStr() {
         String json = "{\"latitude\":24.9,\"longitude\":9.2,\"height\":0.5}";
 
-        Location location = Location.fromJsonStr(json);
+        Location location = LocationMapper.fromJsonStr(json);
 
         assertEquals(24.9, location.latitude());
         assertEquals(9.2, location.longitude());
@@ -59,7 +60,7 @@ class LocationTests {
         String json = "{\"latitude\":24.9,\"longitude\":9.2,\"height\":0.5}";
         JsonObject locationObject = new JsonObject(json);
 
-        Location location = Location.fromJsonObj(locationObject);
+        Location location = LocationMapper.fromJsonObj(locationObject);
 
         assertEquals(24.9, location.latitude());
         assertEquals(9.2, location.longitude());
@@ -67,7 +68,7 @@ class LocationTests {
     }
 
     @Test
-    void testLocationEquality_success(){
+    void testLocationEquality_success() {
         Location location = new Location(24.9, 9.2, 0.5);
         Location location1 = new Location(24.9, 9.2, 0.5);
 
@@ -75,7 +76,7 @@ class LocationTests {
     }
 
     @Test
-    void testLocationEquality_failure(){
+    void testLocationEquality_failure() {
         Location location = new Location(24.9, 9.2, 0.5);
         Location location1 = new Location(24.9, 9.2, 0.6);
 

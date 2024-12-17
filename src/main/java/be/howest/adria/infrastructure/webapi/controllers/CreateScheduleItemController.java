@@ -5,6 +5,7 @@ import be.howest.adria.application.pickupdrones.CreateScheduleItemInput;
 import be.howest.adria.domain.ScheduleDate;
 import be.howest.adria.domain.enums.ScheduleFrequency;
 import be.howest.adria.domain.enums.TrashType;
+import be.howest.adria.infrastructure.persistence.repositories.mappers.ScheduleDateMapper;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.shared.Request;
 import io.vertx.core.json.JsonObject;
@@ -29,7 +30,7 @@ public class CreateScheduleItemController implements Controller<Request> {
         ScheduleFrequency frequency = ScheduleFrequency.fromString(request.body().getString("frequency"));
 
         JsonObject scheduleDateJson = request.body().getJsonObject("scheduleDate");
-        ScheduleDate scheduleDate = ScheduleDate.fromJsonObj(scheduleDateJson);
+        ScheduleDate scheduleDate = ScheduleDateMapper.fromJsonObj(scheduleDateJson);
 
         return new CreateScheduleItemInput(adriaId, trashType, frequency, scheduleDate);
     }
