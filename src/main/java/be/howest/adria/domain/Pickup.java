@@ -1,5 +1,8 @@
 package be.howest.adria.domain;
 
+import be.howest.adria.domain.enums.PickupStatus;
+import be.howest.adria.domain.enums.TrashType;
+
 import java.util.Date;
 import java.util.UUID;
 
@@ -69,5 +72,36 @@ public class Pickup {
 
     public void setPickupTime(Date pickupTime){
         this.pickupTime = pickupTime;
+    }
+
+    @Override
+    public String toString() {
+        return "Pickup{" +
+                "pickupId=" + pickupId +
+                ", accountId=" + accountId +
+                ", droneId=" + droneId +
+                ", pickupTime=" + pickupTime +
+                ", pickupLocation=" + pickupLocation +
+                ", pickupStatus=" + pickupStatus +
+                ", trashType=" + trashType +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Pickup pickup = (Pickup) obj;
+        return pickupId.equals(pickup.pickupId);
+    }
+
+    @Override
+    public int hashCode() {
+        return pickupId.hashCode();
     }
 }

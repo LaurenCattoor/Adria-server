@@ -2,6 +2,7 @@ package be.howest.adria.application.pickupdrones;
 
 import be.howest.adria.application.contracts.repositories.AccountRepository;
 import be.howest.adria.application.contracts.repositories.ScheduleItemRepository;
+import be.howest.adria.application.contracts.usecases.OutputPort;
 import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.domain.Account;
 import be.howest.adria.domain.ScheduleItem;
@@ -13,11 +14,16 @@ public class CreateScheduleItem implements UseCase<CreateScheduleItemInput> {
 
     private final ScheduleItemRepository scheduleItemRepository;
     private final AccountRepository accountRepository;
+    private final OutputPort<CreateScheduleItemOutput> outputPort;
 
     public CreateScheduleItem(
-            ScheduleItemRepository scheduleItemRepository, AccountRepository accountRepository) {
+            ScheduleItemRepository scheduleItemRepository,
+            AccountRepository accountRepository,
+            OutputPort<CreateScheduleItemOutput> outputPort
+    ) {
         this.scheduleItemRepository = scheduleItemRepository;
         this.accountRepository = accountRepository;
+        this.outputPort = outputPort;
     }
 
     @Override
@@ -30,5 +36,6 @@ public class CreateScheduleItem implements UseCase<CreateScheduleItemInput> {
 
         ScheduleItem scheduleItem = ScheduleItem.create(input.scheduleId, account.getAccountId(), input.trashType, input.frequency, input.scheduleDate, input.lastScheduleDate, input.disabled);
         scheduleItemRepository.save(scheduleItem);
+        outputPort.present(new CreateScheduleItemOutput("Your schedule was created successfully!"));
     }
 }

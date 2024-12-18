@@ -1,7 +1,7 @@
 package be.howest.adria.infrastructure.persistence.repositories.mappers;
 
 import be.howest.adria.domain.Drone;
-import be.howest.adria.domain.DroneStatus;
+import be.howest.adria.domain.enums.DroneStatus;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

@@ -1,7 +1,7 @@
 package be.howest.adria.application.contracts.repositories;
 
 import be.howest.adria.domain.Pickup;
-import be.howest.adria.domain.PickupStatus;
+import be.howest.adria.domain.enums.PickupStatus;
 
 import java.util.List;
 import java.util.Optional;

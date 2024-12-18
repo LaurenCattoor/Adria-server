@@ -1,4 +1,3 @@
-/*
 package be.howest.adria.shared;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -17,7 +16,7 @@ public class TestModels {
         customJson.put("frequency", "WEEKLY");
         customJson.putObject("scheduleDate")
                 .put("scheduleDay", "MONDAY")
-                .put("scheduleTime", 16555);
+                .put("scheduleTime", 3624528455000L);
 
         return customJson.toString();
     }
@@ -29,5 +28,3 @@ public class TestModels {
         return customJson.toString();
     }
 }
-
- */

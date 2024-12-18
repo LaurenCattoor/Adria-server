@@ -21,7 +21,7 @@ public class GetPickupsByAccountIdController implements Controller<Request> {
 
     private GetPickupsByAccountIdInput convertToUseCaseInput(Request request) {
         return new GetPickupsByAccountIdInput(
-                UUID.fromString(request.pathParam("adria_id"))
+                UUID.fromString(request.pathParam("adriaId"))
         );
     }
 }

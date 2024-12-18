@@ -35,9 +35,9 @@ public class WebApiControllerFactory {
             case "scheduleItemsByUserId":
                 return createScheduleItemsByUserIdController(ctx);
             case "createSchedule":
-                return createCreateScheduleItemController();
+                return createCreateScheduleItemController(ctx);
             case "updateSchedule":
-                return createUpdateScheduleItemByIdInputController();
+                return createUpdateScheduleItemByIdInputController(ctx);
             case "requestPickup":
                 return createRequestPickupController(ctx);
             case "sendState":
@@ -47,7 +47,7 @@ public class WebApiControllerFactory {
             case "getDroneLocation":
                 return createGetDroneLocationController(ctx);
             case "createPickupPoint":
-                return createCreatePickupPointController();
+                return createCreatePickupPointController(ctx);
             case "getPickups":
                 return createGetPickupsByAccountIdController(ctx);
             case "cancelPickup":
@@ -72,8 +72,11 @@ public class WebApiControllerFactory {
         return new ScheduleItemsByAccountIdController(useCase);
     }
 
-    private CreateScheduleItemController createCreateScheduleItemController() {
-        CreateScheduleItem useCase = new CreateScheduleItem(scheduleItemRepository, accountRepository);
+    private CreateScheduleItemController createCreateScheduleItemController(RoutingContext ctx) {
+        CreateScheduleItemResponseHandler responseHandler = new CreateScheduleItemResponseHandler(ctx);
+        CreateScheduleItemPresenter outPort = new CreateScheduleItemPresenter(responseHandler);
+        CreateScheduleItem useCase = new CreateScheduleItem(scheduleItemRepository, accountRepository, outPort);
+
         return new CreateScheduleItemController(useCase);
     }
 
@@ -85,8 +88,11 @@ public class WebApiControllerFactory {
         return new GetAllAssignedToPickUpDronesController(useCase);
     }
 
-    private UpdateScheduleItemByIdController createUpdateScheduleItemByIdInputController() {
-        UpdateScheduleItemById useCase = new UpdateScheduleItemById(scheduleItemRepository, accountRepository);
+    private UpdateScheduleItemByIdController createUpdateScheduleItemByIdInputController(RoutingContext ctx) {
+        UpdateScheduleItemByIdResponseHandler responseHandler = new UpdateScheduleItemByIdResponseHandler(ctx);
+        UpdateScheduleItemByIdPresenter outPort = new UpdateScheduleItemByIdPresenter(responseHandler);
+        UpdateScheduleItemById useCase = new UpdateScheduleItemById(scheduleItemRepository, accountRepository, outPort);
+
         return new UpdateScheduleItemByIdController(useCase);
     }
 
@@ -106,8 +112,11 @@ public class WebApiControllerFactory {
         return new RequestPickupController(useCase);
     }
 
-    private CreatePickupPointController createCreatePickupPointController() {
-        CreatePickupPoint useCase = new CreatePickupPoint(pickupPointRepository);
+    private CreatePickupPointController createCreatePickupPointController(RoutingContext ctx) {
+        CreatePickupPointResponseHandler responseHandler = new CreatePickupPointResponseHandler(ctx);
+        CreatePickupPointPresenter presenter = new CreatePickupPointPresenter(responseHandler);
+        CreatePickupPoint useCase = new CreatePickupPoint(pickupPointRepository, presenter);
+
         return new CreatePickupPointController(useCase);
     }
 

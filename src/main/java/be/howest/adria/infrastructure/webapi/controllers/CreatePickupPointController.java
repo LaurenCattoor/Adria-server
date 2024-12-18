@@ -2,6 +2,7 @@ package be.howest.adria.infrastructure.webapi.controllers;
 
 import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.application.pickupdrones.CreatePickupPointInput;
+import be.howest.adria.infrastructure.persistence.repositories.mappers.LocationMapper;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.shared.Request;
 import io.vertx.core.json.JsonObject;
@@ -21,14 +22,10 @@ public class CreatePickupPointController implements Controller<Request> {
     }
 
     private CreatePickupPointInput convertToUseCaseInput(Request request) {
-        UUID adriaId = UUID.fromString(request.pathParam("adria_id"));
+        UUID adriaId = UUID.fromString(request.pathParam("adriaId"));
         String locationName = request.body().getString("locationName");
 
         JsonObject locationObject = request.body().getJsonObject("location");
-        double latitude = locationObject.getDouble("latitude");
-        double longitude = locationObject.getDouble("longitude");
-        double height = locationObject.getDouble("height");
-
-        return new CreatePickupPointInput(adriaId, locationName, latitude, longitude, height);
+        return new CreatePickupPointInput(adriaId, locationName, LocationMapper.fromJsonObj(locationObject));
     }
 }

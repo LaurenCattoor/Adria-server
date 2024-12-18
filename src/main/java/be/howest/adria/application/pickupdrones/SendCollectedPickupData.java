@@ -3,7 +3,6 @@ package be.howest.adria.application.pickupdrones;
 import be.howest.adria.application.contracts.repositories.DroneRepository;
 import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.domain.Drone;
-import be.howest.adria.domain.Location;
 
 import java.util.NoSuchElementException;
 
@@ -26,7 +25,7 @@ public class SendCollectedPickupData implements UseCase<SendCollectedPickupDataI
             throw new IllegalArgumentException("Weight exceeds drone's maximum capacity");
 
         drone.setCurrentWeight(input.weight);
-        drone.setCurrentLocation(new Location(input.latitude, input.longitude, input.height));
+        drone.setCurrentLocation(input.location);
         drone.setDroneStatus(input.droneStatus);
 
         droneRepository.save(drone);

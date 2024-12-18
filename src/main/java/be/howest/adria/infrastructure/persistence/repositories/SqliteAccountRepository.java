@@ -14,29 +14,24 @@ import java.util.UUID;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-
 public class SqliteAccountRepository implements AccountRepository {
     private static final Logger LOGGER = Logger.getLogger(SqliteAccountRepository.class.getName());
     private static AccountRepository instance;
     private final JdbcConnection jdbcConnection;
-    private final ResultSetMapper<Account> accountMapper; // TODO: Implement this.
+    private final ResultSetMapper<Account> accountMapper;
 
     private static final String QRY_INSERT_ACCOUNT = """ 
             INSERT INTO accounts (adria_id, account_name) VALUES (?, ?);
             """;
+
     private static final String QRY_SELECT_ACCOUNT_BY_ID = """
             SELECT adria_id, account_name
             FROM accounts
             WHERE adria_id = ?;
             """;
-    private static final String QRY_UPDATE_ACCOUNT = """
-            UPDATE accounts SET account_name = ? WHERE adria_id = ?;
-            """;
+
     private static final String QRY_DELETE_ACCOUNT_BY_ID = """
             DELETE FROM accounts WHERE adria_id = ?;
-            """;
-    private static final String QRY_SELECT_ALL_ACCOUNTS = """
-            SELECT adria_id, account_name FROM accounts; 
             """;
 
     private SqliteAccountRepository(JdbcConnection jdbcConnection, ResultSetMapper<Account> accountMapper) {
@@ -68,19 +63,16 @@ public class SqliteAccountRepository implements AccountRepository {
 
             try (ResultSet resultSet = statement.executeQuery()) {
                 if (resultSet.next()) {
-                    return Optional.of(
-                            Account.create(
-                                    UUID.fromString(resultSet.getString("adria_id")),
-                                    resultSet.getString("account_name")
-                            )
-                    );
+                    Account account = accountMapper.map(resultSet);
+                    return Optional.ofNullable(account);
                 }
             }
 
             return Optional.empty();
         } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Failed to retrieve account by id", e);
-            throw new IllegalStateException("Failed to retrieve account by id", e);
+            String errorMessage = String.format("Failed to retrieve account by ID: %s", accountId);
+            LOGGER.log(Level.SEVERE, errorMessage, e);
+            throw new IllegalStateException(errorMessage, e);
         }
     }
 
@@ -92,10 +84,7 @@ public class SqliteAccountRepository implements AccountRepository {
             connection.setAutoCommit(false);
 
             // First delete the user
-            try (PreparedStatement deleteStatement = connection.prepareStatement(QRY_DELETE_ACCOUNT_BY_ID)) {
-                deleteStatement.setString(1, account.getAccountId().toString());
-                deleteStatement.executeUpdate();
-            }
+            removeAccountCascade(connection, account);
 
             // Then insert the user
             try (PreparedStatement insertStatement = connection.prepareStatement(QRY_INSERT_ACCOUNT)) {
@@ -107,8 +96,16 @@ public class SqliteAccountRepository implements AccountRepository {
             // Commit transaction
             connection.commit();
         } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Failed to save account", e);
-            throw new IllegalStateException("Failed to save account", e);
+            String errorMessage = String.format("Failed to save account with ID: %s", account.getAccountId());
+            LOGGER.log(Level.SEVERE, errorMessage, e);
+            throw new IllegalStateException(errorMessage, e);
+        }
+    }
+
+    private void removeAccountCascade(Connection connection, Account account) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement(QRY_DELETE_ACCOUNT_BY_ID)) {
+            statement.setString(1, account.getAccountId().toString());
+            statement.executeUpdate();
         }
     }
 }

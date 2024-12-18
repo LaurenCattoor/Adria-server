@@ -1,8 +1,8 @@
 package be.howest.adria.application.pickupdrones;
 
 import be.howest.adria.domain.ScheduleDate;
-import be.howest.adria.domain.ScheduleFrequency;
-import be.howest.adria.domain.TrashType;
+import be.howest.adria.domain.enums.ScheduleFrequency;
+import be.howest.adria.domain.enums.TrashType;
 
 import java.util.Date;
 import java.util.UUID;

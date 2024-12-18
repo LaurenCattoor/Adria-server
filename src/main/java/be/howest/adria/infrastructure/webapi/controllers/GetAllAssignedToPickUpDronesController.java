@@ -20,6 +20,6 @@ public class GetAllAssignedToPickUpDronesController implements Controller<Reques
     }
 
     private GetAllAssignedToPickUpDronesInput convertToUseCaseInput(Request request) {
-        return new GetAllAssignedToPickUpDronesInput(UUID.fromString(request.pathParam("adria_id")));
+        return new GetAllAssignedToPickUpDronesInput(UUID.fromString(request.pathParam("adriaId")));
     }
 }

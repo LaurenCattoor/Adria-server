@@ -1,5 +1,8 @@
 package be.howest.adria.domain;
 
+import be.howest.adria.domain.enums.ScheduleFrequency;
+import be.howest.adria.domain.enums.TrashType;
+
 import java.util.Date;
 import java.util.UUID;
 
@@ -79,5 +82,36 @@ public class ScheduleItem {
 
     public void setDisabled(boolean disabled) {
         this.disabled = disabled;
+    }
+
+    @Override
+    public String toString() {
+        return "ScheduleItem{" +
+                "scheduleId=" + scheduleId +
+                ", accountId=" + accountId +
+                ", trashType=" + trashType +
+                ", frequency=" + frequency +
+                ", scheduleDate=" + scheduleDate +
+                ", lastScheduleDate=" + lastScheduleDate +
+                ", disabled=" + disabled +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        ScheduleItem scheduleItem = (ScheduleItem) obj;
+        return scheduleId.equals(scheduleItem.scheduleId);
+    }
+
+    @Override
+    public int hashCode() {
+        return scheduleId.hashCode();
     }
 }

@@ -2,6 +2,7 @@ package be.howest.adria.infrastructure.persistence.migrations;
 
 import be.howest.adria.application.contracts.repositories.*;
 import be.howest.adria.domain.*;
+import be.howest.adria.domain.enums.*;
 
 import java.security.SecureRandom;
 import java.util.Calendar;
@@ -147,7 +148,7 @@ public class Seeder {
                 UUID.randomUUID(),
                 TrashType.BULK,
                 ScheduleFrequency.WEEKLY,
-                new ScheduleDate(DayOfTheWeek.FRIDAY, 3624528455L),
+                new ScheduleDate(DayOfTheWeek.FRIDAY, 3624528455000L),
                 generateRandomPastDate(),
                 false
         );
@@ -155,7 +156,7 @@ public class Seeder {
         ScheduleItem scheduleItem2 = ScheduleItem.create(
                 TrashType.HOUSEHOLD,
                 ScheduleFrequency.MONTHLY,
-                new ScheduleDate(DayOfTheWeek.MONDAY, 3624442055L),
+                new ScheduleDate(DayOfTheWeek.MONDAY, 3624442055000L),
                 generateRandomPastDate(),
                 true
         );
@@ -165,7 +166,7 @@ public class Seeder {
                 UUID.fromString("54d0e01d-58cd-4d6e-b11b-8d9a0a28dc5c"),
                 TrashType.RECYCLABLE,
                 ScheduleFrequency.BI_WEEKLY,
-                new ScheduleDate(DayOfTheWeek.WEDNESDAY, 3624614855L),
+                new ScheduleDate(DayOfTheWeek.WEDNESDAY, 3624614855000L),
                 generateRandomPastDate(),
                 false
         );
@@ -173,7 +174,7 @@ public class Seeder {
         ScheduleItem scheduleItem4 = ScheduleItem.create(
                 TrashType.HAZARDOUS,
                 ScheduleFrequency.MONTHLY,
-                new ScheduleDate(DayOfTheWeek.SUNDAY, 3624701255L),
+                new ScheduleDate(DayOfTheWeek.SUNDAY, 3624701255000L),
                 generateRandomPastDate(),
                 true
         );
@@ -183,7 +184,7 @@ public class Seeder {
                 accountId,
                 TrashType.BULK,
                 ScheduleFrequency.WEEKLY,
-                new ScheduleDate(DayOfTheWeek.TUESDAY, 3624553655L),
+                new ScheduleDate(DayOfTheWeek.TUESDAY, 3624553655000L),
                 generateRandomPastDate(),
                 false
         );

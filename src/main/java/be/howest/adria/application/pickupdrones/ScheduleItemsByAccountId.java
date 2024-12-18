@@ -18,7 +18,8 @@ public class ScheduleItemsByAccountId implements UseCase<ScheduleItemsByAccountI
     public ScheduleItemsByAccountId(
             ScheduleItemRepository scheduleItemRepository,
             AccountRepository accountRepository,
-            OutputPort<ScheduleItemsByAccountIdOutput> outputPort) {
+            OutputPort<ScheduleItemsByAccountIdOutput> outputPort
+    ) {
         this.outputPort = outputPort;
         this.accountRepository = accountRepository;
         this.scheduleItemRepository = scheduleItemRepository;

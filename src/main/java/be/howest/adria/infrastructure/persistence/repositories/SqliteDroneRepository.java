@@ -2,7 +2,7 @@ package be.howest.adria.infrastructure.persistence.repositories;
 
 import be.howest.adria.application.contracts.repositories.DroneRepository;
 import be.howest.adria.domain.Drone;
-import be.howest.adria.domain.DroneStatus;
+import be.howest.adria.domain.enums.DroneStatus;
 import be.howest.adria.infrastructure.persistence.repositories.mappers.DroneMapper;
 import be.howest.adria.infrastructure.persistence.repositories.mappers.ResultSetMapper;
 import be.howest.adria.infrastructure.persistence.shared.utils.JdbcConnection;
@@ -22,6 +22,7 @@ public class SqliteDroneRepository implements DroneRepository {
     private static final Logger LOGGER = Logger.getLogger(SqliteDroneRepository.class.getName());
     private static SqliteDroneRepository instance;
     private final ResultSetMapper<Drone> droneMapper;
+
     private static final String QRY_BY_ID = """
             SELECT `drone_id`, `amount_of_flights`, `max_capacity`, `condition`, `status`
             FROM `drones`
@@ -81,8 +82,9 @@ public class SqliteDroneRepository implements DroneRepository {
 
             return Optional.empty();
         } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Failed to retrieve drone by id", e);
-            throw new IllegalStateException("Failed to retrieve drone by id", e);
+            String errorMessage = String.format("Failed to retrieve drone by ID: %s", droneId);
+            LOGGER.log(Level.SEVERE, errorMessage, e);
+            throw new IllegalStateException(errorMessage, e);
         }
     }
 
@@ -96,12 +98,13 @@ public class SqliteDroneRepository implements DroneRepository {
             ResultSet resultSet = statement.executeQuery();
             while (resultSet.next()) {
                 Drone drone = droneMapper.map(resultSet);
-                drones.add(drone);
+                if (drone != null)
+                    drones.add(drone);
             }
 
             return drones;
         } catch (SQLException e) {
-            String errorMessage = String.format("Failed to retrieve drones by status %s", status);
+            String errorMessage = String.format("Failed to retrieve drones by status: %s", status);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
@@ -129,7 +132,7 @@ public class SqliteDroneRepository implements DroneRepository {
             // Commit transaction
             connection.commit();
         } catch (SQLException e) {
-            String errorMessage = String.format("Failed to save drone %s", e);
+            String errorMessage = String.format("Failed to save drone: %s", e);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
@@ -144,7 +147,7 @@ public class SqliteDroneRepository implements DroneRepository {
 
             connection.commit();
         } catch (SQLException e) {
-            String errorMessage = String.format("Failed to remove drone %s", drone);
+            String errorMessage = String.format("Failed to remove drone: %s", drone);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }

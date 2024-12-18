@@ -9,11 +9,10 @@ import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.domain.Account;
 import be.howest.adria.domain.Drone;
 import be.howest.adria.domain.Pickup;
-import be.howest.adria.domain.PickupStatus;
+import be.howest.adria.domain.enums.PickupStatus;
 
 import java.security.SecureRandom;
 import java.util.NoSuchElementException;
-import java.util.Optional;
 import java.util.Random;
 import java.util.UUID;
 
@@ -42,11 +41,10 @@ public class RequestPickup implements UseCase<RequestPickupInput> {
         Account account = accountRepository.byId(input.accountId)
                 .orElseThrow(() -> new NoSuchElementException("Account with id " + input.accountId + " not found"));
 
-        Optional<Drone> availableDrone = droneRepository.findAvailableDrone();
-        if (availableDrone.isEmpty())
-            throw new IllegalStateException("No available drones");
+        Drone availableDrone = droneRepository.findAvailableDrone()
+                .orElseThrow(() -> new IllegalStateException("No available drones"));
 
-        UUID droneId = availableDrone.get().getDroneId();
+        UUID droneId = availableDrone.getDroneId();
 
         Pickup newPickup = Pickup.create(
                 droneId,

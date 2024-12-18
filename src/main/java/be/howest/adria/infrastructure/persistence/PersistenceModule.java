@@ -3,10 +3,7 @@ package be.howest.adria.infrastructure.persistence;
 import be.howest.adria.infrastructure.persistence.migrations.Migration;
 import be.howest.adria.infrastructure.persistence.migrations.Seeder;
 import be.howest.adria.infrastructure.persistence.repositories.*;
-import be.howest.adria.infrastructure.persistence.repositories.mappers.DroneMapper;
-import be.howest.adria.infrastructure.persistence.repositories.mappers.PickupMapper;
-import be.howest.adria.infrastructure.persistence.repositories.mappers.PickupPointMapper;
-import be.howest.adria.infrastructure.persistence.repositories.mappers.ScheduleItemMapper;
+import be.howest.adria.infrastructure.persistence.repositories.mappers.*;
 import be.howest.adria.infrastructure.persistence.shared.utils.JdbcConnection;
 import be.howest.adria.infrastructure.shared.utils.Config;
 
@@ -29,7 +26,7 @@ public class PersistenceModule {
         SqliteDroneRepository.initialize(JdbcConnection.instance(), new DroneMapper());
         SqlitePickupRepository.initialize(JdbcConnection.instance(), new PickupMapper());
         SqliteScheduleItemRepository.initialize(JdbcConnection.instance(), new ScheduleItemMapper());
-        SqliteAccountRepository.initialize(JdbcConnection.instance(), null);
+        SqliteAccountRepository.initialize(JdbcConnection.instance(), new AccountMapper());
         SqlitePickupPointRepository.initialize(JdbcConnection.instance(), new PickupPointMapper());
     }
 

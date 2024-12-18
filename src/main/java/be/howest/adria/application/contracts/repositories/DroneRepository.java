@@ -1,7 +1,7 @@
 package be.howest.adria.application.contracts.repositories;
 
 import be.howest.adria.domain.Drone;
-import be.howest.adria.domain.DroneStatus;
+import be.howest.adria.domain.enums.DroneStatus;
 
 import java.util.List;
 import java.util.Optional;

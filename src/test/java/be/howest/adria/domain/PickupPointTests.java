@@ -14,19 +14,16 @@ class PickupPointTests {
     void setUp() {
         UUID pickupPointId = UUID.randomUUID();
         Location location = new Location(24.9, 9.2, 0.5);
-        pickupPoint = PickupPoint.create(pickupPointId, "home", location);
+        pickupPoint = PickupPoint.create(pickupPointId, UUID.randomUUID(), "home", location);
     }
 
     @Test
     void testCreatePickupPoint_WithValidInput_ShouldCreatePickupPoint() {
-        // Arrange
         UUID pickupPointId = UUID.randomUUID();
         Location location = new Location(24.9, 9.2, 0.5);
 
-        // Act
         PickupPoint newPickupPoint = PickupPoint.create(pickupPointId, UUID.randomUUID(), "home", location);
 
-        // Assert
         assertNotNull(newPickupPoint);
         assertEquals(pickupPointId, newPickupPoint.pickupPointId());
         assertEquals(location, newPickupPoint.location());
@@ -34,12 +31,61 @@ class PickupPointTests {
 
     @Test
     void testGetPickupPointDetails_ShouldReturnCorrectDetails() {
-        // Act
         UUID pickupPointId = pickupPoint.pickupPointId();
         Location location = pickupPoint.location();
 
-        // Assert
         assertEquals(pickupPointId, pickupPoint.pickupPointId());
         assertEquals(new Location(24.9, 9.2, 0.5), location);
+    }
+
+    @Test
+    void testPickupPointEquality_success() {
+        UUID pickupPointId = UUID.randomUUID();
+        UUID accountId = UUID.randomUUID();
+        Location location = new Location(24.9, 9.2, 0.5);
+        PickupPoint pickupPoint1 = PickupPoint.create(pickupPointId, accountId, "home", location);
+        PickupPoint pickupPoint2 = PickupPoint.create(pickupPointId, accountId, "home", location);
+
+        assertEquals(pickupPoint1, pickupPoint2);
+        assertEquals(pickupPoint1.hashCode(), pickupPoint2.hashCode());
+    }
+
+    @Test
+    void testPickupPointEquality_failure() {
+        UUID pickupPointId = UUID.randomUUID();
+        Location location = new Location(24.9, 9.2, 0.5);
+        PickupPoint pickupPoint1 = PickupPoint.create(pickupPointId, UUID.randomUUID(), "home", location);
+        PickupPoint pickupPoint2 = PickupPoint.create(UUID.randomUUID(), UUID.randomUUID(), "home", location);
+
+        assertNotEquals(pickupPoint1, pickupPoint2);
+        assertNotEquals(pickupPoint1.hashCode(), pickupPoint2.hashCode());
+    }
+
+    @Test
+    void testEqualsWithSameObject() {
+        boolean equals = pickupPoint.equals(pickupPoint);
+        assertTrue(equals);
+    }
+
+    @Test
+    void testEqualsWithNull() {
+        boolean equals = pickupPoint.equals(null);
+        assertFalse(equals);
+    }
+
+    @Test
+    void testPickupPointToString() {
+        String expectedResult = String.format("PickupPoint{pickupPointId=%s, accountId=%s, name='home', location=Location{latitude=24.9, longitude=9.2, height=0.5}}",
+                pickupPoint.pickupPointId(), pickupPoint.accountId());
+        String result = pickupPoint.toString();
+
+        assertEquals(expectedResult, result);
+    }
+
+    @Test
+    void testEqualsWithDifferentClass() {
+        Object differentObject = new Object();
+        boolean equals = pickupPoint.equals(differentObject);
+        assertFalse(equals);
     }
 }

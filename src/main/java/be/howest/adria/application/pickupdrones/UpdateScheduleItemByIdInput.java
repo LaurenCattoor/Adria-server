@@ -7,7 +7,6 @@ public class UpdateScheduleItemByIdInput {
     public final UUID scheduleId;
     public final boolean disabled;
 
-
     public UpdateScheduleItemByIdInput(UUID adriaId, UUID scheduleId, boolean disabled) {
         this.adriaId = adriaId;
         this.scheduleId = scheduleId;

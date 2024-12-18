@@ -1,8 +1,8 @@
 package be.howest.adria.infrastructure.persistence.repositories;
 
 import be.howest.adria.application.contracts.repositories.PickupPointRepository;
-import be.howest.adria.domain.Location;
 import be.howest.adria.domain.PickupPoint;
+import be.howest.adria.infrastructure.persistence.repositories.mappers.LocationMapper;
 import be.howest.adria.infrastructure.persistence.repositories.mappers.PickupPointMapper;
 import be.howest.adria.infrastructure.persistence.repositories.mappers.ResultSetMapper;
 import be.howest.adria.infrastructure.persistence.shared.utils.JdbcConnection;
@@ -82,8 +82,9 @@ public class SqlitePickupPointRepository implements PickupPointRepository {
 
             return Optional.empty();
         } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Failed to retrieve pickup point by id", e);
-            throw new IllegalStateException("Failed to retrieve pickup point by id", e);
+            String errorMessage = String.format("Failed to retrieve pickup point by id: %s", id);
+            LOGGER.log(Level.SEVERE, errorMessage, e);
+            throw new IllegalStateException(errorMessage, e);
         }
     }
 
@@ -97,14 +98,16 @@ public class SqlitePickupPointRepository implements PickupPointRepository {
             try (ResultSet resultSet = statement.executeQuery()) {
                 while (resultSet.next()) {
                     PickupPoint pickupPoint = pickupPointMapper.map(resultSet);
-                    pickupPoints.add(pickupPoint);
+                    if (pickupPoint != null)
+                        pickupPoints.add(pickupPoint);
                 }
             }
 
             return pickupPoints;
         } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Failed to retrieve pickup point by account id", e);
-            throw new IllegalStateException("Failed to retrieve pickup point by account id", e);
+            String errorMessage = String.format("Failed to retrieve pickup points by account id: %s", accountId);
+            LOGGER.log(Level.SEVERE, errorMessage, e);
+            throw new IllegalStateException(errorMessage, e);
         }
     }
 
@@ -116,11 +119,10 @@ public class SqlitePickupPointRepository implements PickupPointRepository {
             statement.setString(1, pickupPoint.pickupPointId().toString());
             statement.setString(2, pickupPoint.accountId().toString());
             statement.setString(3, pickupPoint.name());
-            statement.setString(4, Location.toJson(pickupPoint.location()));
+            statement.setString(4, LocationMapper.toJson(pickupPoint.location()));
             statement.executeUpdate();
-
         } catch (SQLException e) {
-            String errorMessage = "Failed to save pickup point";
+            String errorMessage = String.format("Failed to save pickup point: %s", pickupPoint);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
@@ -135,7 +137,7 @@ public class SqlitePickupPointRepository implements PickupPointRepository {
 
             connection.commit();
         } catch (SQLException e) {
-            String errorMessage = String.format("Failed to remove pickup point %s", pickupPoint);
+            String errorMessage = String.format("Failed to remove pickup point: %s", pickupPoint);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }

@@ -21,8 +21,8 @@ public class GetDroneLocationController implements Controller<Request> {
 
     private GetDroneLocationInput convertToUseCaseInput(Request request) {
         return new GetDroneLocationInput(
-                UUID.fromString(request.pathParam("drone_id")),
-                UUID.fromString(request.pathParam("adria_id"))
+                UUID.fromString(request.pathParam("droneId")),
+                UUID.fromString(request.pathParam("adriaId"))
         );
     }
 }

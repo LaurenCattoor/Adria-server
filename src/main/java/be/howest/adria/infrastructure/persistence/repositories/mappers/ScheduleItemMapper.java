@@ -1,6 +1,9 @@
 package be.howest.adria.infrastructure.persistence.repositories.mappers;
 
 import be.howest.adria.domain.*;
+import be.howest.adria.domain.enums.DayOfTheWeek;
+import be.howest.adria.domain.enums.ScheduleFrequency;
+import be.howest.adria.domain.enums.TrashType;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -25,11 +28,13 @@ public class ScheduleItemMapper implements ResultSetMapper<ScheduleItem> {
 
         UUID scheduleId = UUID.fromString(resultSet.getString(SCHEDULE_ID));
         UUID adriaId = UUID.fromString(resultSet.getString(ADRIA_ID));
-        TrashType trashType = TrashType.valueOf(resultSet.getString(TRASH_TYPE));
-        ScheduleFrequency frequency = ScheduleFrequency.valueOf(resultSet.getString(FREQUENCY));
-        DayOfTheWeek day = DayOfTheWeek.valueOf(resultSet.getString(DAY));
+        TrashType trashType = TrashType.fromString(resultSet.getString(TRASH_TYPE));
+        ScheduleFrequency frequency = ScheduleFrequency.fromString(resultSet.getString(FREQUENCY));
+
+        DayOfTheWeek day = DayOfTheWeek.fromString(resultSet.getString(DAY));
         long time = resultSet.getTimestamp(TIME).getTime();
         ScheduleDate scheduleDate = new ScheduleDate(day, time);
+
         Date lastScheduleDate = new Date(resultSet.getDate(LAST_SCHEDULE_DATE).getTime());
         boolean disabled = resultSet.getBoolean(DISABLED);
         return ScheduleItem.create(scheduleId, adriaId, trashType, frequency, scheduleDate, lastScheduleDate, disabled);

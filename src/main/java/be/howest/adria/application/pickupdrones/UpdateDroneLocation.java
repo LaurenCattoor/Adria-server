@@ -18,11 +18,7 @@ public class UpdateDroneLocation implements UseCase<UpdateDroneLocationInput> {
         Drone drone = droneRepository.byId(input.droneId)
                 .orElseThrow(() -> new NoSuchElementException("Drone by ID not found"));
 
-        Location newLocation = new Location(
-                input.latitude,
-                input.longitude,
-                input.height
-        );
+        Location newLocation = input.location;
 
         drone.setCurrentLocation(newLocation);
         drone.setDroneStatus(input.status);

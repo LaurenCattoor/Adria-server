@@ -1,9 +1,9 @@
 package be.howest.adria.infrastructure.persistence.repositories;
 
 import be.howest.adria.application.contracts.repositories.PickupRepository;
-import be.howest.adria.domain.Location;
 import be.howest.adria.domain.Pickup;
-import be.howest.adria.domain.PickupStatus;
+import be.howest.adria.domain.enums.PickupStatus;
+import be.howest.adria.infrastructure.persistence.repositories.mappers.LocationMapper;
 import be.howest.adria.infrastructure.persistence.repositories.mappers.ResultSetMapper;
 import be.howest.adria.infrastructure.persistence.shared.utils.JdbcConnection;
 
@@ -85,14 +85,17 @@ public class SqlitePickupRepository implements PickupRepository {
              PreparedStatement statement = connection.prepareStatement(QRY_FIND_ALL);
              ResultSet resultSet = statement.executeQuery()) {
             while (resultSet.next()) {
-                pickups.add(pickupMapper.map(resultSet));
+                Pickup pickup = pickupMapper.map(resultSet);
+                if (pickup != null)
+                    pickups.add(pickup);
             }
+
+            return pickups;
         } catch (SQLException e) {
-            String errorMessage = "Failed to retrieve all pickups";
+            String errorMessage = "Failed to retrieve all pickups.";
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
-        return pickups;
     }
 
     @Override
@@ -104,15 +107,18 @@ public class SqlitePickupRepository implements PickupRepository {
             statement.setString(1, accountId.toString());
             ResultSet resultSet = statement.executeQuery();
             while (resultSet.next()) {
-                pickups.add(pickupMapper.map(resultSet));
+                Pickup pickup = pickupMapper.map(resultSet);
+                if (pickup != null)
+                    pickups.add(pickup);
             }
+
+            pickups.sort(Comparator.comparing(Pickup::getPickupTime));
+            return pickups;
         } catch (SQLException e) {
-            String errorMessage = String.format("Failed to retrieve pickups by account ID %s", accountId);
+            String errorMessage = String.format("Failed to retrieve pickups by account ID: %s", accountId);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
-        pickups.sort(Comparator.comparing(Pickup::getPickupTime));
-        return pickups;
     }
 
     @Override
@@ -125,15 +131,18 @@ public class SqlitePickupRepository implements PickupRepository {
             statement.setString(2, status.toString());
             ResultSet resultSet = statement.executeQuery();
             while (resultSet.next()) {
-                pickups.add(pickupMapper.map(resultSet));
+                Pickup pickup = pickupMapper.map(resultSet);
+                if (pickup != null)
+                    pickups.add(pickup);
             }
+
+            pickups.sort(Comparator.comparing(Pickup::getPickupTime));
+            return pickups;
         } catch (SQLException e) {
-            String errorMessage = String.format("Failed to retrieve pickups by account ID %s and status %s", accountId, status);
+            String errorMessage = String.format("Failed to retrieve pickups by account ID: %s and status: %s", accountId, status);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
-        pickups.sort(Comparator.comparing(Pickup::getPickupTime));
-        return pickups;
     }
 
     @Override
@@ -144,15 +153,17 @@ public class SqlitePickupRepository implements PickupRepository {
             statement.setString(1, id.toString());
             try (ResultSet resultSet = statement.executeQuery()) {
                 if (resultSet.next()) {
-                    return Optional.ofNullable(pickupMapper.map(resultSet));
+                    Pickup pickup = pickupMapper.map(resultSet);
+                    return Optional.ofNullable(pickup);
                 }
             }
+
+            return Optional.empty();
         } catch (SQLException e) {
-            String errorMessage = String.format("Failed to retrieve pickup by ID %s", id);
+            String errorMessage = String.format("Failed to retrieve pickup by ID: %s", id);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }
-        return Optional.empty();
     }
 
     @Override
@@ -169,7 +180,7 @@ public class SqlitePickupRepository implements PickupRepository {
                 statement.setString(1, pickup.getPickupId().toString());
                 statement.setString(2, pickup.getAccountId().toString());
                 statement.setString(3, pickup.getDroneId().toString());
-                statement.setString(4, Location.toJson(pickup.getPickupLocation()));
+                statement.setString(4, LocationMapper.toJson(pickup.getPickupLocation()));
                 statement.setTimestamp(5, new java.sql.Timestamp(pickup.getPickupTime().getTime()));
                 statement.setString(6, pickup.getTrashType().toString());
                 statement.setString(7, pickup.getStatus().toString());
@@ -179,7 +190,7 @@ public class SqlitePickupRepository implements PickupRepository {
             // Commit transaction
             connection.commit();
         } catch (SQLException e) {
-            String errorMessage = "Failed to save a pickup";
+            String errorMessage = String.format("Failed to save a pickup: %s", pickup);
             LOGGER.log(Level.SEVERE, errorMessage, e);
             throw new IllegalStateException(errorMessage, e);
         }

@@ -5,8 +5,6 @@ import be.howest.adria.application.contracts.usecases.OutputPort;
 import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.domain.Drone;
 
-import java.util.Optional;
-
 public class GetDroneLocation implements UseCase<GetDroneLocationInput> {
     private final DroneRepository droneRepository;
     private final OutputPort<GetDroneLocationOutput> outputPort;
@@ -20,11 +18,12 @@ public class GetDroneLocation implements UseCase<GetDroneLocationInput> {
 
     @Override
     public void execute(GetDroneLocationInput input) {
-        Optional<Drone> drone = droneRepository.byId(input.droneId);
-        if (drone.isEmpty()) {
-            throw new IllegalArgumentException("Drone not found");
-        }
+        Drone drone = droneRepository.byId(input.droneId)
+                .orElseThrow(() -> new IllegalArgumentException("Drone not found"));
 
-        outputPort.present(new GetDroneLocationOutput(drone.get().getCurrentLocation()));
+        if (drone.getCurrentLocation() == null)
+            throw new IllegalStateException("Current drone's location is not available at the moment.");
+
+        outputPort.present(new GetDroneLocationOutput(drone.getCurrentLocation()));
     }
 }

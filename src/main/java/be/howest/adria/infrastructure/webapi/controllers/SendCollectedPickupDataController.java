@@ -2,7 +2,8 @@ package be.howest.adria.infrastructure.webapi.controllers;
 
 import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.application.pickupdrones.SendCollectedPickupDataInput;
-import be.howest.adria.domain.DroneStatus;
+import be.howest.adria.domain.enums.DroneStatus;
+import be.howest.adria.infrastructure.persistence.repositories.mappers.LocationMapper;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.shared.Request;
 import io.vertx.core.json.JsonObject;
@@ -22,22 +23,16 @@ public class SendCollectedPickupDataController implements Controller<Request> {
     }
 
     private SendCollectedPickupDataInput convertToUseCaseInput(Request request) {
-        UUID droneId = UUID.fromString(request.pathParam("drone_id"));
+        UUID droneId = UUID.fromString(request.pathParam("droneId"));
         float weight = request.body().getFloat("weight");
         DroneStatus droneStatus = DroneStatus.fromString(request.body().getString("status"));
-
         JsonObject locationObject = request.body().getJsonObject("location");
-        double latitude = locationObject.getDouble("latitude");
-        double longitude = locationObject.getDouble("longitude");
-        double height = locationObject.getDouble("height");
 
         return new SendCollectedPickupDataInput(
                 droneId,
                 weight,
                 droneStatus,
-                latitude,
-                longitude,
-                height
+                LocationMapper.fromJsonObj(locationObject)
         );
     }
 }

@@ -1,17 +1,15 @@
 package be.howest.adria.infrastructure.pushnotifications.database;
 
+import com.google.gson.Gson;
+import nl.martijndwars.webpush.Subscription;
+
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
-
-import com.google.gson.Gson;
-
-import nl.martijndwars.webpush.Subscription;
 
 
 public class SubscriptionDbImpl implements SubscriptionDb {
@@ -33,7 +31,8 @@ public class SubscriptionDbImpl implements SubscriptionDb {
             return new ArrayList<>();
         }
         try (FileReader reader = new FileReader(dbPath)) {
-            return gson.fromJson(reader, new com.google.gson.reflect.TypeToken<List<Subscription>>(){}.getType());
+            return gson.fromJson(reader, new com.google.gson.reflect.TypeToken<List<Subscription>>() {
+            }.getType());
         } catch (IOException e) {
             LOGGER.severe("Error loading subscriptions: " + e.getMessage());
             return new ArrayList<>();

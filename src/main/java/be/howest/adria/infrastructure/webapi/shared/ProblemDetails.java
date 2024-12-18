@@ -1,11 +1,13 @@
 package be.howest.adria.infrastructure.webapi.shared;
 
+import be.howest.adria.application.serialization.ExplicitExclude;
+
 public final class ProblemDetails {
-    private final String type;
+    @ExplicitExclude private final String type;
     private final String title;
     private final int status;
     private final String detail;
-    private final String instance;
+    @ExplicitExclude private final String instance;
 
     private ProblemDetails(Builder builder) {
         this.type = builder.type;

@@ -3,7 +3,7 @@ package be.howest.adria.infrastructure.webapi.controllers;
 import be.howest.adria.application.pickupdrones.RequestPickup;
 import be.howest.adria.application.pickupdrones.RequestPickupInput;
 import be.howest.adria.domain.Location;
-import be.howest.adria.domain.TrashType;
+import be.howest.adria.domain.enums.TrashType;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.shared.Request;
 import io.vertx.core.json.JsonObject;
@@ -34,7 +34,7 @@ public class RequestPickupController implements Controller<Request> {
             double latitude = locationParam.getDouble("latitude");
             double longitude = locationParam.getDouble("longitude");
             double height = locationParam.getDouble("height");
-            TrashType trashType = TrashType.valueOf(trashTypeParam);
+            TrashType trashType = TrashType.fromString(trashTypeParam);
 
             Location location = new Location(latitude, longitude, height);
             RequestPickupInput input = new RequestPickupInput(accountId, location, trashType);

@@ -26,9 +26,9 @@ import java.util.logging.*;
 public class PushServer implements EventNotifier {
     private static final Logger LOGGER = Logger.getLogger(PushServer.class.getName());
     private static PushServer instance;
-    private SubscriptionDb subscriptionDb;
+    private final SubscriptionDb subscriptionDb;
     private final PushService pushService;
-    private Gson gson = new GsonBuilder().create();
+    private final Gson gson = new GsonBuilder().create();
 
     static {
         Security.addProvider(new BouncyCastleProvider());

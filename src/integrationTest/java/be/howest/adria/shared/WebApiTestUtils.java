@@ -1,5 +1,5 @@
-/*
 package be.howest.adria.shared;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.net.URI;
@@ -18,7 +18,7 @@ import be.howest.adria.main.Main;
 import java.time.Duration;
 
 public class WebApiTestUtils {
-    private static Gson gson = new Gson();
+    private static final Gson gson = new Gson();
 
     public static void assertOk(HttpResponse<String> todoListReponse) {
         assertOnWrongStatusCode(200, todoListReponse);
@@ -104,5 +104,3 @@ public class WebApiTestUtils {
         Main.tearDown();
     }
 }
-
- */

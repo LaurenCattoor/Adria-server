@@ -2,7 +2,8 @@ package be.howest.adria.infrastructure.webapi.controllers;
 
 import be.howest.adria.application.contracts.usecases.UseCase;
 import be.howest.adria.application.pickupdrones.UpdateDroneLocationInput;
-import be.howest.adria.domain.DroneStatus;
+import be.howest.adria.domain.enums.DroneStatus;
+import be.howest.adria.infrastructure.persistence.repositories.mappers.LocationMapper;
 import be.howest.adria.infrastructure.shared.contracts.Controller;
 import be.howest.adria.infrastructure.webapi.shared.Request;
 import io.vertx.core.json.JsonObject;
@@ -20,14 +21,10 @@ public class UpdateDroneLocationController implements Controller<Request> {
         UUID droneId = UUID.fromString(request.pathParam("droneId"));
 
         JsonObject locationObject = request.body().getJsonObject("location");
-        double latitude = locationObject.getDouble("latitude");
-        double longitude = locationObject.getDouble("longitude");
-        double height = locationObject.getDouble("height");
-
         DroneStatus status = DroneStatus.fromString(request.body().getString("status"));
 
         updateDroneLocationUseCase.execute(
-                new UpdateDroneLocationInput(droneId, latitude, longitude, height, status)
+                new UpdateDroneLocationInput(droneId, LocationMapper.fromJsonObj(locationObject), status)
         );
     }
 }
