@@ -23,6 +23,7 @@ public class Seeder {
     private final PickupPointRepository pickupPointRepository;
 
     private final UUID accountId = UUID.fromString("f94c7857-8935-45d0-b94a-ecbd3763709a");
+    private final UUID acdcId = UUID.fromString("e4130081-3082-41ed-af43-0ef2091d2b8e");
 
     public Seeder(
             AccountRepository accountRepository,
@@ -56,12 +57,14 @@ public class Seeder {
         Account jinnySirry = Account.create(stubAccountId, "Jinny Sirry");
         Account jackBlack = Account.create("Jack Black");
         Account jillWhite = Account.create(accountId, "Jill White");
+        Account acdc = Account.create(acdcId, "ACDC");
 
         accountRepository.save(johnDoe);
         accountRepository.save(janeWoke);
         accountRepository.save(jinnySirry);
         accountRepository.save(jackBlack);
         accountRepository.save(jillWhite);
+        accountRepository.save(acdc);
     }
 
     private void seedDrones() {
